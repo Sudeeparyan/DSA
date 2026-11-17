@@ -66,6 +66,11 @@ folder and start it again: the two commands share that folder.
 **GitHub Pages**: run `npm run build` and publish the `out/` folder (Settings → Pages, or an
 Actions workflow that uploads `out/`).
 
+**Inside AI World**: the AI World repo keeps an exact copy of this repo in `apps/code-realm/`
+(`npm run dsa:pull` there) and builds it with `CODE_REALM_BASE_PATH=/code-realm`, so the site is
+served under `/code-realm/` behind the Code Realm portal. With the variable unset nothing changes.
+Change lessons here, never in the copy.
+
 ## 6. Offline use
 
 After you open the deployed site once, it keeps working without internet: the home page and every

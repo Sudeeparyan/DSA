@@ -5,7 +5,7 @@
  * only has to learn them once.
  */
 
-export const FONT = "/fonts/IBMPlexMono-SemiBold.ttf";
+export const FONT = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/fonts/IBMPlexMono-SemiBold.ttf`;
 
 /** Advance width of the bundled monospace font, as a fraction of font size. */
 export const CHAR = 0.6;

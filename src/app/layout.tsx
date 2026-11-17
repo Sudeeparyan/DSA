@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   description:
     "Understand every NeetCode 150 problem: the question in plain words, the key idea, and a 3D walkthrough of the real solution running line by line.",
-  manifest: "/manifest.webmanifest",
+  manifest: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/manifest.webmanifest`,
   // installed on an iPhone the page runs under a see-through status bar; the site header leaves
   // room for it (env(safe-area-inset-top) in lesson.css)
   appleWebApp: { capable: true, title: "NeetCode 150", statusBarStyle: "black-translucent" },
