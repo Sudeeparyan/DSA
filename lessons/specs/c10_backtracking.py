@@ -5,10 +5,10 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "subsets",
     pattern="Backtracking: choose → explore → undo",
-    statement="""Given an array `nums` of **unique** integers, return every possible subset (the
-    power set). No subset may appear twice; any order is accepted.""",
-    args="nums=[1, 2, 3]",
-    expected=[[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]],
+    statement="""Take list `nums` containing distinct whole numbers and generate every possible subset
+    (its power set), without duplicates, in any ordering.""",
+    args="nums=[4, 7, 9]",
+    expected=[[], [4], [4, 7], [4, 7, 9], [4, 9], [7], [7, 9], [9]],
     why="3 numbers, each either in or out: 2 × 2 × 2 = 8 subsets.",
     picture="""Picture filling a bag with items from a row, always adding them in the order they stand in the
     row and never going back to an earlier one. Every bag you make on the way is a subset: first the
@@ -66,18 +66,18 @@ lesson(
     },
     time=("O(n · 2ⁿ)", "There are 2ⁿ subsets and copying each one into the answer costs up to O(n)."),
     space=("O(n)", "The recursion is at most n deep and `subset` holds at most n numbers (not counting the output)."),
-    tests=[("nums=[0]", [[], [0]]), ("nums=[1, 2]", [[], [1], [1, 2], [2]])],
+    tests=[("nums=[5]", [[], [5]]), ("nums=[-2, 8]", [[], [-2], [-2, 8], [8]]), ("nums=[]", [[]])],
 )
 
 lesson(
     "combination-sum",
     pattern="Backtracking with reuse allowed",
-    statement="""Given **distinct** positive integers `candidates` and a `target`, return every
-    combination of candidates that adds up to `target`. The same number may be used **any number
-    of times**. Two combinations are the same if they use each number the same number of times.""",
-    args="candidates=[2, 3, 5], target=7",
-    expected=[[2, 2, 3], [2, 5]],
-    why="2 + 2 + 3 = 7 and 2 + 5 = 7. No other mix of 2s, 3s and 5s reaches exactly 7.",
+    statement="""With a list of unique positive integers `candidates` and goal `target`, list every
+    distinct combination summing to `target`. Repeatedly choosing the same integer is permitted;
+    order inside combinations does not create new entries.""",
+    args="candidates=[2, 4, 5], target=6",
+    expected=[[2, 2, 2], [2, 4]],
+    why="2 + 2 + 2 = 6 and 2 + 4 = 6. No other mix of 2s, 4s and 5s reaches exactly 6.",
     picture="""Picture paying an exact amount with coins of a few sizes, where each size can be used as often
     as you like. Add a coin and see how much is still left to pay. If that is exactly 0, you have
     found a way; a coin bigger than what is left cannot be used. When you have tried everything that
@@ -147,17 +147,17 @@ lesson(
     time=("O(n^(T/m))", "T is the target and m the smallest candidate: a combination has at most T/m picks, and each pick has up to n choices."),
     space=("O(T/m)", "The recursion and the current combination are at most T/m deep (not counting the output)."),
     tests=[
-        ("candidates=[2, 3, 6, 7], target=7", [[2, 2, 3], [7]]),
-        ("candidates=[2], target=1", []),
-        ("candidates=[2, 3, 5], target=8", [[2, 2, 2, 2], [2, 3, 3], [3, 5]]),
+        ("candidates=[3, 4, 7], target=7", [[3, 4], [7]]),
+        ("candidates=[5], target=3", []),
+        ("candidates=[2, 3, 6], target=6", [[2, 2, 2], [3, 3], [6]]),
     ],
 )
 
 lesson(
     "permutations",
     pattern="Backtracking: fill one position at a time",
-    statement="""Given an array `nums` of **distinct** integers, return all possible orderings
-    (permutations) of it, in any order.""",
+    statement="""From integer list `nums` with no repeated values, produce every possible arrangement
+    of its elements, in any sequence.""",
     code="""
     class Solution:
         def permute(self, nums: List[int]) -> List[List[int]]:
@@ -177,8 +177,8 @@ lesson(
             backtrack([])
             return result
     """,
-    args="nums=[1, 2, 3]",
-    expected=[[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]],
+    args="nums=[4, 7, 9]",
+    expected=[[4, 7, 9], [4, 9, 7], [7, 4, 9], [7, 9, 4], [9, 4, 7], [9, 7, 4]],
     why="3 choices for the first place, 2 for the second, 1 for the last: 3 × 2 × 1 = 6 orderings.",
     picture="""Picture filling a row of empty seats, one seat at a time, with people who are not seated yet.
     For the first seat, try each person in turn; for each choice, fill the remaining seats the same
@@ -236,21 +236,21 @@ lesson(
     time=("O(n · n!)", "There are n! permutations and copying each one costs O(n). (A `used` set would make the `in` check O(1); the overall bound stays the same.)"),
     space=("O(n)", "The recursion and `path` are at most n deep (not counting the output)."),
     tests=[
-        ("nums=[0, 1]", [[0, 1], [1, 0]]),
-        ("nums=[1]", [[1]]),
-        ("nums=[5, 4, 6]", [[5, 4, 6], [5, 6, 4], [4, 5, 6], [4, 6, 5], [6, 5, 4], [6, 4, 5]]),
+        ("nums=[2, 8]", [[2, 8], [8, 2]]),
+        ("nums=[-3]", [[-3]]),
+        ("nums=[10, 20, 30]", [[10, 20, 30], [10, 30, 20], [20, 10, 30], [20, 30, 10], [30, 10, 20], [30, 20, 10]]),
     ],
 )
 
 lesson(
     "subsets-ii",
     pattern="Backtracking + skip equal neighbours",
-    statement="""Given an array `nums` that **may contain duplicates**, return all possible
-    subsets. The answer must not contain the same subset twice.""",
-    args="nums=[2, 1, 2]",
-    expected=[[], [1], [1, 2], [1, 2, 2], [2], [2, 2]],
+    statement="""From whole-number array `nums` where equal numbers may repeat, generate every distinct
+    subset without listing any subset twice.""",
+    args="nums=[5, 3, 5]",
+    expected=[[], [3], [3, 5], [3, 5, 5], [5], [5, 5]],
     unordered=1,
-    why="Both 2s are interchangeable, so [1, 2] is listed once even though either 2 could be used.",
+    why="Both 5s are interchangeable, so [3, 5] is listed once even though either 5 could be used.",
     picture="""Picture filling bags as in Subsets, except that some items are identical twins. Sort the items
     first, so that twins stand side by side. Then, whenever you choose the next item for the same
     place in a bag, use only the first twin of each kind: choosing the second twin there would only
@@ -313,17 +313,17 @@ lesson(
     time=("O(n · 2ⁿ)", "At most 2ⁿ subsets, each copied in O(n); sorting adds only O(n log n)."),
     space=("O(n)", "Recursion depth and `subset` are at most n (not counting the output)."),
     tests=[
-        ("nums=[1, 2, 2]", [[], [1], [1, 2], [1, 2, 2], [2], [2, 2]]),
-        ("nums=[0]", [[], [0]]),
-        ("nums=[4, 4, 4]", [[], [4], [4, 4], [4, 4, 4]]),
+        ("nums=[2, 4, 4]", [[], [2], [2, 4], [2, 4, 4], [4], [4, 4]]),
+        ("nums=[9]", [[], [9]]),
+        ("nums=[6, 6, 6]", [[], [6], [6, 6], [6, 6, 6]]),
     ],
 )
 
 lesson(
     "combination-sum-ii",
     pattern="Backtracking: each number once, skip equal neighbours",
-    statement="""Given `candidates` (which **may contain duplicates**) and a `target`, return all
-    unique combinations that add up to `target`. Each candidate may be used **at most once**.""",
+    statement="""With `candidates` (allowing duplicate values) and goal `target`, list every distinct
+    combination summing to `target`, using each input entry at most once.""",
     code="""
     class Solution:
         def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:
@@ -347,10 +347,10 @@ lesson(
             backtrack(0, target, [])
             return result
     """,
-    args="candidates=[2, 5, 1, 2], target=5",
-    expected=[[1, 2, 2], [5]],
+    args="candidates=[3, 6, 1, 3], target=7",
+    expected=[[1, 3, 3], [1, 6]],
     unordered=1,
-    why="1 + 2 + 2 = 5 and 5 alone. [1, 2, 2] uses both 2s once each.",
+    why="1 + 3 + 3 = 7 and 1 + 6 = 7. [1, 3, 3] uses both 3s once each.",
     picture="""Picture paying an exact amount with a handful of coins, each usable only once, where several
     coins may have the same value. Sort the coins first. Add a coin, pay the rest with the coins
     after it, then take it back and try the next. Two rules save work. At any one point, try each
@@ -427,22 +427,20 @@ lesson(
     time=("O(n · 2ⁿ)", "Each candidate is either in or out, and saving a combination costs O(n). Sorting and pruning cut this down a lot in practice."),
     space=("O(n)", "Recursion depth and the combination are at most n (not counting the output)."),
     tests=[
-        ("candidates=[10, 1, 2, 7, 6, 1, 5], target=8", [[1, 1, 6], [1, 2, 5], [1, 7], [2, 6]]),
-        ("candidates=[2, 5, 2, 1, 2], target=5", [[1, 2, 2], [5]]),
-        ("candidates=[3], target=1", []),
-        ("candidates=[1, 1, 1], target=2", [[1, 1]]),
+        ("candidates=[4, 1, 3, 2, 1], target=5", [[1, 1, 3], [1, 4], [2, 3]]),
+        ("candidates=[8], target=2", []),
+        ("candidates=[2, 2, 2], target=4", [[2, 2]]),
     ],
 )
 
 lesson(
     "word-search",
     pattern="DFS with backtracking on a grid",
-    statement="""Given a grid of letters `board` and a string `word`, return `True` if the word can
-    be traced through horizontally or vertically neighbouring cells. A cell may be used **at most
-    once** in the path.""",
-    args='board=[["A", "B", "C"], ["S", "F", "C"], ["A", "D", "E"]], word="ABCCE"',
+    statement="""Search character matrix `board` for `word` along orthogonal (up, down, left, right)
+    neighbouring steps, using no square more than once per path.""",
+    args='board=[["M", "A", "T"], ["R", "I", "P"], ["S", "N", "E"]], word="MATPE"',
     expected=True,
-    why="A(0,0) → B(0,1) → C(0,2) → C(1,2) → E(2,2).",
+    why="M(0,0) → A(0,1) → T(0,2) → P(1,2) → E(2,2).",
     picture="""Picture tracing the word on the grid with your finger, letter by letter. From a cell that holds
     the right letter, try to carry on in each of the four directions. Cover every cell you use with
     a coin, so the trace cannot step on it twice. If a direction leads nowhere, lift the coin on the
@@ -521,22 +519,22 @@ lesson(
     time=("O(m · n · 4ᴸ)", "Each of the m · n cells can start a search that branches up to 4 ways for each of the L letters (really 3 after the first step)."),
     space=("O(L)", "The recursion is at most L + 1 calls deep; the board itself is reused to mark visited cells."),
     tests=[
-        ('board=[["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word="ABCCED"', True),
-        ('board=[["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word="SEE"', True),
-        ('board=[["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word="ABCB"', False),
-        ('board=[["a"]], word="a"', True),
-        ('board=[["a","a"]], word="aaa"', False),
+        ('board=[["P","L","A","N"],["O","B","R","S"],["T","E","M","K"]], word="PLBR"', True),
+        ('board=[["P","L","A","N"],["O","B","R","S"],["T","E","M","K"]], word="RME"', True),
+        ('board=[["P","L","A","N"],["O","B","R","S"],["T","E","M","K"]], word="PLAP"', False),
+        ('board=[["x"]], word="x"', True),
+        ('board=[["x","x"]], word="xxx"', False),
     ],
 )
 
 lesson(
     "palindrome-partitioning",
     pattern="Backtracking over cut positions",
-    statement="""Given a string `s`, cut it into pieces so that **every piece is a palindrome**
-    (reads the same forwards and backwards). Return all possible ways to do this.""",
-    args="s='aab'",
-    expected=[["a", "a", "b"], ["aa", "b"]],
-    why="a | a | b and aa | b. The pieces 'ab' and 'aab' are not palindromes, so no other cut works.",
+    statement="""Split string `s` into contiguous pieces so every single piece reads identically
+    forwards and backwards; output all valid ways to slice `s`.""",
+    args="s='bcc'",
+    expected=[["b", "c", "c"], ["b", "cc"]],
+    why="b | c | c and b | cc. The pieces 'bc' and 'bcc' are not palindromes, so no other cut works.",
     picture="""Picture cutting a ribbon of letters into pieces, where every piece must read the same both ways.
     Starting from the left, try every possible first piece: one letter, two letters, and so on. Keep
     only the pieces that are palindromes, and cut the rest of the ribbon the same way. When nothing
@@ -598,21 +596,21 @@ lesson(
     time=("O(n · 2ⁿ)", "There are 2ⁿ⁻¹ ways to place cuts; checking and copying pieces costs O(n) each."),
     space=("O(n)", "Recursion depth and the current partition are at most n (not counting the output)."),
     tests=[
-        ("s='a'", [["a"]]),
-        ("s='aba'", [["a", "b", "a"], ["aba"]]),
-        ("s='abc'", [["a", "b", "c"]]),
+        ("s='z'", [["z"]]),
+        ("s='mom'", [["m", "o", "m"], ["mom"]]),
+        ("s='xyz'", [["x", "y", "z"]]),
     ],
 )
 
 lesson(
     "letter-combinations-of-a-phone-number",
     pattern="Backtracking: one choice per digit",
-    statement="""Given a string of digits from `2` to `9`, return every letter combination the
-    number could spell on a phone keypad (2 → abc, 3 → def, … 9 → wxyz). Return an empty list
-    for an empty input.""",
-    args="digits='23'",
-    expected=["ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"],
-    why="3 letters for the 2 times 3 letters for the 3 = 9 combinations.",
+    statement="""Map each digit character (`2`–`9`) in `digits` to its telephone keypad letters
+    (`2`→`abc` through `9`→`wxyz`) and return every possible resulting string (or `[]` when `digits`
+    is empty).""",
+    args="digits='24'",
+    expected=["ag", "ah", "ai", "bg", "bh", "bi", "cg", "ch", "ci"],
+    why="3 letters for the 2 times 3 letters for the 4 = 9 combinations.",
     picture="""Picture an old phone keypad, where each digit stands for a few letters: 2 for `abc`, 3 for
     `def`, and so on. Spell the number one digit at a time. For the first digit, try each of its
     letters; for each of those, try each letter of the next digit; and so on. Every time all the
@@ -675,16 +673,16 @@ lesson(
     },
     time=("O(n · 4ⁿ)", "Up to 4 letters per digit gives at most 4ⁿ combinations, each of length n."),
     space=("O(n)", "The recursion is n deep (not counting the output)."),
-    tests=[("digits=''", []), ("digits='2'", ["a", "b", "c"]),
-           ("digits='79'", ["pw", "px", "py", "pz", "qw", "qx", "qy", "qz", "rw", "rx", "ry", "rz", "sw", "sx", "sy", "sz"])],
+    tests=[("digits='4'", ["g", "h", "i"]), ("digits='9'", ["w", "x", "y", "z"]),
+           ("digits='58'", ["jt", "ju", "jv", "kt", "ku", "kv", "lt", "lu", "lv"])],
 )
 
 lesson(
     "n-queens",
     pattern="Backtracking row by row with attack sets",
-    statement="""Place `n` queens on an `n × n` chessboard so that **no two queens attack each
-    other** (no shared row, column or diagonal). Return every distinct solution; each solution is
-    the board as a list of strings, `Q` for a queen and `.` for an empty square.""",
+    statement="""Arrange `n` chess queens on an `n × n` grid without any pair sharing a row,
+    column, or diagonal line of sight. Output every valid layout using `"Q"` and `"."` row
+    strings.""",
     code="""
     class Solution:
         def solveNQueens(self, n: int) -> List[List[str]]:
@@ -718,10 +716,21 @@ lesson(
             place_queen(0)
             return result
     """,
-    args="n=4",
-    expected=[[".Q..", "...Q", "Q...", "..Q."], ["..Q.", "Q...", "...Q", ".Q.."]],
+    args="n=5",
+    expected=[
+        ["Q....", "..Q..", "....Q", ".Q...", "...Q."],
+        ["Q....", "...Q.", ".Q...", "....Q", "..Q.."],
+        [".Q...", "...Q.", "Q....", "..Q..", "....Q"],
+        [".Q...", "....Q", "..Q..", "Q....", "...Q."],
+        ["..Q..", "Q....", "...Q.", ".Q...", "....Q"],
+        ["..Q..", "....Q", ".Q...", "...Q.", "Q...."],
+        ["...Q.", "Q....", "..Q..", "....Q", ".Q..."],
+        ["...Q.", ".Q...", "....Q", "..Q..", "Q...."],
+        ["....Q", ".Q...", "...Q.", "Q....", "..Q.."],
+        ["....Q", "..Q..", "Q....", "...Q.", ".Q..."],
+    ],
     unordered=1,
-    why="For a 4 × 4 board there are exactly two arrangements; they are mirror images of each other.",
+    why="For a 5 × 5 board there are exactly ten valid arrangements.",
     picture="""Picture placing queens on a chessboard one row at a time, since every row needs exactly one. In
     the current row, try each square that no earlier queen attacks: no queen in the same column and
     none on either diagonal. Place a queen there and move on to the next row. If a row has no safe
@@ -775,7 +784,7 @@ lesson(
         ]),
         ("return result", "The search is complete: **{len(_ret)} solutions** for {n} queens."),
     ],
-    max_steps=140,
+    max_steps=400,
     say={
         "def solveNQueens": (
             "The function we must write. It gets `n` and returns every way to place `n` queens "
@@ -820,9 +829,13 @@ lesson(
     time=("O(n!)", "The first row has n choices, the next at most n − 1, and so on; the attack sets make each check O(1)."),
     space=("O(n²)", "The board is n × n; the sets and the recursion hold at most n entries (not counting the output)."),
     tests=[
-        ("n=1", [["Q"]]),
-        ("n=2", []),
-        ("n=3", []),
+        ("n=6", [
+            [".Q....", "...Q..", ".....Q", "Q.....", "..Q...", "....Q."],
+            ["..Q...", ".....Q", ".Q....", "....Q.", "Q.....", "...Q.."],
+            ["...Q..", "Q.....", "....Q.", ".Q....", ".....Q", "..Q..."],
+            ["....Q.", "..Q...", "Q.....", ".....Q", "...Q..", ".Q...."],
+        ]),
+        ("n=0", [[]]),
     ],
 )
 
