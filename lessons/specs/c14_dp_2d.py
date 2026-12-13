@@ -5,12 +5,12 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "longest-common-subsequence",
     pattern="2-D DP over two prefixes",
-    statement="""Given two strings, return the length of their **longest common subsequence**:
-    the longest sequence of characters that appears in both strings in the same order (the
-    characters do not have to be next to each other). Return 0 if there is none.""",
-    args="text1='abcde', text2='ace'",
+    statement="""Compare `text1` and `text2` to find the length of the longest subsequence shared in
+    left-to-right order by both strings (skipping characters allowed), returning 0 when none
+    exists.""",
+    args="text1='kmpqx', text2='kqx'",
     expected=3,
-    why='The longest common subsequence is "ace".',
+    why='The shared subsequence "kqx" has length 3.',
     picture="""Picture a grid of boxes with one word's letters down the side and the other's across the top.
     Each box answers a smaller question: *how long is the common subsequence of these two
     beginnings?* Fill it row by row. If the two newest letters match, the box is one more than the
@@ -73,17 +73,18 @@ lesson(
     },
     time=("O(m · n)", "One table cell per pair of prefixes, each filled in O(1)."),
     space=("O(m · n)", "The table has (m + 1) × (n + 1) cells."),
-    tests=[("text1='abc', text2='abc'", 3), ("text1='abc', text2='def'", 0), ("text1='bl', text2='yby'", 1)],
+    tests=[("text1='mnpq', text2='mnpq'", 4), ("text1='rst', text2='uvw'", 0), ("text1='zx', text2='azb'", 1),
+           ("text1='aab', text2='aba'", 2)],
 )
 
 lesson(
     "unique-paths",
     pattern="Grid DP: paths from above + paths from the left",
-    statement="""A robot starts in the top-left corner of an `m × n` grid and can only move **right
-    or down**. How many different paths lead to the bottom-right corner?""",
-    args="m=3, n=4",
-    expected=10,
-    why="Every path consists of 2 moves down and 3 moves right in some order: 5! / (2! · 3!) = 10.",
+    statement="""Count all distinct routes from the top-left square to the bottom-right square of an
+    `m × n` board when every step must move **down or right**.""",
+    args="m=4, n=4",
+    expected=20,
+    why="Any route makes 3 downward and 3 rightward moves in some order: 6! / (3! · 3!) = 20.",
     picture="""Picture the robot's grid as boxes, each saying *how many paths reach this cell*. The top row and
     the left column can each be reached in only one way, by going straight right or straight down.
     Every other cell is entered from the cell above or the cell to its left, so its count is the sum
@@ -127,18 +128,17 @@ lesson(
     },
     time=("O(m · n)", "Each cell is filled once with one addition."),
     space=("O(m · n)", "The table (a single row would be enough, since only the row above is read)."),
-    tests=[("m=3, n=7", 28), ("m=3, n=2", 3), ("m=1, n=1", 1), ("m=1, n=9", 1), ("m=7, n=3", 28)],
+    tests=[("m=2, n=5", 5), ("m=4, n=2", 4), ("m=1, n=6", 1), ("m=5, n=1", 1), ("m=5, n=5", 70)],
 )
 
 lesson(
     "best-time-to-buy-and-sell-stock-with-cooldown",
     pattern="State-machine DP: holding / just sold / resting",
-    statement="""`prices[i]` is a stock's price on day `i`. You may buy and sell as often as you
-    like, holding at most one share at a time — but after you **sell**, you must wait one day (a
-    *cooldown*) before buying again. Return the maximum profit.""",
-    args="prices=[1, 2, 3, 0, 2]",
-    expected=3,
-    why="Buy at 1, sell at 2, cooldown, buy at 0, sell at 2: (2 − 1) + (2 − 0) = 3.",
+    statement="""Given daily share costs `prices[i]` with at most one share held at once and a
+    mandatory one-day pause after any sale before repurchasing, find the highest total gain.""",
+    args="prices=[2, 6, 4, 1, 5]",
+    expected=8,
+    why="Buy at 2, sell at 6 (+4), pause on day 2, buy at 1, sell at 5 (+4): total 8.",
     picture="""Picture keeping three running totals as the days go by, one for each situation you could be in
     at the end of a day: *holding a share*, *just sold* (so tomorrow is a rest day), or *resting*
     with no share. Each day's totals come from yesterday's. You are holding if you kept yesterday's
@@ -219,19 +219,18 @@ lesson(
     },
     time=("O(n)", "One pass over the days."),
     space=("O(1)", "Three numbers carried from day to day."),
-    tests=[("prices=[1]", 0), ("prices=[1, 2]", 1), ("prices=[5, 4, 3]", 0), ("prices=[1, 2, 4]", 3),
-           ("prices=[6, 1, 3, 2, 4, 7]", 6), ("prices=[]", 0)],
+    tests=[("prices=[8]", 0), ("prices=[3, 7]", 4), ("prices=[9, 6, 2]", 0), ("prices=[2, 5, 9]", 7),
+           ("prices=[4, 1, 6, 3, 8]", 7)],
 )
 
 lesson(
     "coin-change-ii",
     pattern="Unbounded knapsack: count combinations",
-    statement="""Given coin denominations `coins` (unlimited supply of each) and an `amount`, return
-    the number of **combinations** of coins that add up to `amount`. Order does not matter:
-    `1 + 2` and `2 + 1` are the same combination.""",
-    args="amount=5, coins=[1, 2, 5]",
-    expected=4,
-    why="5 = 5 = 2+2+1 = 2+1+1+1 = 1+1+1+1+1.",
+    statement="""Count how many unordered mixes of coins from `coins` (unlimited copies each) total
+    `amount`, treating permutations like `2 + 3` and `3 + 2` as a single mix.""",
+    args="amount=6, coins=[2, 3, 6]",
+    expected=3,
+    why="6 = 6 = 3+3 = 2+2+2 (three distinct mixes).",
     picture="""Picture a row of boxes, one per amount, each counting the ways to make that amount. There is one
     way to make 0: use no coins. Bring in the coin kinds one at a time. Once coins worth 2 are
     allowed, every way of making `i − 2` becomes a way of making `i` by adding a 2. Taking the coin
@@ -280,18 +279,18 @@ lesson(
     },
     time=("O(amount × coins)", "Every amount is updated once per coin type."),
     space=("O(amount)", "One counter per amount."),
-    tests=[("amount=3, coins=[2]", 0), ("amount=10, coins=[10]", 1), ("amount=0, coins=[7]", 1),
-           ("amount=500, coins=[1, 2, 5]", 12701)],
+    tests=[("amount=5, coins=[4]", 0), ("amount=8, coins=[8]", 1), ("amount=0, coins=[3, 5]", 1),
+           ("amount=100, coins=[1, 5, 10]", 121)],
 )
 
 lesson(
     "target-sum",
     pattern="Turn signs into a subset-sum count",
-    statement="""Put a `+` or a `−` in front of every number in `nums` and add everything up. Return
-    the number of different sign assignments whose result is exactly `S`.""",
-    args="nums=[1, 2, 1], S=2",
+    statement="""Assign either `+` or `−` before each element of `nums` and sum all terms; count how
+    many sign combinations equal target `S`.""",
+    args="nums=[2, 1, 3], S=0",
     expected=2,
-    why="+1 +2 −1 = 2 and −1 +2 +1 = 2.",
+    why="+2 +1 −3 = 0 and −2 −1 +3 = 0.",
     picture="""Picture splitting the numbers into a *plus* group and a *minus* group. If the plus group adds up
     to P, the result is P − (total − P), so hitting the target means P = (total + target) / 2. The
     question becomes: in how many ways can some of the numbers add up to that P? Count it with a row
@@ -357,18 +356,19 @@ lesson(
     },
     time=("O(n × sum)", "For each number, every sum up to P is updated once."),
     space=("O(sum)", "One counter per sum."),
-    tests=[("nums=[1, 1, 1, 1, 1], S=3", 5), ("nums=[1], S=1", 1), ("nums=[1], S=2", 0),
-           ("nums=[0, 0, 1], S=1", 4), ("nums=[100], S=-200", 0), ("nums=[1, 2, 3], S=-6", 1)],
+    tests=[("nums=[1, 1, 1, 1], S=2", 4), ("nums=[5], S=-5", 1), ("nums=[3], S=1", 0),
+           ("nums=[0, 0, 2], S=-2", 4), ("nums=[4, 2], S=1", 0), ("nums=[2, 3, 5], S=10", 1)],
 )
 
 lesson(
     "interleaving-string",
     pattern="2-D DP over prefixes of both strings",
-    statement="""Return `True` if `s3` can be formed by **interleaving** `s1` and `s2`: merging them
-    while keeping the letters of each string in their original order.""",
-    args='s1="ab", s2="ac", s3="aacb"',
+    statement="""Check whether `s3` is formed by merging `s1` and `s2` character by character while
+    preserving the left-to-right order of letters within each input string, returning `True` if
+    possible.""",
+    args='s1="xy", s2="xz", s3="xxzy"',
     expected=True,
-    why="Take `a` from s2, `a` from s1, `c` from s2 and `b` from s1: together they spell `aacb`.",
+    why="Pick x from s2, x from s1, z from s2, and y from s1 to form xxzy.",
     picture="""Picture dealing out the letters of `s3` one by one, each taken from the front of either `s1` or
     `s2`. A grid of boxes answers: *can the first `i` letters of `s1` and the first `j` of `s2` make
     the first `i + j` letters of `s3`?* A box is ticked if the box above was ticked and the newest
@@ -445,11 +445,11 @@ lesson(
     time=("O(m · n)", "One cell per pair of prefix lengths."),
     space=("O(m · n)", "The table has (m + 1) × (n + 1) cells; one row would be enough, since only the row above is read."),
     tests=[
-        ('s1="aabcc", s2="dbbca", s3="aadbbcbcac"', True),
-        ('s1="aabcc", s2="dbbca", s3="aadbbbaccc"', False),
-        ('s1="", s2="", s3=""', True),
-        ('s1="a", s2="", s3="c"', False),
-        ('s1="a", s2="b", s3="abc"', False),
+        ('s1="abx", s2="cdy", s3="acbdxy"', True),
+        ('s1="abx", s2="cdy", s3="adcbxy"', False),
+        ('s1="", s2="k", s3="k"', True),
+        ('s1="m", s2="", s3="n"', False),
+        ('s1="p", s2="q", s3="pqr"', False),
     ],
 )
 
