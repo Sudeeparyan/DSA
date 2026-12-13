@@ -5,12 +5,12 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "reconstruct-itinerary",
     pattern="Eulerian path (Hierholzer): add an airport when it is a dead end",
-    statement="""You are given airline `tickets` as pairs `[from, to]`. Build the itinerary that
-    starts at `"JFK"` and uses **every ticket exactly once**. If several itineraries are possible,
-    return the one that is smallest in alphabetical order.""",
-    args='tickets=[["JFK", "KUL"], ["JFK", "NRT"], ["NRT", "JFK"]]',
-    expected=["JFK", "NRT", "JFK", "KUL"],
-    why="Flying to KUL first would be alphabetically smaller, but KUL is a dead end: the other two tickets could never be used.",
+    statement="""Starting from `"JFK"`, order flight segments `[from, to]` in `tickets` into a complete
+    itinerary visiting each ticket once; break ties lexicographically by choosing the earliest
+    valid path.""",
+    args='tickets=[["JFK", "BOS"], ["JFK", "SEA"], ["SEA", "JFK"]]',
+    expected=["JFK", "SEA", "JFK", "BOS"],
+    why="Flying to BOS first would be alphabetically smaller, but BOS is a dead end: the other two tickets could never be used.",
     picture="""Picture a traveller with a pile of tickets who must use every one. From each airport, always
     take the alphabetically smallest ticket that is left. Sometimes that leads to a dead end before
     every ticket is used, and the traveller has to back up. The trick is to write an airport down
@@ -24,7 +24,7 @@ lesson(
     views=[
         Graph("sorted({a for t in tickets for a in t})", adj="graph", directed=True,
               title="unused tickets  (an arrow disappears when its ticket is used)",
-              pos={"JFK": (0, 1.2), "KUL": (-2.6, -1.2), "NRT": (2.6, -1.2)},
+              pos={"JFK": (0, 1.2), "BOS": (-2.6, -1.2), "SEA": (2.6, -1.2)},
               tones={"cur": "node", "good": "route"}),
         HMap("graph", id="tickets", title="graph  (unused tickets; pop() takes the last one)"),
         Calls("dfs", "dfs({node})"),
@@ -84,28 +84,28 @@ lesson(
     time=("O(E log E)", "Sorting the E tickets dominates; the DFS itself uses every ticket exactly once."),
     space=("O(E)", "The adjacency lists, the route and the recursion stack."),
     tests=[
-        ('tickets=[["MUC","LHR"],["JFK","MUC"],["SFO","SJC"],["LHR","SFO"]]', ["JFK", "MUC", "LHR", "SFO", "SJC"]),
-        ('tickets=[["JFK","SFO"],["JFK","ATL"],["SFO","ATL"],["ATL","JFK"],["ATL","SFO"]]',
-         ["JFK", "ATL", "JFK", "SFO", "ATL", "SFO"]),
-        ('tickets=[["JFK","AAA"],["AAA","JFK"],["JFK","AAA"]]', ["JFK", "AAA", "JFK", "AAA"]),
+        ('tickets=[["LHR","CDG"],["JFK","LHR"],["AMS","FRA"],["CDG","AMS"]]', ["JFK", "LHR", "CDG", "AMS", "FRA"]),
+        ('tickets=[["JFK","LAX"],["JFK","ORD"],["LAX","ORD"],["ORD","JFK"],["ORD","LAX"]]',
+         ["JFK", "LAX", "ORD", "JFK", "ORD", "LAX"]),
+        ('tickets=[["JFK","BBB"],["BBB","JFK"],["JFK","BBB"]]', ["JFK", "BBB", "JFK", "BBB"]),
     ],
 )
 
 lesson(
     "min-cost-to-connect-all-points",
     pattern="Minimum spanning tree (Kruskal + Union-Find)",
-    statement="""Each point is `[x, y]`. Connecting two points costs their **Manhattan distance**
-    `|x1 − x2| + |y1 − y2|`. Return the minimum total cost to connect **all** points (so that any
-    point can be reached from any other).""",
+    statement="""Given 2D coordinates `points`, where linking `[x1, y1]` and `[x2, y2]` costs
+    `|x1 − x2| + |y1 − y2|`, compute the lowest total cable cost so every point connects to all
+    others.""",
     pre="""
     def _root(parent, x):
         while parent[x] != x:
             x = parent[x]
         return x
     """,
-    args="points=[[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]",
-    expected=20,
-    why="The cheapest connections are 1–3 (3), 0–1 (4), 3–4 (4) and 1–2 (9): 3 + 4 + 4 + 9 = 20.",
+    args="points=[[0, 0], [2, 1], [3, 8], [5, 1], [8, 0]]",
+    expected=18,
+    why="The cheapest connections are 0–1 (3), 1–3 (3), 3–4 (4) and 1–2 (8): 3 + 3 + 4 + 8 = 18.",
     picture="""Picture connecting houses with cables, where a cable costs its length along the streets. List
     every possible cable from cheapest to dearest. Go down the list and lay each cable, unless its
     two houses are already connected some other way, because then it would be wasted. When you reach
@@ -200,22 +200,22 @@ lesson(
     time=("O(n² log n)", "There are about n²/2 possible edges, and sorting them dominates."),
     space=("O(n²)", "The list of all edges."),
     tests=[
-        ("points=[[3, 12], [-2, 5], [-4, 1]]", 18),
-        ("points=[[0, 0]]", 0),
-        ("points=[[0, 0], [1, 1], [1, 0], [-1, 1]]", 4),
-        ("points=[[-1000000, -1000000], [1000000, 1000000]]", 4000000),
+        ("points=[[2, 9], [-1, 4], [-3, 0]]", 14),
+        ("points=[[5, 5]]", 0),
+        ("points=[[0, 0], [2, 2], [2, 0], [-2, 2]]", 8),
+        ("points=[[-500000, -500000], [500000, 500000]]", 2000000),
     ],
 )
 
 lesson(
     "network-delay-time",
     pattern="Dijkstra's shortest paths (min-heap)",
-    statement="""A network has `n` nodes labelled `1 … n`. `times[i] = [u, v, w]` means a signal
-    sent from `u` reaches `v` after `w` time units (one direction only). A signal starts at node
-    `k`. Return the time until **all** nodes have received it, or `-1` if some node never does.""",
-    args="times=[[1, 2, 4], [1, 3, 1], [3, 2, 2], [2, 4, 1]], n=4, k=1",
-    expected=4,
-    why="Node 3 gets the signal at time 1, node 2 at time 3 (through node 3, not the slow direct link) and node 4 at time 4.",
+    statement="""In a directed graph of `n` nodes (`1` to `n`), edges `times[i] = [u, v, w]` take
+    `w` time from `u` to `v`. A broadcast leaves node `k` at time 0; find when the last node
+    hears it, or `-1` if unreachable.""",
+    args="times=[[1, 3, 2], [1, 2, 6], [3, 2, 1], [2, 4, 2]], n=4, k=1",
+    expected=5,
+    why="Node 3 gets the signal at time 2, node 2 at time 3 (through node 3, not the slow direct link) and node 4 at time 5.",
     picture="""Picture news spreading from one town along one-way roads that take different times to travel.
     Always deal next with the town the news reaches *earliest* among those not dealt with yet; a
     heap keeps that town on top. From it, check whether its roads bring the news to a neighbour
@@ -312,20 +312,19 @@ lesson(
     time=("O(E log V)", "Each link can push one heap entry, and every push or pop costs O(log) of the heap size."),
     space=("O(V + E)", "Adjacency list, distance array and heap."),
     tests=[
-        ("times=[[2, 1, 1], [2, 3, 1], [3, 4, 1]], n=4, k=2", 2),
-        ("times=[[1, 2, 1]], n=2, k=1", 1),
-        ("times=[[1, 2, 1]], n=2, k=2", -1),
-        ("times=[[1, 2, 1], [2, 3, 2], [1, 3, 4]], n=3, k=1", 3),
+        ("times=[[3, 1, 2], [3, 2, 4], [1, 4, 5]], n=4, k=3", 7),
+        ("times=[[1, 2, 3]], n=2, k=1", 3),
+        ("times=[[2, 1, 4]], n=2, k=1", -1),
+        ("times=[[1, 2, 2], [2, 3, 3], [1, 3, 7]], n=3, k=1", 5),
     ],
 )
 
 lesson(
     "swim-in-rising-water",
     pattern="Dijkstra on a grid: minimise the highest cell on the path",
-    statement="""`grid[r][c]` is the elevation of each cell of an `n × n` grid. At time `t` the water
-    level is `t`, and you can swim between neighbouring cells only if **both** are at elevation
-    `≤ t`. Swimming takes no time. Return the earliest time at which you can get from the top-left
-    cell to the bottom-right cell.""",
+    statement="""Each cell `(r, c)` in an `n × n` elevation map `grid` has height `grid[r][c]`.
+    Water rises to depth `t` at step `t`, letting you cross orthogonally whenever both cells sit
+    at depth `≤ t`. Output the minimum `t` to travel from `(0, 0)` to `(n − 1, n − 1)`.""",
     code="""
     class Solution:
         def swimInWater(self, grid: List[List[int]]) -> int:
@@ -344,9 +343,9 @@ lesson(
                         visited.add((nr, nc))
                         heapq.heappush(min_heap, (max(time, grid[nr][nc]), nr, nc))
     """,
-    args="grid=[[0, 1, 2], [5, 8, 3], [7, 6, 4]]",
-    expected=4,
-    why="The path 0 → 1 → 2 → 3 → 4 along the top and right edge never climbs above 4; every other route passes a higher cell.",
+    args="grid=[[0, 2, 3], [8, 9, 4], [7, 6, 5]]",
+    expected=5,
+    why="The path 0 → 2 → 3 → 4 → 5 along the top and right edge never climbs above 5; every other route passes a higher cell.",
     picture="""Picture a pool of uneven tiles with the water slowly rising. You can step onto a tile once the
     water covers it, so a route needs a water level as high as its highest tile. Explore from the
     corner, always taking next the reachable tile that needs the *lowest* water level; a heap keeps
@@ -414,19 +413,19 @@ lesson(
     time=("O(n² log n)", "Each of the n² cells is pushed and popped at most once, at O(log n²) each."),
     space=("O(n²)", "The visited set and the heap."),
     tests=[
-        ("grid=[[0, 2], [1, 3]]", 3),
-        ("grid=[[0]]", 0),
-        ("grid=[[0,1,2,3,4],[24,23,22,21,5],[12,13,14,15,16],[11,17,18,19,20],[10,9,8,7,6]]", 16),
-        ("grid=[[3, 2], [0, 1]]", 3),
+        ("grid=[[1, 4], [2, 3]]", 3),
+        ("grid=[[5]]", 5),
+        ("grid=[[0,1,2,3],[15,14,13,4],[12,11,10,5],[9,8,7,6]]", 6),
+        ("grid=[[4, 3], [1, 2]]", 4),
     ],
 )
 
 lesson(
     "alien-dictionary",
     pattern="Build an order graph, then topological sort",
-    statement="""An alien language uses the same lowercase letters but in an unknown order. You are
-    given `words` that are already sorted by the alien alphabet. Return the letters in a valid
-    alien order, or `""` if the list is contradictory.""",
+    statement="""Lowercase English letters are ordered in an unfamiliar sequence, and `words` is
+    sorted under that unknown order. Reconstruct one consistent letter ordering covering the
+    alphabet present, or return `""` when rules clash.""",
     code="""
     class Solution:
         def alienOrder(self, words: List[str]) -> str:
@@ -459,9 +458,9 @@ lesson(
                 return ""  # a cycle: the rules contradict each other
             return "".join(result)
     """,
-    args='words=["wrt", "wrf", "er", "ett", "rftt"]',
-    expected="wertf",
-    why="wrt < wrf gives t → f, wrf < er gives w → e, er < ett gives r → t, and ett < rftt gives e → r.",
+    args='words=["pln", "pls", "la", "lna", "ap"]',
+    expected="plans",
+    why="pln < pls gives n → s, pls < la gives p → l, la < lna gives a → n, and lna < ap gives l → a.",
     picture="""Picture a dictionary written in an unknown alphabet. Compare each word with the next one: the
     first place where they differ gives one rule, *this letter comes before that one*. Collect all
     such rules. Then build the alphabet like a course timetable: start with the letters that need
@@ -476,7 +475,7 @@ lesson(
         Arr("words", tones={"cur": "[i, i + 1] if not result and 'queue' not in dir() else []"}, idx=False),
         Graph("list(graph)", adj="graph", directed=True, badges="in_degree",
               title="arrow a → b = “a comes before b”  (number = in-degree)",
-              pos={"w": (-4, 0.6), "e": (-2, -0.6), "r": (0, 0.6), "t": (2, -0.6), "f": (4, 0.6)},
+              pos={"p": (-4, 0.6), "l": (-2, -0.6), "a": (0, 0.6), "n": (2, -0.6), "s": (4, 0.6)},
               tones={"mark": "list(queue)", "good": "result", "cur": "char"}),
         Queue("queue", title="queue  (letters with nothing before them)"),
         Items("''.join(result)", id="result", title="result"),
@@ -557,21 +556,21 @@ lesson(
     time=("O(C)", "C is the total number of characters: every pair of neighbouring words is compared once, and the graph has at most 26 nodes."),
     space=("O(1)", "At most 26 letters and 26 × 26 arrows, independent of the input size."),
     tests=[
-        ('words=["z", "x"]', "zx"),
-        ('words=["z", "x", "z"]', ""),
-        ('words=["abc", "ab"]', ""),
-        ('words=["z", "z"]', "z"),
-        ('words=["ab", "abc"]', "abc"),
-        ('words=["ac", "ab", "zc", "zb"]', "aczb"),
+        ('words=["m", "k"]', "mk"),
+        ('words=["k", "m", "k"]', ""),
+        ('words=["xyz", "xy"]', ""),
+        ('words=["q", "q"]', "q"),
+        ('words=["mn", "mno"]', "mno"),
+        ('words=["ba", "bc", "da", "dc"]', "badc"),
     ],
 )
 
 lesson(
     "cheapest-flights-within-k-stops",
     pattern="Bellman-Ford limited to k + 1 rounds",
-    statement="""There are `n` cities and `flights[i] = [from, to, price]`. Return the cheapest
-    price from `src` to `dst` using **at most `k` stops** (so at most `k + 1` flights), or `-1` if
-    no such route exists.""",
+    statement="""Given `n` airports and directional tickets `flights[i] = [u, v, cost]`, find the
+    lowest total fare starting at `src` and ending at `dst` with no more than `k` layovers
+    (`k + 1` legs maximum), or `-1` if no route fits.""",
     code="""
     class Solution:
         def findCheapestPrice(self, n: int, flights: List[List[int]], src: int, dst: int, k: int) -> int:
@@ -587,9 +586,9 @@ lesson(
 
             return -1 if prices[dst] == float("inf") else prices[dst]
     """,
-    args="n=4, flights=[[0, 1, 100], [1, 2, 100], [2, 0, 100], [1, 3, 600], [2, 3, 200]], src=0, dst=3, k=1",
-    expected=700,
-    why="With one stop the only route is 0 → 1 → 3 for 100 + 600. The cheaper 0 → 1 → 2 → 3 (400) needs two stops.",
+    args="n=4, flights=[[0, 1, 150], [1, 2, 150], [2, 0, 150], [1, 3, 500], [2, 3, 100]], src=0, dst=3, k=1",
+    expected=650,
+    why="With one stop the only route is 0 → 1 → 3 for 150 + 500. The cheaper 0 → 1 → 2 → 3 (400) needs two stops.",
     picture="""Picture planning trips in rounds, where each round allows one more flight. At first only the
     start city has a known price, 0. In each round, try every flight once: if getting to `u` and
     then flying on to `v` is cheaper than what you knew for `v`, write the new price down. After `k
@@ -670,11 +669,11 @@ lesson(
     time=("O(k · (n + E))", "k + 1 rounds; each one copies the n prices and looks at all E flights once."),
     space=("O(n)", "Two price arrays."),
     tests=[
-        ("n=3, flights=[[0, 1, 100], [1, 2, 100], [0, 2, 500]], src=0, dst=2, k=1", 200),
-        ("n=3, flights=[[0, 1, 100], [1, 2, 100], [0, 2, 500]], src=0, dst=2, k=0", 500),
-        ("n=3, flights=[[0, 1, 100]], src=0, dst=2, k=1", -1),
-        ("n=4, flights=[[0, 1, 1], [0, 2, 5], [1, 2, 1], [2, 3, 1]], src=0, dst=3, k=1", 6),
-        ("n=5, flights=[[4, 1, 1], [1, 2, 3], [0, 3, 2], [0, 4, 10], [3, 1, 1], [1, 4, 3]], src=2, dst=1, k=1", -1),
+        ("n=3, flights=[[0, 1, 200], [1, 2, 200], [0, 2, 700]], src=0, dst=2, k=1", 400),
+        ("n=3, flights=[[0, 1, 200], [1, 2, 200], [0, 2, 700]], src=0, dst=2, k=0", 700),
+        ("n=3, flights=[[0, 2, 300]], src=0, dst=1, k=2", -1),
+        ("n=4, flights=[[0, 1, 2], [0, 2, 9], [1, 2, 2], [2, 3, 2]], src=0, dst=3, k=1", 11),
+        ("n=5, flights=[[4, 1, 2], [1, 2, 4], [0, 3, 3], [0, 4, 8], [3, 1, 2], [1, 4, 4]], src=2, dst=1, k=1", -1),
     ],
 )
 
