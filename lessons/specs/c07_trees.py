@@ -328,11 +328,11 @@ lesson(
 lesson(
     "subtree-of-another-tree",
     pattern="Try every node as the starting point",
-    statement="""Given two binary trees `s` and `t`, return `True` if `t` appears inside `s` as a
-    **subtree**: some node of `s`, together with *all* of its descendants, is identical to `t`.""",
-    args="s=T([3, 4, 5, 1, 2]), t=T([4, 1, 2])",
+    statement="""Check whether the entire tree `t` matches some node of `s` along with every
+    descendant underneath it, returning `True` if such an exact copy exists.""",
+    args="s=T([8, 2, 5, None, None, 4, 9]), t=T([5, 4, 9])",
     expected=True,
-    why="The node 4 in s, with its children 1 and 2, is exactly the tree t.",
+    why="Starting at node 5 inside s, that node and its children 4 and 9 match t completely.",
     picture="""Picture looking for a small pattern inside a big tree. Stand on each node of the big tree in
     turn and ask: if I start comparing here, does everything below match the small tree exactly? The
     first time the answer is yes, the small tree is a subtree.""",
@@ -384,21 +384,20 @@ lesson(
     },
     time=("O(m · n)", "In the worst case, each of the m nodes of s starts a comparison that visits up to n nodes of t."),
     space=("O(h)", "The recursion stack is as deep as the height of s."),
-    tests=[("s=T([3, 4, 5, 1, 2, None, None, None, None, 0]), t=T([4, 1, 2])", False),
-           ("s=T([1]), t=T([1])", True), ("s=T([1, 1]), t=T([1])", True)],
+    tests=[("s=T([8, 2, 5, None, None, 4, 9, 1]), t=T([5, 4, 9])", False),
+           ("s=T([]), t=T([2])", False), ("s=T([6, 6, 3, None, 6, None, None, 2]), t=T([6, 2])", True)],
 )
 
 lesson(
     "lowest-common-ancestor-of-a-binary-search-tree",
     pattern="Use the BST ordering to choose a side",
-    statement="""Given a **binary search tree** and two of its nodes `p` and `q`, return their lowest
-    common ancestor: the deepest node that has both `p` and `q` in its subtree (a node counts as
-    its own descendant).""",
-    args="root=T([6, 2, 8, 0, 4, 7, 9, None, None, 3, 5]), p=find(root, 3), q=find(root, 5)",
-    show_input="root = [6,2,8,0,4,7,9,None,None,3,5], p = node 3, q = node 5",
+    statement="""In a **binary search tree**, locate the deepest ancestor node shared by `p` and `q`,
+    remembering that either node may serve as an ancestor of itself.""",
+    args="root=T([20, 10, 30, 5, 15, 25, 35, None, None, 12, 18]), p=find(root, 12), q=find(root, 18)",
+    show_input="root = [20,10,30,5,15,25,35,None,None,12,18], p = node 12, q = node 18",
     result="_ret.val",
-    expected=4,
-    why="Nodes 3 and 5 are the two children of node 4, so 4 is the deepest node above both.",
+    expected=15,
+    why="Both 12 and 18 sit left of 20 and right of 10, then split into left and right children at node 15.",
     picture="""Picture a sorted family tree where everyone smaller lives to the left and everyone bigger to the
     right. Walk down from the top looking for two people. While both are smaller than where you
     stand, go left; while both are bigger, go right. The first place where they would go different
@@ -446,18 +445,19 @@ lesson(
     },
     time=("O(h)", "One step down the tree per comparison, so at most the height h."),
     space=("O(h)", "This recursive version uses one stack frame per level."),
-    tests=[("root=T([6, 2, 8, 0, 4, 7, 9, None, None, 3, 5]), p=find(root, 2), q=find(root, 8)", 6),
-           ("root=T([6, 2, 8, 0, 4, 7, 9, None, None, 3, 5]), p=find(root, 2), q=find(root, 4)", 2)],
+    tests=[("root=T([0, -10, 10, -15, -5, 5, 15]), p=find(root, -10), q=find(root, -5)", -10),
+           ("root=T([8, 3]), p=find(root, 8), q=find(root, 3)", 8),
+           ("root=T([20, 10, 30, 5, 15, 25, 35, None, None, 12, 18]), p=find(root, 5), q=find(root, 12)", 10)],
 )
 
 lesson(
     "binary-tree-level-order-traversal",
     pattern="Breadth-first search, one level at a time",
-    statement="""Given the `root` of a binary tree, return its node values **level by level**: a list
-    of lists, top level first, each level read from left to right.""",
-    args="root=T([3, 9, 20, None, None, 15, 7])",
-    expected=[[3], [9, 20], [15, 7]],
-    why="Level 0 is the root 3, level 1 holds 9 and 20, and level 2 holds 15 and 7.",
+    statement="""Collect all node values from a binary tree into grouped lists, ordered row by row
+    from top to bottom and left to right within each row.""",
+    args="root=T([5, 12, 8, 1, 4, None, 9])",
+    expected=[[5], [12, 8], [1, 4, 9]],
+    why="The root row holds 5, the middle row holds 12 and 8, and the bottom row holds 1, 4, and 9.",
     picture="""Picture a building whose floors are the levels of the tree. Visit it one floor at a time: write
     down everyone on the current floor from left to right, and meanwhile list who lives on the floor
     below. Then move down to that list and repeat, until there are no more floors.""",
@@ -510,14 +510,15 @@ lesson(
     },
     time=("O(n)", "Every node is read once."),
     space=("O(n)", "A level can hold up to about half of all nodes."),
-    tests=[("root=T([1])", [[1]]), ("root=T([])", []), ("root=T([1, 2, None, 3])", [[1], [2], [3]])],
+    tests=[("root=T([-4])", [[-4]]), ("root=T([7, None, 3, 6, None, None, 2])", [[7], [3], [6], [2]]),
+           ("root=T([2, 2, 2, 5])", [[2], [2, 2], [5]])],
 )
 
 lesson(
     "binary-tree-right-side-view",
     pattern="Breadth-first search: last node of each level",
-    statement="""Imagine standing to the **right** of a binary tree. Return the values of the nodes
-    you can see, from top to bottom.""",
+    statement="""Look at a binary tree edge-on from its right edge and list the value of every
+    visible node, ordered top down from the root row.""",
     code="""
     from collections import deque
 
@@ -543,9 +544,9 @@ lesson(
 
             return result
     """,
-    args="root=T([1, 2, 3, 4])",
-    expected=[1, 3, 4],
-    why="Node 3 hides node 2, but nothing stands to the right of node 4 on the bottom level.",
+    args="root=T([6, 2, 9, 4, 7, None, None, 8])",
+    expected=[6, 9, 7, 8],
+    why="On level 1 node 9 hides 2, on level 2 node 7 is furthest right, and on the bottom level 8 stands alone on the left branch.",
     picture="""Picture standing to the right of the tree and looking at it side-on: on every level you see only
     the node furthest to the right. So visit the tree level by level, from left to right, and from
     each level keep just its last node.""",
@@ -604,18 +605,18 @@ lesson(
     },
     time=("O(n)", "Every node passes through the queue once, and a deque removes its front item in O(1)."),
     space=("O(n)", "The queue holds up to one full level."),
-    tests=[("root=T([1, 2, 3, None, 5, None, 4])", [1, 3, 4]), ("root=T([1, None, 3])", [1, 3]),
-           ("root=T([])", [])],
+    tests=[("root=T([11])", [11]), ("root=T([5, 3, None, 1])", [5, 3, 1]),
+           ("root=T([10, 4, 15, 2, 6, 12, 20])", [10, 15, 20])],
 )
 
 lesson(
     "count-good-nodes-in-binary-tree",
     pattern="DFS carrying the maximum seen on the path",
-    statement="""A node of a binary tree is **good** if no node on the path from the root down to it
-    has a larger value. Return the number of good nodes.""",
-    args="root=T([3, 1, 4, 3, None, 1, 5])",
+    statement="""Call a tree node **good** whenever every ancestor along its root-to-node route holds
+    a value no greater than its own, and count how many nodes qualify.""",
+    args="root=T([4, 2, 6, 5, 1, 6, 3])",
     expected=4,
-    why="Good nodes: the root 3, the node 4, the node 5, and the lower 3 (path 3 → 1 → 3 has nothing above 3).",
+    why="Nodes 4, 5, the upper 6, and the equal lower 6 each reach or exceed every ancestor above them; 2, 1, and 3 fall short.",
     picture="""Picture walking down from the top of the tree carrying a note of the biggest value seen on the
     way so far. A node is *good* if its value is at least as big as the note, so nothing above it
     beats it. A good node updates the note before you walk on to its children.""",
@@ -672,7 +673,7 @@ lesson(
     },
     time=("O(n)", "Every node is visited once."),
     space=("O(h)", "The recursion stack is as deep as the tree's height h."),
-    tests=[("root=T([3, 3, None, 4, 2])", 3), ("root=T([1])", 1), ("root=T([2, None, 1])", 1)],
+    tests=[("root=T([-5, -2, -8, None, -2])", 3), ("root=T([9, 7, None, 4])", 1), ("root=T([0])", 1)],
 )
 
 lesson(
