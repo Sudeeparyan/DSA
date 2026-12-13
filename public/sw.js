@@ -9,7 +9,7 @@ const IMMUTABLE = /^\/(_next\/static|fonts)\//;
 
 // shown when a page that was never opened before is requested without a network
 const OFFLINE_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Offline · NeetCode 150</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Offline · Code Realm 150</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1018;color:#e8edf5;
 font:17px/1.6 "Segoe UI",system-ui,sans-serif;padding:1.25rem;box-sizing:border-box}
 main{max-width:30rem}h1{font-size:1.6rem;margin:0 0 .6rem}p{color:#a9b5c8;margin:0 0 1.2rem}

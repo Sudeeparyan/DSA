@@ -67,7 +67,7 @@ export function ProblemList({ groups, total }: { groups: Group[]; total: number 
   return (
     <div className="home">
       <header className="home-head">
-        <h1>Understand the NeetCode 150</h1>
+        <h1>Understand Code Realm 150</h1>
         <p>
           Pick a problem. You get the question in plain words, the idea that solves it, and a 3D
           walkthrough of the real solution running one line at a time.

@@ -70,7 +70,7 @@ export function getLesson(slug: string): Lesson | undefined {
   });
 }
 
-/** Every problem that has a lesson, in NeetCode roadmap order. */
+/** Every problem that has a lesson, in the NeetCode 150 list's order. */
 export function getLessonList(): LessonMeta[] {
   return getCatalog()
     .problems.filter((p) => hasLesson(p.slug))
