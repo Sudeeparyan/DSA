@@ -7,32 +7,32 @@
  "difficulty": "Medium",
  "url": "https://leetcode.com/problems/unique-paths/",
  "pattern": "Grid DP: paths from above + paths from the left",
- "statement": "A robot starts in the top-left corner of an `m × n` grid and can only move **right or down**. How many different paths lead to the bottom-right corner?",
+ "statement": "Count all distinct routes from the top-left square to the bottom-right square of an `m × n` board when every step must move **down or right**.",
  "example": {
-  "input": "m = 3, n = 4",
-  "output": "10",
-  "why": "Every path consists of 2 moves down and 3 moves right in some order: 5! / (2! · 3!) = 10."
+  "input": "m = 4, n = 4",
+  "output": "20",
+  "why": "Any route makes 3 downward and 3 rightward moves in some order: 6! / (3! · 3!) = 20."
  },
  "more": [
   {
-   "input": "m = 3, n = 7",
-   "output": "28"
+   "input": "m = 2, n = 5",
+   "output": "5"
   },
   {
-   "input": "m = 3, n = 2",
-   "output": "3"
+   "input": "m = 4, n = 2",
+   "output": "4"
   },
   {
-   "input": "m = 1, n = 1",
+   "input": "m = 1, n = 6",
    "output": "1"
   },
   {
-   "input": "m = 1, n = 9",
+   "input": "m = 5, n = 1",
    "output": "1"
   },
   {
-   "input": "m = 7, n = 3",
-   "output": "28"
+   "input": "m = 5, n = 5",
+   "output": "70"
   }
  ],
  "picture": "Picture the robot's grid as boxes, each saying *how many paths reach this cell*. The top row and the left column can each be reached in only one way, by going straight right or straight down. Every other cell is entered from the cell above or the cell to its left, so its count is the sum of those two. Fill the boxes row by row; the bottom-right box is the answer.",
@@ -58,15 +58,18 @@
   "spaceWhy": "The table (a single row would be enough, since only the row above is read)."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`m = 3, n = 4`**. Each step runs one highlighted line of the code.","views":[]},
-  {"line":4,"text":"Fill the whole table with 1. For the **top row** and the **left column** that is already the final answer: there is exactly one way to get there — straight along the edge. The inner cells are computed next.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1"},{"v":"1"},{"v":"1"},{"v":"1"}],[{"v":"1"},{"v":"1"},{"v":"1"},{"v":"1"}],[{"v":"1"},{"v":"1"},{"v":"1"},{"v":"1"}]]}]},
-  {"line":9,"text":"Cell (1, 1) is entered from above (1 paths) or from the left (1 paths): 1 + 1 = **2** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"alt"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"alt"},{"v":"2","tone":"good"},{"v":"1"},{"v":"1"}],[{"v":"1","tone":"seen"},{"v":"1"},{"v":"1"},{"v":"1"}]],"ptrs":[{"name":"i, j","r":1,"c":1}]}]},
-  {"line":9,"text":"Cell (1, 2) is entered from above (1 paths) or from the left (2 paths): 1 + 2 = **3** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"alt"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"alt"},{"v":"3","tone":"good"},{"v":"1"}],[{"v":"1","tone":"seen"},{"v":"1"},{"v":"1"},{"v":"1"}]],"ptrs":[{"name":"i, j","r":1,"c":2}]}]},
-  {"line":9,"text":"Cell (1, 3) is entered from above (1 paths) or from the left (3 paths): 1 + 3 = **4** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"alt"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"seen"},{"v":"3","tone":"alt"},{"v":"4","tone":"good"}],[{"v":"1","tone":"seen"},{"v":"1"},{"v":"1"},{"v":"1"}]],"ptrs":[{"name":"i, j","r":1,"c":3}]}]},
-  {"line":9,"text":"Cell (2, 1) is entered from above (2 paths) or from the left (1 paths): 2 + 1 = **3** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"alt"},{"v":"3","tone":"seen"},{"v":"4","tone":"seen"}],[{"v":"1","tone":"alt"},{"v":"3","tone":"good"},{"v":"1"},{"v":"1"}]],"ptrs":[{"name":"i, j","r":2,"c":1}]}]},
-  {"line":9,"text":"Cell (2, 2) is entered from above (3 paths) or from the left (3 paths): 3 + 3 = **6** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"seen"},{"v":"3","tone":"alt"},{"v":"4","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"3","tone":"alt"},{"v":"6","tone":"good"},{"v":"1"}]],"ptrs":[{"name":"i, j","r":2,"c":2}]}]},
-  {"line":9,"text":"Cell (2, 3) is entered from above (4 paths) or from the left (6 paths): 4 + 6 = **10** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"seen"},{"v":"3","tone":"seen"},{"v":"4","tone":"alt"}],[{"v":"1","tone":"seen"},{"v":"3","tone":"seen"},{"v":"6","tone":"alt"},{"v":"10","tone":"good"}]],"ptrs":[{"name":"i, j","r":2,"c":3}]}]},
-  {"line":12,"text":"The bottom-right cell holds the answer: **10** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"seen"},{"v":"3","tone":"seen"},{"v":"4","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"3","tone":"seen"},{"v":"6","tone":"seen"},{"v":"10","tone":"good"}]],"ptrs":[{"name":"i, j","r":2,"c":3}]}]},
-  {"line":12,"text":"Done — the answer is **`10`**. Every path consists of 2 moves down and 3 moves right in some order: 5! / (2! · 3!) = 10.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"seen"},{"v":"3","tone":"seen"},{"v":"4","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"3","tone":"seen"},{"v":"6","tone":"seen"},{"v":"10","tone":"good"}]],"ptrs":[{"name":"i, j","r":2,"c":3}]}],"final":true}
+  {"line":2,"text":"Our example: **`m = 4, n = 4`**. Each step runs one highlighted line of the code.","views":[]},
+  {"line":4,"text":"Fill the whole table with 1. For the **top row** and the **left column** that is already the final answer: there is exactly one way to get there — straight along the edge. The inner cells are computed next.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1"},{"v":"1"},{"v":"1"},{"v":"1"}],[{"v":"1"},{"v":"1"},{"v":"1"},{"v":"1"}],[{"v":"1"},{"v":"1"},{"v":"1"},{"v":"1"}],[{"v":"1"},{"v":"1"},{"v":"1"},{"v":"1"}]]}]},
+  {"line":9,"text":"Cell (1, 1) is entered from above (1 paths) or from the left (1 paths): 1 + 1 = **2** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"alt"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"alt"},{"v":"2","tone":"good"},{"v":"1"},{"v":"1"}],[{"v":"1","tone":"seen"},{"v":"1"},{"v":"1"},{"v":"1"}],[{"v":"1","tone":"seen"},{"v":"1"},{"v":"1"},{"v":"1"}]],"ptrs":[{"name":"i, j","r":1,"c":1}]}]},
+  {"line":9,"text":"Cell (1, 2) is entered from above (1 paths) or from the left (2 paths): 1 + 2 = **3** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"alt"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"alt"},{"v":"3","tone":"good"},{"v":"1"}],[{"v":"1","tone":"seen"},{"v":"1"},{"v":"1"},{"v":"1"}],[{"v":"1","tone":"seen"},{"v":"1"},{"v":"1"},{"v":"1"}]],"ptrs":[{"name":"i, j","r":1,"c":2}]}]},
+  {"line":9,"text":"Cell (1, 3) is entered from above (1 paths) or from the left (3 paths): 1 + 3 = **4** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"alt"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"seen"},{"v":"3","tone":"alt"},{"v":"4","tone":"good"}],[{"v":"1","tone":"seen"},{"v":"1"},{"v":"1"},{"v":"1"}],[{"v":"1","tone":"seen"},{"v":"1"},{"v":"1"},{"v":"1"}]],"ptrs":[{"name":"i, j","r":1,"c":3}]}]},
+  {"line":9,"text":"Cell (2, 1) is entered from above (2 paths) or from the left (1 paths): 2 + 1 = **3** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"alt"},{"v":"3","tone":"seen"},{"v":"4","tone":"seen"}],[{"v":"1","tone":"alt"},{"v":"3","tone":"good"},{"v":"1"},{"v":"1"}],[{"v":"1","tone":"seen"},{"v":"1"},{"v":"1"},{"v":"1"}]],"ptrs":[{"name":"i, j","r":2,"c":1}]}]},
+  {"line":9,"text":"Cell (2, 2) is entered from above (3 paths) or from the left (3 paths): 3 + 3 = **6** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"seen"},{"v":"3","tone":"alt"},{"v":"4","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"3","tone":"alt"},{"v":"6","tone":"good"},{"v":"1"}],[{"v":"1","tone":"seen"},{"v":"1"},{"v":"1"},{"v":"1"}]],"ptrs":[{"name":"i, j","r":2,"c":2}]}]},
+  {"line":9,"text":"Cell (2, 3) is entered from above (4 paths) or from the left (6 paths): 4 + 6 = **10** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"seen"},{"v":"3","tone":"seen"},{"v":"4","tone":"alt"}],[{"v":"1","tone":"seen"},{"v":"3","tone":"seen"},{"v":"6","tone":"alt"},{"v":"10","tone":"good"}],[{"v":"1","tone":"seen"},{"v":"1"},{"v":"1"},{"v":"1"}]],"ptrs":[{"name":"i, j","r":2,"c":3}]}]},
+  {"line":9,"text":"Cell (3, 1) is entered from above (3 paths) or from the left (1 paths): 3 + 1 = **4** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"seen"},{"v":"3","tone":"seen"},{"v":"4","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"3","tone":"alt"},{"v":"6","tone":"seen"},{"v":"10","tone":"seen"}],[{"v":"1","tone":"alt"},{"v":"4","tone":"good"},{"v":"1"},{"v":"1"}]],"ptrs":[{"name":"i, j","r":3,"c":1}]}]},
+  {"line":9,"text":"Cell (3, 2) is entered from above (6 paths) or from the left (4 paths): 6 + 4 = **10** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"seen"},{"v":"3","tone":"seen"},{"v":"4","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"3","tone":"seen"},{"v":"6","tone":"alt"},{"v":"10","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"4","tone":"alt"},{"v":"10","tone":"good"},{"v":"1"}]],"ptrs":[{"name":"i, j","r":3,"c":2}]}]},
+  {"line":9,"text":"Cell (3, 3) is entered from above (10 paths) or from the left (10 paths): 10 + 10 = **20** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"seen"},{"v":"3","tone":"seen"},{"v":"4","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"3","tone":"seen"},{"v":"6","tone":"seen"},{"v":"10","tone":"alt"}],[{"v":"1","tone":"seen"},{"v":"4","tone":"seen"},{"v":"10","tone":"alt"},{"v":"20","tone":"good"}]],"ptrs":[{"name":"i, j","r":3,"c":3}]}]},
+  {"line":12,"text":"The bottom-right cell holds the answer: **20** paths.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"seen"},{"v":"3","tone":"seen"},{"v":"4","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"3","tone":"seen"},{"v":"6","tone":"seen"},{"v":"10","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"4","tone":"seen"},{"v":"10","tone":"seen"},{"v":"20","tone":"good"}]],"ptrs":[{"name":"i, j","r":3,"c":3}]}]},
+  {"line":12,"text":"Done — the answer is **`20`**. Any route makes 3 downward and 3 rightward moves in some order: 6! / (3! · 3!) = 20.","views":[{"t":"grid","id":"dp","title":"dp[i][j] = number of paths from the top-left corner to (i, j)","cells":[[{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"},{"v":"1","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"2","tone":"seen"},{"v":"3","tone":"seen"},{"v":"4","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"3","tone":"seen"},{"v":"6","tone":"seen"},{"v":"10","tone":"seen"}],[{"v":"1","tone":"seen"},{"v":"4","tone":"seen"},{"v":"10","tone":"seen"},{"v":"20","tone":"good"}]],"ptrs":[{"name":"i, j","r":3,"c":3}]}],"final":true}
  ]
 }
