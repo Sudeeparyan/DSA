@@ -7,11 +7,11 @@ OUTSIDE = "list(range(left)) + list(range(right + 1, len(nums)))"
 lesson(
     "binary-search",
     pattern="Halve the search range",
-    statement="""Given a **sorted** array of distinct integers `nums` and a `target`, return the
-    index of `target`, or −1 if it is not in the array. The algorithm must run in O(log n) time.""",
-    args="nums=[1, 3, 5, 7, 9, 11, 13, 15, 17], target=11",
+    statement="""In an ascending list `nums` of unique numbers, locate the position of `target` in
+    O(log n) time, or answer −1 when `target` is absent.""",
+    args="nums=[2, 5, 8, 11, 14, 17, 20, 23, 26], target=17",
     expected=5,
-    why="nums[5] is 11.",
+    why="nums[5] is 17.",
     picture="""Picture looking up a word in a paper dictionary. You open it in the middle. If your word comes
     later in the alphabet, you ignore the whole first half; if it comes earlier, the whole second
     half. Each look throws away half of what is left, so even a list of a million words needs only
@@ -69,19 +69,19 @@ lesson(
     },
     time=("O(log n)", "Every comparison halves the range that is left."),
     space=("O(1)", "Three index variables."),
-    tests=[("nums=[-1, 0, 3, 5, 9, 12], target=9", 4), ("nums=[-1, 0, 3, 5, 9, 12], target=2", -1),
-           ("nums=[5], target=5", 0)],
+    tests=[("nums=[-5, -2, 1, 4, 7, 10], target=7", 4), ("nums=[-5, -2, 1, 4, 7, 10], target=3", -1),
+           ("nums=[9], target=9", 0), ("nums=[9], target=4", -1), ("nums=[], target=1", -1)],
 )
 
 lesson(
     "search-a-2d-matrix",
     pattern="Binary search over a flattened matrix",
-    statement="""Each row of `matrix` is sorted from left to right, and the first number of each row
-    is larger than the last number of the row above. Return `True` if `target` is in the matrix.
-    The solution must run in O(log(m · n)) time.""",
-    args="matrix=[[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], target=16",
+    statement="""A 2D grid `matrix` holds numbers rising across each row, where every row begins
+    strictly above the end of the prior row. Decide in O(log(m · n)) time whether `target`
+    appears anywhere in the grid.""",
+    args="matrix=[[2, 4, 6, 8], [12, 15, 19, 22], [25, 31, 36, 40]], target=19",
     expected=True,
-    why="16 is in row 1, column 2.",
+    why="19 sits in row 1, column 2.",
     picture="""Picture cutting the rows off the table and taping them end to end into one long strip. Each row
     starts where the row above ended, so the strip is sorted, and you can search it like a single
     list by halving. Nothing is really cut: a position on the strip is turned back into a row and a
@@ -141,19 +141,19 @@ lesson(
     },
     time=("O(log(m · n))", "A binary search over all m · n cells."),
     space=("O(1)", "A few index variables."),
-    tests=[("matrix=[[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], target=13", False),
-           ("matrix=[[1]], target=1", True), ("matrix=[[1, 3]], target=3", True)],
+    tests=[("matrix=[[2, 4, 6, 8], [12, 15, 19, 22], [25, 31, 36, 40]], target=14", False),
+           ("matrix=[[-3]], target=-3", True), ("matrix=[[4, 9]], target=9", True), ("matrix=[], target=1", False)],
 )
 
 lesson(
     "koko-eating-bananas",
     pattern="Binary search on the answer",
-    statement="""Koko has `piles` of bananas and `h` hours. Each hour she picks one pile and eats up
-    to `k` bananas from it (if the pile has fewer, she finishes it and waits). Return the
-    **smallest** eating speed `k` that lets her finish every pile within `h` hours.""",
-    args="piles=[3, 6, 7, 11], h=8",
+    statement="""Given banana `piles` and `h` hours, each hour lets Koko pick one pile and eat at
+    most `k` bananas from it (stopping early if the pile empties). Find the **minimum** integer
+    rate `k` to clear all piles inside `h` hours.""",
+    args="piles=[2, 5, 8, 12], h=8",
     expected=4,
-    why="At speed 4 the piles take 1 + 2 + 2 + 3 = 8 hours. At speed 3 they would take 10.",
+    why="At rate 4 the piles take 1 + 2 + 2 + 3 = 8 hours. At rate 3 they need 10.",
     picture="""Picture trying out eating speeds instead of searching a list. Speeds come in order: if one speed
     finishes in time, every faster speed does too. So guess the speed in the middle of the possible
     range and work out how many hours it would take. Too slow? Only faster speeds are worth trying.
@@ -219,17 +219,18 @@ lesson(
     },
     time=("O(n · log m)", "log m speeds are tested (m = largest pile), and each test adds up all n piles."),
     space=("O(1)", "Only a few numbers are stored."),
-    tests=[("piles=[30, 11, 23, 4, 20], h=5", 30), ("piles=[30, 11, 23, 4, 20], h=6", 23), ("piles=[1], h=1", 1)],
+    tests=[("piles=[24, 9, 18, 5, 15], h=5", 24), ("piles=[24, 9, 18, 5, 15], h=6", 18),
+           ("piles=[4], h=1", 4), ("piles=[5, 5, 5], h=6", 3)],
 )
 
 lesson(
     "find-minimum-in-rotated-sorted-array",
     pattern="Binary search against the right end",
-    statement="""A sorted array of distinct numbers has been **rotated**: some front part was moved
-    to the back, as in `[4,5,6,7,0,1,2]`. Return its smallest element in O(log n) time.""",
-    args="nums=[4, 5, 6, 7, 0, 1, 2]",
-    expected=0,
-    why="The array rises 4, 5, 6, 7, then drops to 0 — the smallest value sits right after the drop.",
+    statement="""An ascending list `nums` of unique integers was **shifted** circularly so a leading
+    segment wraps around to the end, like `[5,6,7,1,2,3]`. Find its lowest value in O(log n) time.""",
+    args="nums=[5, 6, 8, 9, 1, 2, 3]",
+    expected=1,
+    why="Values climb 5, 6, 8, 9, then fall to 1 — the minimum appears immediately after the fall.",
     picture="""Picture a sorted list that has been cut, with its front part moved to the back: `4 5 6 7 0 1 2`.
     It climbs, drops once, and climbs again, and the smallest number sits right after the drop. Look
     at the middle and compare it with the last number. If the middle is bigger, the drop is
@@ -282,17 +283,17 @@ lesson(
     },
     time=("O(log n)", "Half of the remaining range is discarded at every step."),
     space=("O(1)", "Three index variables."),
-    tests=[("nums=[3, 4, 5, 1, 2]", 1), ("nums=[11, 13, 15, 17]", 11), ("nums=[2, 1]", 1)],
+    tests=[("nums=[7, 8, 10, 2, 4]", 2), ("nums=[-5, -2, 0, 3]", -5), ("nums=[9, 4]", 4), ("nums=[42]", 42)],
 )
 
 lesson(
     "search-in-rotated-sorted-array",
     pattern="Binary search: one half is always sorted",
-    statement="""A sorted array of distinct numbers has been rotated (for example
-    `[4,5,6,7,0,1,2]`). Return the index of `target`, or −1 if it is absent, in O(log n) time.""",
-    args="nums=[6, 7, 8, 0, 1, 2, 4, 5], target=8",
+    statement="""Given a circularly shifted list `nums` of distinct ascending numbers (such as
+    `[5,6,7,1,2,3]`), find the position of `target` in O(log n) time, or −1 when missing.""",
+    args="nums=[7, 9, 11, 1, 2, 3, 5, 6], target=11",
     expected=2,
-    why="nums[2] is 8.",
+    why="nums[2] is 11.",
     picture="""Picture the same cut-and-moved sorted list. Split it in the middle and at least one half is
     still neatly sorted, because the single drop can only be in one of them. For the sorted half it
     is easy to tell whether the target could be inside: check whether it lies between that half's
@@ -353,20 +354,20 @@ lesson(
     },
     time=("O(log n)", "Each step identifies the sorted half and discards one half."),
     space=("O(1)", "Three index variables."),
-    tests=[("nums=[4, 5, 6, 7, 0, 1, 2], target=0", 4), ("nums=[4, 5, 6, 7, 0, 1, 2], target=3", -1),
-           ("nums=[1], target=0", -1), ("nums=[5, 1, 3], target=3", 2)],
+    tests=[("nums=[5, 6, 8, 9, 1, 2, 3], target=1", 4), ("nums=[5, 6, 8, 9, 1, 2, 3], target=4", -1),
+           ("nums=[-3], target=2", -1), ("nums=[8, 2, 5], target=5", 2), ("nums=[8, 2, 5], target=8", 0)],
 )
 
 lesson(
     "time-based-key-value-store",
     pattern="Hash map of time-sorted lists + binary search",
-    statement="""Design a store with `set(key, value, timestamp)` and `get(key, timestamp)`. `get`
-    returns the value that was set for `key` at the **latest time ≤ timestamp**, or an empty
-    string if nothing had been set by then. Timestamps passed to `set` always increase.""",
-    ops=["TimeMap()", "set('price', 'low', 1)", "set('price', 'mid', 4)", "set('price', 'high', 8)",
-         "get('price', 5)", "get('price', 8)", "get('price', 0)"],
-    expected=[None, None, None, None, "mid", "high", ""],
-    why="At time 5 the latest value is the one set at time 4. At time 0 nothing had been set yet.",
+    statement="""Build a versioned key-value map with two operations: `set(key, value, timestamp)`
+    stores a value for `key` at `timestamp`, and `get(key, timestamp)` yields the entry recorded
+    at the **highest time ≤ timestamp** (or `""` when none exists), assuming `set` times strictly rise.""",
+    ops=["TimeMap()", "set('mode', 'slow', 2)", "set('mode', 'fast', 6)", "set('mode', 'max', 9)",
+         "get('mode', 7)", "get('mode', 9)", "get('mode', 1)"],
+    expected=[None, None, None, None, "fast", "max", ""],
+    why="At time 7 the newest entry is from time 6. At time 1 no entry had been stored.",
     picture="""Picture a separate notebook for every key. Each new value is written on the next line, together
     with its time, and times only grow, so every notebook is in time order. To answer *what was the
     value at time t?*, open that key's notebook in the middle and keep halving until you reach the
@@ -449,21 +450,22 @@ lesson(
     time=("O(log n) per get", "`set` appends in O(1); `get` binary-searches the n entries of one key."),
     space=("O(n)", "Every value ever set is stored."),
     tests=[
-        (["TimeMap()", "set('foo', 'bar', 1)", "get('foo', 1)", "get('foo', 3)", "set('foo', 'bar2', 4)",
-          "get('foo', 4)", "get('foo', 5)", "get('zzz', 5)"],
-         [None, None, "bar", "bar", None, "bar2", "bar2", ""]),
+        (["TimeMap()", "set('k', 'v1', 2)", "get('k', 2)", "get('k', 5)", "set('k', 'v2', 7)",
+          "get('k', 7)", "get('k', 8)", "get('other', 8)"],
+         [None, None, "v1", "v1", None, "v2", "v2", ""]),
+        (["TimeMap()", "set('a', 'x', 10)", "set('a', 'y', 20)", "get('a', 5)", "get('a', 15)"],
+         [None, None, None, "", "x"]),
     ],
 )
 
 lesson(
     "median-of-two-sorted-arrays",
     pattern="Binary search on the partition",
-    statement="""Given two **sorted** arrays `nums1` and `nums2`, return the median of all their
-    numbers together. The required running time is O(log(m + n)), so the arrays cannot simply be
-    merged.""",
-    args="nums1=[1, 3, 8], nums2=[2, 5, 9]",
-    expected=4.0,
-    why="Together the numbers are 1, 2, 3, 5, 8, 9. The two middle ones are 3 and 5, and their average is 4.",
+    statement="""You receive two **ascending** lists `nums1` and `nums2`. Compute the overall median
+    across their combined elements in O(log(m + n)) time without performing a full merge.""",
+    args="nums1=[2, 4, 10], nums2=[3, 6, 12]",
+    expected=5.0,
+    why="Combined the numbers are 2, 3, 4, 6, 10, 12. The middle pair is 4 and 6, averaging to 5.",
     picture="""Picture two sorted rows of numbers, and you want the middle of all of them together. Draw a cut
     across each row so that the numbers left of the two cuts make up exactly half of all the
     numbers. The cuts are right when every number left of either cut is no bigger than every number
@@ -571,8 +573,9 @@ lesson(
     },
     time=("O(log(min(m, n)))", "The binary search runs only over cut positions of the shorter array."),
     space=("O(1)", "A handful of numbers."),
-    tests=[("nums1=[1, 3], nums2=[2]", 2.0), ("nums1=[1, 2], nums2=[3, 4]", 2.5), ("nums1=[], nums2=[1]", 1.0),
-           ("nums1=[2, 5, 9], nums2=[1, 3, 8]", 4.0), ("nums1=[4, 5, 6, 7], nums2=[1, 2]", 4.5)],
+    tests=[("nums1=[2, 5], nums2=[4]", 4.0), ("nums1=[-5, -1], nums2=[2, 6]", 0.5), ("nums1=[], nums2=[7]", 7.0),
+           ("nums1=[3, 7, 11], nums2=[1, 5, 9]", 6.0), ("nums1=[8, 9, 10, 11], nums2=[2, 4]", 8.5),
+           ("nums1=[5, 5], nums2=[5, 5]", 5.0)],
 )
 
 # end of c05_binary_search
