@@ -5,11 +5,11 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "merge-intervals",
     pattern="Sort by start, then sweep",
-    statement="""Given a list of intervals `[start, end]`, merge all intervals that overlap and
-    return the resulting list of non-overlapping intervals that covers the same ranges.""",
-    args="intervals=[[1, 3], [8, 10], [2, 6], [15, 18]]",
-    expected=[[1, 6], [8, 10], [15, 18]],
-    why="[1,3] and [2,6] overlap and become [1,6]; the other two touch nothing.",
+    statement="""From a collection of `[start, end]` ranges, combine every overlapping pair into one
+    interval and return the minimal sorted set of disjoint intervals covering the same span.""",
+    args="intervals=[[2, 5], [9, 12], [4, 8], [16, 20]]",
+    expected=[[2, 8], [9, 12], [16, 20]],
+    why="[2,5] and [4,8] overlap into [2,8]; the remaining two are disjoint.",
     picture="""Picture each interval as a strip of tape stuck along a ruler. Lay the strips out in order of
     where they start. Then walk along them: if the next strip starts before the current one ends,
     the two overlap, so join them into one longer strip. If it starts later, the current strip is
@@ -73,20 +73,21 @@ lesson(
     time=("O(n log n)", "Sorting dominates; the merge pass afterwards is a single O(n) sweep."),
     space=("O(n)", "The result list can hold up to n intervals when nothing overlaps."),
     tests=[
-        ("intervals=[[1, 4], [4, 5]]", [[1, 5]]),
-        ("intervals=[[1, 4], [2, 3]]", [[1, 4]]),
-        ("intervals=[[5, 6]]", [[5, 6]]),
+        ("intervals=[[3, 6], [6, 9]]", [[3, 9]]),
+        ("intervals=[[2, 8], [4, 5]]", [[2, 8]]),
+        ("intervals=[[7, 10]]", [[7, 10]]),
+        ("intervals=[]", []),
     ],
 )
 
 lesson(
     "insert-interval",
     pattern="One pass: left of it, right of it, or overlapping",
-    statement="""`intervals` is a list of non-overlapping intervals **sorted by start**. Insert
-    `newInterval` so that the list stays sorted and non-overlapping, merging wherever necessary.""",
-    args="intervals=[[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], newInterval=[4, 8]",
-    expected=[[1, 2], [3, 10], [12, 16]],
-    why="[4, 8] overlaps [3, 5], [6, 7] and [8, 10]; together they become [3, 10].",
+    statement="""Given disjoint intervals ordered by ascending start time, add `newInterval` into
+    its proper place while preserving sort order and merging any ranges that touch or overlap.""",
+    args="intervals=[[1, 2], [4, 6], [7, 9], [10, 12], [15, 18]], newInterval=[5, 11]",
+    expected=[[1, 2], [4, 12], [15, 18]],
+    why="[5, 11] overlaps [4, 6], [7, 9] and [10, 12], combining into [4, 12].",
     picture="""Picture a row of booked time slots, in order and not overlapping, and one new booking to fit in.
     Walk along the row. A slot that ends before the new booking starts stays as it is. A slot that
     overlaps the new booking melts into it, stretching it. Once a slot starts after the new booking
@@ -164,22 +165,22 @@ lesson(
     time=("O(n)", "One pass over the intervals."),
     space=("O(n)", "The result list."),
     tests=[
-        ("intervals=[[1, 3], [6, 9]], newInterval=[2, 5]", [[1, 5], [6, 9]]),
-        ("intervals=[], newInterval=[5, 7]", [[5, 7]]),
-        ("intervals=[[1, 5]], newInterval=[6, 8]", [[1, 5], [6, 8]]),
-        ("intervals=[[3, 5]], newInterval=[0, 1]", [[0, 1], [3, 5]]),
-        ("intervals=[[1, 5]], newInterval=[2, 3]", [[1, 5]]),
+        ("intervals=[[2, 4], [7, 10]], newInterval=[3, 8]", [[2, 10]]),
+        ("intervals=[], newInterval=[2, 6]", [[2, 6]]),
+        ("intervals=[[2, 4]], newInterval=[5, 9]", [[2, 4], [5, 9]]),
+        ("intervals=[[5, 8]], newInterval=[1, 3]", [[1, 3], [5, 8]]),
+        ("intervals=[[2, 9]], newInterval=[4, 6]", [[2, 9]]),
     ],
 )
 
 lesson(
     "non-overlapping-intervals",
     pattern="Greedy: keep the interval that ends first",
-    statement="""Given a list of intervals, return the **minimum number of intervals to remove** so
-    that the rest do not overlap. Intervals that only touch (`[1, 2]` and `[2, 3]`) do not overlap.""",
-    args="intervals=[[1, 2], [2, 3], [3, 4], [1, 3]]",
+    statement="""Count the **fewest intervals to discard** from `intervals` so no two kept ranges
+    overlap; sharing only an endpoint (like `[2, 4]` and `[4, 7]`) counts as valid.""",
+    args="intervals=[[2, 4], [4, 6], [6, 8], [2, 6]]",
     expected=1,
-    why="Removing [1, 3] leaves [1, 2], [2, 3], [3, 4], which only touch.",
+    why="Dropping [2, 6] leaves [2, 4], [4, 6], [6, 8], which merely share endpoints.",
     picture="""Picture booking one room for as many meetings as possible. Always take the meeting that finishes
     first: it frees the room soonest, so it leaves the most time for the others. Then take the next
     meeting that starts after it finishes, and so on. Every meeting you could not take is one that
@@ -244,22 +245,23 @@ lesson(
     time=("O(n log n)", "Sorting dominates; the scan afterwards is a single pass."),
     space=("O(1)", "A counter and one end time (besides the sort)."),
     tests=[
-        ("intervals=[[1, 2], [1, 2], [1, 2]]", 2),
-        ("intervals=[[1, 2], [2, 3]]", 0),
-        ("intervals=[[1, 100], [11, 22], [1, 11], [2, 12]]", 2),
-        ("intervals=[[0, 2], [1, 3], [2, 4], [3, 5], [4, 6]]", 2),
+        ("intervals=[[3, 5], [3, 5], [3, 5]]", 2),
+        ("intervals=[[3, 5], [5, 8]]", 0),
+        ("intervals=[[1, 50], [5, 10], [1, 5], [2, 12]]", 2),
+        ("intervals=[[-5, -2], [-2, 1], [-3, 0], [1, 4]]", 1),
+        ("intervals=[]", 0),
     ],
 )
 
 lesson(
     "meeting-rooms",
     pattern="Sort by start, compare neighbours",
-    statement="""Given the `[start, end]` times of meetings, return `True` if one person could
-    attend **all** of them, that is, if no two meetings overlap. A meeting may start exactly when
-    another one ends.""",
-    args="intervals=[[7, 10], [0, 5], [9, 12]]",
+    statement="""Each item in `intervals` is a meeting's `[start, end]` span. Decide whether a single
+    person can join **every** meeting without conflict, allowing back-to-back times where one begins
+    right as another finishes.""",
+    args="intervals=[[8, 12], [1, 4], [10, 14]]",
     expected=False,
-    why="The meeting [7, 10] is still running when [9, 12] starts.",
+    why="Session [8, 12] is still active when [10, 14] begins.",
     picture="""Picture one person's diary with the meetings written in order of start time. Now a clash can
     only show up between a meeting and the one written just before it. So read down the diary once:
     if any meeting starts before the one above it has finished, the person cannot go to both.""",
@@ -313,22 +315,22 @@ lesson(
     time=("O(n log n)", "Sorting; the check itself is one pass."),
     space=("O(1)", "Nothing besides the sort."),
     tests=[
-        ("intervals=[[7, 10], [2, 4]]", True),
-        ("intervals=[]", True),
-        ("intervals=[[1, 5], [5, 8]]", True),
-        ("intervals=[[1, 5], [4, 8]]", False),
-        ("intervals=[[0, 30], [5, 10], [15, 20]]", False),
+        ("intervals=[[6, 9], [1, 3]]", True),
+        ("intervals=[[4, 8]]", True),
+        ("intervals=[[2, 6], [6, 10]]", True),
+        ("intervals=[[2, 6], [5, 10]]", False),
+        ("intervals=[[0, 20], [3, 7], [12, 16]]", False),
     ],
 )
 
 lesson(
     "meeting-rooms-ii",
     pattern="Sort by start + min-heap of end times",
-    statement="""Given the `[start, end]` times of meetings, return the **minimum number of rooms**
-    needed so that no two meetings in the same room overlap.""",
-    args="intervals=[[0, 30], [15, 20], [5, 10]]",
+    statement="""From `[start, end]` schedule entries for meetings, compute the **fewest conference
+    rooms** required so no concurrent meetings share a room.""",
+    args="intervals=[[1, 25], [14, 18], [4, 9]]",
     expected=2,
-    why="[0, 30] occupies one room the whole time; [5, 10] and [15, 20] can share a second room.",
+    why="[1, 25] holds one room throughout; [4, 9] and [14, 18] share a second room.",
     picture="""Picture a manager handing out rooms as meetings begin, earliest start first. On a board they
     keep, for every room in use, the time its meeting ends, with the soonest at the top. When a
     meeting starts they only look at the top: if that room is already free, the new meeting takes it
@@ -398,23 +400,22 @@ lesson(
     time=("O(n log n)", "Sorting, plus one heap push/pop per meeting."),
     space=("O(n)", "The heap can hold one end time per meeting."),
     tests=[
-        ("intervals=[[7, 10], [2, 4]]", 1),
-        ("intervals=[]", 0),
-        ("intervals=[[1, 5], [2, 6], [3, 7]]", 3),
-        ("intervals=[[1, 5], [5, 8], [8, 9]]", 1),
-        ("intervals=[[0, 30], [5, 10], [15, 20]]", 2),
+        ("intervals=[[6, 9], [1, 3]]", 1),
+        ("intervals=[[4, 8]]", 1),
+        ("intervals=[[2, 7], [3, 8], [4, 9]]", 3),
+        ("intervals=[[2, 6], [6, 9], [9, 12]]", 1),
+        ("intervals=[[0, 20], [3, 7], [12, 16]]", 2),
     ],
 )
 
 lesson(
     "minimum-interval-to-include-each-query",
     pattern="Sort queries + min-heap of candidate intervals",
-    statement="""Given `intervals` and a list of `queries` (numbers), find for each query the
-    **size of the smallest interval that contains it** (`size = end − start + 1`), or `-1` if no
-    interval contains it. Return the answers in the original order of the queries.""",
-    args="intervals=[[1, 4], [2, 4], [3, 6], [4, 4]], queries=[2, 3, 4, 5]",
-    expected=[3, 3, 1, 4],
-    why="2 and 3 are inside [2, 4] (size 3); 4 is inside [4, 4] (size 1); 5 is only inside [3, 6] (size 4).",
+    statement="""For each target value in `queries`, determine the **length of the narrowest `[start, end]`
+    range** covering it (`end − start + 1`), outputting `-1` when uncovered, ordered to match `queries`.""",
+    args="intervals=[[2, 5], [3, 5], [4, 8], [5, 5]], queries=[3, 4, 5, 6]",
+    expected=[3, 3, 1, 5],
+    why="3 and 4 sit inside [3, 5] (size 3); 5 sits inside [5, 5] (size 1); 6 sits only inside [4, 8] (size 5).",
     picture="""Picture rulers of different lengths lying along a number line, and a list of numbers to look up.
     Look the numbers up from smallest to largest, so you only ever move forward. Before each number,
     add every ruler that starts at or before it to a pile that keeps the shortest ruler on top.
@@ -504,10 +505,10 @@ lesson(
     time=("O(n log n + q log q)", "Sorting both lists; each interval is pushed and popped at most once."),
     space=("O(n + q)", "The heap, the sorted queries and the answer array."),
     tests=[
-        ("intervals=[[2, 3], [2, 5], [1, 8], [20, 25]], queries=[2, 19, 5, 22]", [2, -1, 4, 6]),
-        ("intervals=[[1, 1]], queries=[1, 2]", [1, -1]),
-        ("intervals=[[5, 9]], queries=[1]", [-1]),
-        ("intervals=[[4, 5], [5, 8], [1, 9], [8, 10], [1, 6]], queries=[7, 9, 3, 9, 3]", [4, 3, 6, 3, 6]),
+        ("intervals=[[1, 2], [1, 4], [0, 7], [15, 20]], queries=[1, 12, 4, 17]", [2, -1, 4, 6]),
+        ("intervals=[[3, 3]], queries=[3, 4]", [1, -1]),
+        ("intervals=[[7, 11]], queries=[2]", [-1]),
+        ("intervals=[[5, 6], [6, 9], [2, 10], [9, 11], [2, 7]], queries=[8, 10, 4, 10, 4]", [4, 3, 6, 3, 6]),
     ],
 )
 
