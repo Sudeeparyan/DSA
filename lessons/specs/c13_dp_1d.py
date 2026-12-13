@@ -5,11 +5,11 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "climbing-stairs",
     pattern="DP on the last move (Fibonacci)",
-    statement="""You are climbing a staircase with `n` stairs. Each move you can climb **1 or 2**
-    stairs. In how many distinct ways can you reach the top?""",
-    args="n=5",
-    expected=8,
-    why="The counts for stairs 1 to 5 are 1, 2, 3, 5, 8 — each is the sum of the two before it.",
+    statement="""Count how many unique step sequences reach step `n` of a staircase when every
+    move climbs either `1` step or `2` steps.""",
+    args="n=6",
+    expected=13,
+    why="The counts for stairs 1 to 6 are 1, 2, 3, 5, 8, 13 — each is the sum of the two before it.",
     picture="""Picture standing on any stair. Your last move got you there from either one stair below or two
     stairs below. So the number of ways to reach a stair is the ways to reach the stair below plus
     the ways to reach the stair two below. Work upward from the bottom, remembering just the last
@@ -67,18 +67,18 @@ lesson(
     },
     time=("O(n)", "One addition per stair."),
     space=("O(1)", "Only the last two counts are kept."),
-    tests=[("n=1", 1), ("n=2", 2), ("n=3", 3), ("n=10", 89), ("n=45", 1836311903)],
+    tests=[("n=4", 5), ("n=7", 21), ("n=8", 34), ("n=12", 233), ("n=40", 165580141)],
 )
 
 lesson(
     "min-cost-climbing-stairs",
     pattern="DP: cheapest way to stand on each step",
-    statement="""`cost[i]` is the price of stepping on stair `i`. After paying it you may climb **one
-    or two** stairs. You may start on stair 0 or stair 1. Return the minimum total cost to reach
-    the top (the floor just past the last stair).""",
-    args="cost=[10, 15, 20, 5, 30]",
-    expected=20,
-    why="Start on stair 1 (pay 15), jump to stair 3 (pay 5), then jump over stair 4 to the top: 15 + 5 = 20.",
+    statement="""Each step `i` charges a fee `cost[i]` before allowing an advance of `1` or `2`
+    steps. Beginning from either index `0` or index `1`, find the cheapest fee total to step
+    beyond the final stair.""",
+    args="cost=[14, 19, 25, 6, 35]",
+    expected=25,
+    why="Start on stair 1 (pay 19), jump to stair 3 (pay 6), then jump over stair 4 to the top: 19 + 6 = 25.",
     picture="""Picture a price tag on every stair. To stand on a stair you pay its price, arriving from one or
     two stairs below, so the cheapest way to stand there is its price plus the cheaper of those two.
     Work up from the bottom, writing each answer into a row of boxes. The top is reached from one of
@@ -133,21 +133,21 @@ lesson(
     time=("O(n)", "One pass over the stairs."),
     space=("O(n)", "The dp array (two variables would be enough, since only the last two entries are used)."),
     tests=[
-        ("cost=[10, 15, 20]", 15),
-        ("cost=[1, 100, 1, 1, 1, 100, 1, 1, 100, 1]", 6),
-        ("cost=[0, 0]", 0),
-        ("cost=[5, 3]", 3),
+        ("cost=[8, 12, 16]", 12),
+        ("cost=[2, 50, 2, 2, 2, 50, 2, 2, 50, 2]", 12),
+        ("cost=[0, 0, 0]", 0),
+        ("cost=[9, 4]", 4),
     ],
 )
 
 lesson(
     "house-robber",
     pattern="DP: rob this house or skip it",
-    statement="""`nums[i]` is the money in house `i` along a street. Robbing two **adjacent** houses
-    triggers the alarm. Return the maximum amount you can rob.""",
-    args="nums=[2, 7, 9, 3, 1]",
-    expected=12,
-    why="Rob houses 0, 2 and 4: 2 + 9 + 1 = 12. No two of them are neighbours.",
+    statement="""Given an integer list `nums` showing the cash stored in each home along a row,
+    compute the largest haul possible without ever picking two side-by-side homes.""",
+    args="nums=[4, 8, 11, 5, 2]",
+    expected=17,
+    why="Rob houses 0, 2 and 4: 4 + 11 + 2 = 17. No two of them are neighbours.",
     picture="""Picture walking down the street, deciding house by house. At each house there are two choices:
     rob it and add the best total from two houses back (the house just before must be skipped), or
     skip it and keep the best total up to the house just before. A row of boxes remembers the best
@@ -201,15 +201,15 @@ lesson(
     },
     time=("O(n)", "One pass over the houses."),
     space=("O(n)", "The dp array (two variables would do, since only the last two entries are read)."),
-    tests=[("nums=[1, 2, 3, 1]", 4), ("nums=[5]", 5), ("nums=[2, 1, 1, 2]", 4), ("nums=[0, 0, 0]", 0), ("nums=[]", 0)],
+    tests=[("nums=[3, 1, 2, 4]", 7), ("nums=[9]", 9), ("nums=[6, 2, 2, 6]", 12), ("nums=[0, 0]", 0), ("nums=[1, 10, 3]", 10)],
 )
 
 lesson(
     "house-robber-ii",
     pattern="Circular street = two straight-line problems",
-    statement="""Same rule as House Robber — never rob two adjacent houses — but now the houses
-    stand in a **circle**, so the first and the last house are neighbours too. Return the maximum
-    amount you can rob.""",
+    statement="""Arrange the homes in a closed ring where the first and final entries touch each
+    other, and compute the highest cash total achievable without taking any two touching
+    homes.""",
     pre="""
     def _line(houses):
         prev = curr = 0
@@ -217,9 +217,9 @@ lesson(
             prev, curr = curr, max(prev + x, curr)
         return curr
     """,
-    args="nums=[2, 7, 9, 3, 1]",
-    expected=11,
-    why="On a straight street 2 + 9 + 1 = 12 would work, but in a circle house 0 and house 4 are neighbours. The best is 2 + 9 = 11.",
+    args="nums=[4, 9, 12, 5, 3]",
+    expected=16,
+    why="On a straight street 4 + 12 + 3 = 19 would work, but in a circle house 0 and house 4 are neighbours. The best is 4 + 12 = 16.",
     picture="""Picture the same street bent into a circle, so the first and the last house are neighbours and
     can never both be robbed. Solve it as two ordinary streets: one without the first house, one
     without the last. Each is the plain House Robber problem, and the better of the two answers is
@@ -292,17 +292,17 @@ lesson(
     },
     time=("O(n)", "Two passes over the houses."),
     space=("O(n)", "The two slices; the robbing itself uses only two variables."),
-    tests=[("nums=[2, 3, 2]", 3), ("nums=[1, 2, 3, 1]", 4), ("nums=[1, 2, 3]", 3), ("nums=[7]", 7), ("nums=[1, 2]", 2)],
+    tests=[("nums=[5, 6, 5]", 6), ("nums=[2, 4, 6, 3]", 8), ("nums=[3, 7, 5]", 7), ("nums=[11]", 11), ("nums=[4, 9]", 9)],
 )
 
 lesson(
     "longest-palindromic-substring",
     pattern="Expand around every centre",
-    statement="""Given a string `s`, return the longest substring of `s` that is a **palindrome**
-    (reads the same forwards and backwards).""",
-    args="s='babad'",
-    expected="bab",
-    why="'bab' is a palindrome of length 3. ('aba' is just as long; this code keeps the first one it finds.)",
+    statement="""Find the widest contiguous slice of `s` that spells the same letters left-to-right
+    and right-to-left.""",
+    args="s='mnoonp'",
+    expected="noon",
+    why="'noon' is a palindrome of length 4 around the gap between the two 'o's.",
     picture="""Picture every palindrome growing outward from its middle, like ripples: `aba` grows from the
     `b`, and `abba` grows from the gap between the two `b`s. So stand at every possible middle, each
     letter and each gap between two letters, and grow outward while the letters on both sides match.
@@ -374,17 +374,17 @@ lesson(
     time=("O(n²)", "2n − 1 centres, and each expansion can run across the whole string."),
     space=("O(n)", "Every expansion hands back its palindrome as a new string of up to n characters. "
                    "(Returning the two indexes instead would need only O(1).)"),
-    tests=[("s='cbbd'", "bb"), ("s='a'", "a"), ("s='ac'", "a"), ("s='racecar'", "racecar"), ("s='abba'", "abba")],
+    tests=[("s='dqqe'", "qq"), ("s='z'", "z"), ("s='xy'", "x"), ("s='madam'", "madam"), ("s='deed'", "deed")],
 )
 
 lesson(
     "palindromic-substrings",
     pattern="Expand around every centre and count",
-    statement="""Given a string `s`, return the **number** of substrings that are palindromes.
-    Substrings at different positions count separately, even if they consist of the same letters.""",
-    args="s='abba'",
+    statement="""Count all contiguous slices within `s` that read identically forward and backward;
+    identical text at distinct indices counts multiple times.""",
+    args="s='noon'",
     expected=6,
-    why="The four single letters, plus 'bb' and 'abba'.",
+    why="The four single letters, plus 'oo' and 'noon'.",
     picture="""Picture every palindrome growing outward from its middle, one matching pair of letters at a
     time, where each step of growth is one more palindrome. So stand at every middle (each letter,
     and each gap between two letters), grow outward while the two ends match, and count every step.
@@ -451,18 +451,18 @@ lesson(
     },
     time=("O(n²)", "2n − 1 centres, each expanded up to n/2 times."),
     space=("O(1)", "A few counters and indices."),
-    tests=[("s='abc'", 3), ("s='aaa'", 6), ("s='a'", 1), ("s=''", 0), ("s='racecar'", 10)],
+    tests=[("s='xyz'", 3), ("s='bbb'", 6), ("s='k'", 1), ("s='level'", 7), ("s='civic'", 7)],
 )
 
 lesson(
     "decode-ways",
     pattern="DP on the last one or two digits",
-    statement="""Letters are encoded as numbers: `A → 1`, `B → 2`, … `Z → 26`. Given a string of
-    digits `s`, return the number of ways to decode it into letters. A group may not have a leading
-    zero (`06` is not `6`), and `0` alone is not a letter.""",
-    args="s='11106'",
+    statement="""Digits map to uppercase letters (`1 → A` through `26 → Z`). Count every valid way
+    to split digit string `s` into letter codes, rejecting `'0'` by itself or any `'0x'`
+    pair.""",
+    args="s='21104'",
     expected=2,
-    why='"1 1 10 6" (AAJF) and "11 10 6" (KJF). The 0 can only be used as part of "10".',
+    why='"2 1 10 4" (BAJD) and "21 10 4" (UJD). The 0 can only be used as part of "10".',
     picture="""Picture reading the digits from the left and asking at each point: in how many ways can the
     digits so far be read? The last piece is either one digit (any digit except 0 is a letter) or
     two digits (10 to 26 is a letter). So the ways up to here are the ways up to one digit back, if
@@ -538,17 +538,17 @@ lesson(
     },
     time=("O(n)", "One pass over the digits."),
     space=("O(n)", "The dp array (the last two entries would be enough)."),
-    tests=[("s='12'", 2), ("s='226'", 3), ("s='06'", 0), ("s='0'", 0), ("s='10'", 1), ("s='27'", 1), ("s='100'", 0)],
+    tests=[("s='19'", 2), ("s='216'", 3), ("s='08'", 0), ("s='00'", 0), ("s='20'", 1), ("s='38'", 1), ("s='200'", 0)],
 )
 
 lesson(
     "coin-change",
     pattern="Unbounded knapsack: fewest coins for every amount",
-    statement="""You have coins of the given denominations (as many of each as you like). Return the
-    **fewest** coins needed to make up exactly `amount`, or `-1` if it cannot be done.""",
-    args="coins=[1, 3, 4], amount=6",
+    statement="""Using an unlimited supply of coin values from `coins`, compute the **minimum**
+    coin count summing to `amount`, or `-1` when impossible.""",
+    args="coins=[1, 4, 5], amount=8",
     expected=2,
-    why="3 + 3 = 6 uses two coins. (Greedy — always taking the largest coin — would give 4 + 1 + 1, three coins.)",
+    why="4 + 4 = 8 uses two coins. (Greedy — always taking the largest coin — would give 5 + 1 + 1 + 1, four coins.)",
     picture="""Picture a row of boxes, one for each amount from 0 up to the target, each saying *the fewest
     coins that make this amount*. The box for 0 says 0. With a coin worth 3, an amount `i` can be
     made from amount `i − 3` plus that one coin, so its box may improve to *box `i − 3`, plus 1*.
@@ -606,21 +606,21 @@ lesson(
     time=("O(amount × coins)", "Every amount is checked once for every coin."),
     space=("O(amount)", "One dp entry per amount."),
     tests=[
-        ("coins=[1, 2, 5], amount=11", 3),
-        ("coins=[2], amount=3", -1),
-        ("coins=[1], amount=0", 0),
-        ("coins=[186, 419, 83, 408], amount=6249", 20),
+        ("coins=[1, 2, 5], amount=13", 4),
+        ("coins=[3], amount=5", -1),
+        ("coins=[2], amount=0", 0),
+        ("coins=[5, 7], amount=19", 3),
     ],
 )
 
 lesson(
     "maximum-product-subarray",
     pattern="Track both the largest and the smallest product",
-    statement="""Given an integer array `nums`, find the contiguous subarray with the **largest
-    product** and return that product.""",
-    args="nums=[2, -3, 4, -2]",
-    expected=48,
-    why="The whole array: 2 × (−3) × 4 × (−2) = 48. The two negative numbers cancel each other.",
+    statement="""Compute the **highest product** obtainable from any non-empty contiguous slice of
+    integers `nums`.""",
+    args="nums=[3, -2, 5, -1]",
+    expected=30,
+    why="The whole array: 3 × (−2) × 5 × (−1) = 30. The two negative numbers cancel each other.",
     picture="""Picture walking along the numbers with two notes in your pocket: the biggest and the smallest
     product of a run that ends right here. You need the smallest one too, because a negative number
     flips signs: the most negative product, times a negative number, becomes the biggest. At each
@@ -678,18 +678,18 @@ lesson(
     },
     time=("O(n)", "One pass over the array, with a constant amount of work per number."),
     space=("O(1)", "Three numbers."),
-    tests=[("nums=[2, 3, -2, 4]", 6), ("nums=[-2, 0, -1]", 0), ("nums=[-2]", -2), ("nums=[-2, 3, -4]", 24),
-           ("nums=[0, 2]", 2), ("nums=[-1, -2, -3]", 6)],
+    tests=[("nums=[3, 2, -3, 5]", 6), ("nums=[-3, 0, -2]", 0), ("nums=[-4]", -4), ("nums=[-3, 2, -5]", 30),
+           ("nums=[0, 5]", 5), ("nums=[-2, -3, -4]", 12)],
 )
 
 lesson(
     "word-break",
     pattern="DP over prefixes",
-    statement="""Given a string `s` and a dictionary of words, return `True` if `s` can be cut into
-    a sequence of dictionary words. A word may be used more than once.""",
-    args='s="catsand", wordDict=["cats", "and", "cat"]',
+    statement="""Check whether text `s` can be partitioned end-to-end into words from `wordDict`,
+    reusing dictionary entries as often as needed.""",
+    args='s="pinecone", wordDict=["pin", "cone", "pine"]',
     expected=True,
-    why='"cats" + "and". (Starting with "cat" leaves "sand", which is not a word — the DP still finds the other cut.)',
+    why='"pine" + "cone". (Starting with "pin" leaves "econe", which is not a word — the DP still finds the other cut.)',
     picture="""Picture marking the points in the text where a cut could go, with every piece before it being a
     real word. The very start is such a point. A later point `i` is one too if, from some earlier
     marked point `j`, the text between `j` and `i` is a dictionary word. Mark the points from left
@@ -750,21 +750,21 @@ lesson(
                    "costs up to O(n) more."),
     space=("O(n)", "The dp array (plus the word set)."),
     tests=[
-        ('s="leetcode", wordDict=["leet", "code"]', True),
-        ('s="applepenapple", wordDict=["apple", "pen"]', True),
-        ('s="catsandog", wordDict=["cats", "dog", "sand", "and", "cat"]', False),
-        ('s="a", wordDict=["b"]', False),
+        ('s="codebook", wordDict=["code", "book"]', True),
+        ('s="teapottea", wordDict=["tea", "pot"]', True),
+        ('s="sanddogx", wordDict=["sand", "dog"]', False),
+        ('s="sunmoon", wordDict=["sun", "star"]', False),
     ],
 )
 
 lesson(
     "longest-increasing-subsequence",
     pattern="DP: best subsequence ending at each index",
-    statement="""Given an integer array `nums`, return the length of the longest **strictly
-    increasing subsequence**. A subsequence keeps the original order but may skip elements.""",
-    args="nums=[3, 1, 4, 2, 5]",
+    statement="""Compute the maximum element count of a **strictly rising** subsequence inside
+    `nums`, skipping items freely while preserving left-to-right order.""",
+    args="nums=[4, 2, 6, 3, 7]",
     expected=3,
-    why="For example 1, 4, 5 (or 3, 4, 5, or 1, 2, 5). No increasing subsequence has four elements.",
+    why="For example 2, 6, 7 (or 4, 6, 7, or 2, 3, 7). No increasing subsequence has four elements.",
     picture="""Picture each number asking: *what is the longest rising chain that ends with me?* A number can
     join the end of any chain that finishes with a smaller number before it, making that chain one
     longer. So each number looks back at every earlier, smaller number and extends the best chain it
@@ -826,22 +826,22 @@ lesson(
     time=("O(n²)", "Every pair (j, i) is compared once. (A patience-sorting variant with binary search reaches O(n log n).)"),
     space=("O(n)", "The dp array."),
     tests=[
-        ("nums=[10, 9, 2, 5, 3, 7, 101, 18]", 4),
-        ("nums=[0, 1, 0, 3, 2, 3]", 4),
-        ("nums=[7, 7, 7, 7]", 1),
-        ("nums=[5]", 1),
-        ("nums=[]", 0),
+        ("nums=[9, 8, 1, 4, 2, 6, 50, 12]", 4),
+        ("nums=[1, 2, 1, 4, 3, 4]", 4),
+        ("nums=[3, 3, 3, 3]", 1),
+        ("nums=[8]", 1),
+        ("nums=[-5, -2, -3, 0]", 3),
     ],
 )
 
 lesson(
     "partition-equal-subset-sum",
     pattern="0/1 knapsack: which sums are reachable?",
-    statement="""Given an array of positive integers `nums`, return `True` if it can be split into
-    two subsets whose sums are **equal**.""",
-    args="nums=[1, 5, 11, 5]",
+    statement="""Decide whether positive integer array `nums` can be divided into two disjoint groups
+    having identical total sums.""",
+    args="nums=[2, 4, 10, 4]",
     expected=True,
-    why="{1, 5, 5} and {11} both sum to 11.",
+    why="{2, 4, 4} and {10} both sum to 10.",
     picture="""Picture splitting the numbers into two piles with equal sums: each pile must hold exactly half
     of the total. So the question becomes: can some of the numbers add up to that half? Keep a row
     of boxes, one for every sum from 0 to the half, ticked when that sum can be made. At first only
@@ -904,11 +904,11 @@ lesson(
     time=("O(n × sum)", "For every number, every sum up to total / 2 is checked once."),
     space=("O(sum)", "One boolean per possible sum."),
     tests=[
-        ("nums=[1, 2, 3, 5]", False),
-        ("nums=[1, 2, 5]", False),
-        ("nums=[2, 2]", True),
-        ("nums=[3, 3, 3, 4, 5]", True),
-        ("nums=[100]", False),
+        ("nums=[1, 3, 5, 11]", False),
+        ("nums=[2, 3, 6]", False),
+        ("nums=[4, 4]", True),
+        ("nums=[2, 2, 2, 3, 5]", True),
+        ("nums=[50]", False),
     ],
 )
 

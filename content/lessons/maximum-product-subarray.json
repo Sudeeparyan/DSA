@@ -7,36 +7,36 @@
  "difficulty": "Medium",
  "url": "https://leetcode.com/problems/maximum-product-subarray/",
  "pattern": "Track both the largest and the smallest product",
- "statement": "Given an integer array `nums`, find the contiguous subarray with the **largest product** and return that product.",
+ "statement": "Compute the **highest product** obtainable from any non-empty contiguous slice of integers `nums`.",
  "example": {
-  "input": "nums = [2,-3,4,-2]",
-  "output": "48",
-  "why": "The whole array: 2 × (−3) × 4 × (−2) = 48. The two negative numbers cancel each other."
+  "input": "nums = [3,-2,5,-1]",
+  "output": "30",
+  "why": "The whole array: 3 × (−2) × 5 × (−1) = 30. The two negative numbers cancel each other."
  },
  "more": [
   {
-   "input": "nums = [2,3,-2,4]",
+   "input": "nums = [3,2,-3,5]",
    "output": "6"
   },
   {
-   "input": "nums = [-2,0,-1]",
+   "input": "nums = [-3,0,-2]",
    "output": "0"
   },
   {
-   "input": "nums = [-2]",
-   "output": "-2"
+   "input": "nums = [-4]",
+   "output": "-4"
   },
   {
-   "input": "nums = [-2,3,-4]",
-   "output": "24"
+   "input": "nums = [-3,2,-5]",
+   "output": "30"
   },
   {
-   "input": "nums = [0,2]",
-   "output": "2"
+   "input": "nums = [0,5]",
+   "output": "5"
   },
   {
-   "input": "nums = [-1,-2,-3]",
-   "output": "6"
+   "input": "nums = [-2,-3,-4]",
+   "output": "12"
   }
  ],
  "picture": "Picture walking along the numbers with two notes in your pocket: the biggest and the smallest product of a run that ends right here. You need the smallest one too, because a negative number flips signs: the most negative product, times a negative number, becomes the biggest. At each number, either start a fresh run there or extend the runs on your notes, and keep the best product seen anywhere.",
@@ -65,20 +65,20 @@
   "spaceWhy": "Three numbers."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`nums = [2,-3,4,-2]`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}]}]},
-  {"line":4,"text":"Start with the first number, 2: it is the largest product, the smallest product and the best result so far.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2","tone":"cur"},{"v":"-3"},{"v":"4"},{"v":"-2"}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"2"},{"k":"min_product","v":"2"},{"k":"result","v":"2"}]}]},
-  {"line":11,"text":"`nums[1]` = -3 is **negative**. Multiplying by it flips the order — the smallest product becomes the largest. So swap the two first: `max_product` = 2, `min_product` = 2.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}],"ptrs":[{"name":"i","at":1}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"2"},{"k":"min_product","v":"2"},{"k":"result","v":"2"}]}]},
-  {"line":14,"text":"Largest product **ending at index 1**: start fresh with -3, or extend: 2 × -3 = -6. The larger is **-3**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}],"ptrs":[{"name":"i","at":1}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"-3","changed":true},{"k":"min_product","v":"2"},{"k":"result","v":"2"}]}]},
-  {"line":15,"text":"Smallest product ending here: -3 alone, or 2 × -3 = -6. The smaller is **-6** — worth keeping, because a later negative number can flip it into a big positive.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}],"ptrs":[{"name":"i","at":1}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"-3"},{"k":"min_product","v":"-6","changed":true},{"k":"result","v":"2"}]}]},
-  {"line":18,"text":"Best product seen anywhere: max(2, -3) = **2**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}],"ptrs":[{"name":"i","at":1}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"-3"},{"k":"min_product","v":"-6"},{"k":"result","v":"2"}]}]},
-  {"line":14,"text":"Largest product **ending at index 2**: start fresh with 4, or extend: -3 × 4 = -12. The larger is **4**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}],"ptrs":[{"name":"i","at":2}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"4","changed":true},{"k":"min_product","v":"-6"},{"k":"result","v":"2"}]}]},
-  {"line":15,"text":"Smallest product ending here: 4 alone, or -6 × 4 = -24. The smaller is **-24** — worth keeping, because a later negative number can flip it into a big positive.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}],"ptrs":[{"name":"i","at":2}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"4"},{"k":"min_product","v":"-24","changed":true},{"k":"result","v":"2"}]}]},
-  {"line":18,"text":"Best product seen anywhere: max(2, 4) = **4**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}],"ptrs":[{"name":"i","at":2}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"4"},{"k":"min_product","v":"-24"},{"k":"result","v":"4","changed":true}]}]},
-  {"line":11,"text":"`nums[3]` = -2 is **negative**. Multiplying by it flips the order — the smallest product becomes the largest. So swap the two first: `max_product` = -24, `min_product` = 4.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}],"ptrs":[{"name":"i","at":3}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"-24","changed":true},{"k":"min_product","v":"4","changed":true},{"k":"result","v":"4"}]}]},
-  {"line":14,"text":"Largest product **ending at index 3**: start fresh with -2, or extend: -24 × -2 = 48. The larger is **48**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}],"ptrs":[{"name":"i","at":3}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"48","changed":true},{"k":"min_product","v":"4"},{"k":"result","v":"4"}]}]},
-  {"line":15,"text":"Smallest product ending here: -2 alone, or 4 × -2 = -8. The smaller is **-8** — worth keeping, because a later negative number can flip it into a big positive.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}],"ptrs":[{"name":"i","at":3}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"48"},{"k":"min_product","v":"-8","changed":true},{"k":"result","v":"4"}]}]},
-  {"line":18,"text":"Best product seen anywhere: max(4, 48) = **48**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}],"ptrs":[{"name":"i","at":3}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"48"},{"k":"min_product","v":"-8"},{"k":"result","v":"48","changed":true}]}]},
-  {"line":20,"text":"The largest product of any contiguous subarray is **48**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}],"ptrs":[{"name":"i","at":3}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"48"},{"k":"min_product","v":"-8"},{"k":"result","v":"48"}]}]},
-  {"line":20,"text":"Done — the answer is **`48`**. The whole array: 2 × (−3) × 4 × (−2) = 48. The two negative numbers cancel each other.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"-3"},{"v":"4"},{"v":"-2"}],"ptrs":[{"name":"i","at":3}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"48"},{"k":"min_product","v":"-8"},{"k":"result","v":"48"}]}],"final":true}
+  {"line":2,"text":"Our example: **`nums = [3,-2,5,-1]`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}]}]},
+  {"line":4,"text":"Start with the first number, 3: it is the largest product, the smallest product and the best result so far.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3","tone":"cur"},{"v":"-2"},{"v":"5"},{"v":"-1"}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"3"},{"k":"min_product","v":"3"},{"k":"result","v":"3"}]}]},
+  {"line":11,"text":"`nums[1]` = -2 is **negative**. Multiplying by it flips the order — the smallest product becomes the largest. So swap the two first: `max_product` = 3, `min_product` = 3.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}],"ptrs":[{"name":"i","at":1}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"3"},{"k":"min_product","v":"3"},{"k":"result","v":"3"}]}]},
+  {"line":14,"text":"Largest product **ending at index 1**: start fresh with -2, or extend: 3 × -2 = -6. The larger is **-2**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}],"ptrs":[{"name":"i","at":1}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"-2","changed":true},{"k":"min_product","v":"3"},{"k":"result","v":"3"}]}]},
+  {"line":15,"text":"Smallest product ending here: -2 alone, or 3 × -2 = -6. The smaller is **-6** — worth keeping, because a later negative number can flip it into a big positive.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}],"ptrs":[{"name":"i","at":1}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"-2"},{"k":"min_product","v":"-6","changed":true},{"k":"result","v":"3"}]}]},
+  {"line":18,"text":"Best product seen anywhere: max(3, -2) = **3**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}],"ptrs":[{"name":"i","at":1}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"-2"},{"k":"min_product","v":"-6"},{"k":"result","v":"3"}]}]},
+  {"line":14,"text":"Largest product **ending at index 2**: start fresh with 5, or extend: -2 × 5 = -10. The larger is **5**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}],"ptrs":[{"name":"i","at":2}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"5","changed":true},{"k":"min_product","v":"-6"},{"k":"result","v":"3"}]}]},
+  {"line":15,"text":"Smallest product ending here: 5 alone, or -6 × 5 = -30. The smaller is **-30** — worth keeping, because a later negative number can flip it into a big positive.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}],"ptrs":[{"name":"i","at":2}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"5"},{"k":"min_product","v":"-30","changed":true},{"k":"result","v":"3"}]}]},
+  {"line":18,"text":"Best product seen anywhere: max(3, 5) = **5**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}],"ptrs":[{"name":"i","at":2}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"5"},{"k":"min_product","v":"-30"},{"k":"result","v":"5","changed":true}]}]},
+  {"line":11,"text":"`nums[3]` = -1 is **negative**. Multiplying by it flips the order — the smallest product becomes the largest. So swap the two first: `max_product` = -30, `min_product` = 5.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}],"ptrs":[{"name":"i","at":3}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"-30","changed":true},{"k":"min_product","v":"5","changed":true},{"k":"result","v":"5"}]}]},
+  {"line":14,"text":"Largest product **ending at index 3**: start fresh with -1, or extend: -30 × -1 = 30. The larger is **30**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}],"ptrs":[{"name":"i","at":3}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"30","changed":true},{"k":"min_product","v":"5"},{"k":"result","v":"5"}]}]},
+  {"line":15,"text":"Smallest product ending here: -1 alone, or 5 × -1 = -5. The smaller is **-5** — worth keeping, because a later negative number can flip it into a big positive.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}],"ptrs":[{"name":"i","at":3}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"30"},{"k":"min_product","v":"-5","changed":true},{"k":"result","v":"5"}]}]},
+  {"line":18,"text":"Best product seen anywhere: max(5, 30) = **30**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}],"ptrs":[{"name":"i","at":3}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"30"},{"k":"min_product","v":"-5"},{"k":"result","v":"30","changed":true}]}]},
+  {"line":20,"text":"The largest product of any contiguous subarray is **30**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}],"ptrs":[{"name":"i","at":3}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"30"},{"k":"min_product","v":"-5"},{"k":"result","v":"30"}]}]},
+  {"line":20,"text":"Done — the answer is **`30`**. The whole array: 3 × (−2) × 5 × (−1) = 30. The two negative numbers cancel each other.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"-2"},{"v":"5"},{"v":"-1"}],"ptrs":[{"name":"i","at":3}]},{"t":"vars","id":"vars","items":[{"k":"max_product","v":"30"},{"k":"min_product","v":"-5"},{"k":"result","v":"30"}]}],"final":true}
  ]
 }
