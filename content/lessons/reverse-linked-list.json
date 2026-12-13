@@ -7,31 +7,35 @@
  "difficulty": "Easy",
  "url": "https://leetcode.com/problems/reverse-linked-list/",
  "pattern": "Three pointers: prev / current / next",
- "statement": "Given the `head` of a singly linked list, reverse the list and return the new head.",
+ "statement": "Flip every `next` link in a singly linked list so it runs backwards, starting from `head`, and return the new front node.",
  "example": {
-  "input": "head = [1,2,3]",
-  "output": "[3,2,1]",
-  "why": "Every arrow now points the other way, so the old tail (3) is the new head."
+  "input": "head = [4,7,9]",
+  "output": "[9,7,4]",
+  "why": "Each link turns around, making the former last node (9) the new front."
  },
  "more": [
   {
-   "input": "head = [1,2]",
-   "output": "[2,1]"
+   "input": "head = [8,3]",
+   "output": "[3,8]"
   },
   {
-   "input": "head = None",
-   "output": "[]"
+   "input": "head = [6]",
+   "output": "[6]"
   },
   {
-   "input": "head = [1,2,3,4,5]",
-   "output": "[5,4,3,2,1]"
+   "input": "head = [7,7,2]",
+   "output": "[2,7,7]"
+  },
+  {
+   "input": "head = [-2,0,5,11,14]",
+   "output": "[14,11,5,0,-2]"
   }
  ],
  "picture": "Picture a conga line where everyone has a hand on the shoulder of the person in front. To reverse the line, walk along it and turn each person around, so that their hand points at the person who was behind them. Before you turn someone, note who was in front of them, or you would lose track of the rest of the line.",
  "idea": [
   "Each node only knows its `next`. Reversing the list means making every arrow point the other way.",
   "Walk the list once with three pointers: `prev` (head of the part already reversed), `current` (the node being flipped) and `next_node` (a saved copy of the way forward).",
-  "For each node: **save** its next → **flip** its arrow back to `prev` → **slide** `prev` and `current` one step forward."
+  "For each node: **save** its next â†’ **flip** its arrow back to `prev` â†’ **slide** `prev` and `current` one step forward."
  ],
  "code": "class Solution:\n    def reverseList(self, head: ListNode) -> ListNode:\n        prev = None\n        current = head\n\n        while current:\n            next_node = current.next\n            current.next = prev\n            prev = current\n            current = next_node\n\n        return prev",
  "say": {
@@ -53,23 +57,23 @@
   "spaceWhy": "Only three pointers are used, no matter how long the list is."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`head = [1,2,3]`**. Each step runs one highlighted line of the code.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"next":2},{"id":2,"v":"2","x":1,"y":0,"next":3},{"id":3,"v":"3","x":2,"y":0}]}]},
-  {"line":3,"text":"`prev` is the head of the part that is **already reversed**. Nothing is reversed yet, so it starts as None.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"next":2},{"id":2,"v":"2","x":1,"y":0,"next":3},{"id":3,"v":"3","x":2,"y":0}],"ptrs":[{"name":"prev","at":null}]}]},
-  {"line":4,"text":"`current` is the node we are about to flip. Start at the head, node 1.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"next":2,"tone":"cur"},{"id":2,"v":"2","x":1,"y":0,"next":3},{"id":3,"v":"3","x":2,"y":0}],"ptrs":[{"name":"prev","at":null},{"name":"current","at":1}]}]},
-  {"line":7,"text":"We are about to overwrite `current.next`, so first **save** where it points: `next_node` = node 2. Without this we would lose the rest of the list.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"next":2,"tone":"cur"},{"id":2,"v":"2","x":1,"y":0,"next":3},{"id":3,"v":"3","x":2,"y":0}],"ptrs":[{"name":"prev","at":null},{"name":"current","at":1},{"name":"next_node","at":2}]}]},
-  {"line":8,"text":"**Flip the arrow**: node 1 now points back to None instead of forward.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"cur"},{"id":2,"v":"2","x":1,"y":0,"next":3},{"id":3,"v":"3","x":2,"y":0}],"ptrs":[{"name":"prev","at":null},{"name":"current","at":1},{"name":"next_node","at":2}]}]},
-  {"line":9,"text":"Node 1 is now the head of the reversed part, so move `prev` onto it.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"cur"},{"id":2,"v":"2","x":1,"y":0,"next":3},{"id":3,"v":"3","x":2,"y":0}],"ptrs":[{"name":"prev","at":1},{"name":"current","at":1},{"name":"next_node","at":2}]}]},
-  {"line":10,"text":"Step forward using the saved pointer: `current` = node 2.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"good"},{"id":2,"v":"2","x":1,"y":0,"next":3,"tone":"cur"},{"id":3,"v":"3","x":2,"y":0}],"ptrs":[{"name":"prev","at":1},{"name":"current","at":2},{"name":"next_node","at":2}]}]},
-  {"line":7,"text":"We are about to overwrite `current.next`, so first **save** where it points: `next_node` = node 3. Without this we would lose the rest of the list.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"good"},{"id":2,"v":"2","x":1,"y":0,"next":3,"tone":"cur"},{"id":3,"v":"3","x":2,"y":0}],"ptrs":[{"name":"prev","at":1},{"name":"current","at":2},{"name":"next_node","at":3}]}]},
-  {"line":8,"text":"**Flip the arrow**: node 2 now points back to node 1 instead of forward.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"good"},{"id":2,"v":"2","x":1,"y":0,"next":1,"tone":"cur"},{"id":3,"v":"3","x":2,"y":0}],"ptrs":[{"name":"prev","at":1},{"name":"current","at":2},{"name":"next_node","at":3}]}]},
-  {"line":9,"text":"Node 2 is now the head of the reversed part, so move `prev` onto it.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"good"},{"id":2,"v":"2","x":1,"y":0,"next":1,"tone":"cur"},{"id":3,"v":"3","x":2,"y":0}],"ptrs":[{"name":"prev","at":2},{"name":"current","at":2},{"name":"next_node","at":3}]}]},
-  {"line":10,"text":"Step forward using the saved pointer: `current` = node 3.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"good"},{"id":2,"v":"2","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"3","x":2,"y":0,"tone":"cur"}],"ptrs":[{"name":"prev","at":2},{"name":"current","at":3},{"name":"next_node","at":3}]}]},
-  {"line":7,"text":"We are about to overwrite `current.next`, so first **save** where it points: `next_node` = None. Without this we would lose the rest of the list.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"good"},{"id":2,"v":"2","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"3","x":2,"y":0,"tone":"cur"}],"ptrs":[{"name":"prev","at":2},{"name":"current","at":3},{"name":"next_node","at":null}]}]},
-  {"line":8,"text":"**Flip the arrow**: node 3 now points back to node 2 instead of forward.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"good"},{"id":2,"v":"2","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"3","x":2,"y":0,"next":2,"tone":"cur"}],"ptrs":[{"name":"prev","at":2},{"name":"current","at":3},{"name":"next_node","at":null}]}]},
-  {"line":9,"text":"Node 3 is now the head of the reversed part, so move `prev` onto it.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"good"},{"id":2,"v":"2","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"3","x":2,"y":0,"next":2,"tone":"cur"}],"ptrs":[{"name":"prev","at":3},{"name":"current","at":3},{"name":"next_node","at":null}]}]},
-  {"line":10,"text":"Step forward using the saved pointer: `current` = None.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"good"},{"id":2,"v":"2","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"3","x":2,"y":0,"next":2,"tone":"good"}],"ptrs":[{"name":"prev","at":3},{"name":"current","at":null},{"name":"next_node","at":null}]}]},
-  {"line":6,"text":"`current` is None — we walked off the end, so every arrow has been flipped.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"good"},{"id":2,"v":"2","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"3","x":2,"y":0,"next":2,"tone":"good"}],"ptrs":[{"name":"prev","at":3},{"name":"current","at":null},{"name":"next_node","at":null}]}]},
-  {"line":12,"text":"`prev` is on node 3, the new head. Return it.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"good"},{"id":2,"v":"2","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"3","x":2,"y":0,"next":2,"tone":"good"}],"ptrs":[{"name":"prev","at":3},{"name":"current","at":null},{"name":"next_node","at":null}]}]},
-  {"line":12,"text":"Done — the answer is **`[3,2,1]`**. Every arrow now points the other way, so the old tail (3) is the new head.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"1","x":0,"y":0,"tone":"good"},{"id":2,"v":"2","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"3","x":2,"y":0,"next":2,"tone":"good"}],"ptrs":[{"name":"prev","at":3},{"name":"current","at":null},{"name":"next_node","at":null}]}],"final":true}
+  {"line":2,"text":"Our example: **`head = [4,7,9]`**. Each step runs one highlighted line of the code.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"next":2},{"id":2,"v":"7","x":1,"y":0,"next":3},{"id":3,"v":"9","x":2,"y":0}]}]},
+  {"line":3,"text":"`prev` is the head of the part that is **already reversed**. Nothing is reversed yet, so it starts as None.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"next":2},{"id":2,"v":"7","x":1,"y":0,"next":3},{"id":3,"v":"9","x":2,"y":0}],"ptrs":[{"name":"prev","at":null}]}]},
+  {"line":4,"text":"`current` is the node we are about to flip. Start at the head, node 4.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"next":2,"tone":"cur"},{"id":2,"v":"7","x":1,"y":0,"next":3},{"id":3,"v":"9","x":2,"y":0}],"ptrs":[{"name":"prev","at":null},{"name":"current","at":1}]}]},
+  {"line":7,"text":"We are about to overwrite `current.next`, so first **save** where it points: `next_node` = node 7. Without this we would lose the rest of the list.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"next":2,"tone":"cur"},{"id":2,"v":"7","x":1,"y":0,"next":3},{"id":3,"v":"9","x":2,"y":0}],"ptrs":[{"name":"prev","at":null},{"name":"current","at":1},{"name":"next_node","at":2}]}]},
+  {"line":8,"text":"**Flip the arrow**: node 4 now points back to None instead of forward.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"cur"},{"id":2,"v":"7","x":1,"y":0,"next":3},{"id":3,"v":"9","x":2,"y":0}],"ptrs":[{"name":"prev","at":null},{"name":"current","at":1},{"name":"next_node","at":2}]}]},
+  {"line":9,"text":"Node 4 is now the head of the reversed part, so move `prev` onto it.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"cur"},{"id":2,"v":"7","x":1,"y":0,"next":3},{"id":3,"v":"9","x":2,"y":0}],"ptrs":[{"name":"prev","at":1},{"name":"current","at":1},{"name":"next_node","at":2}]}]},
+  {"line":10,"text":"Step forward using the saved pointer: `current` = node 7.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"good"},{"id":2,"v":"7","x":1,"y":0,"next":3,"tone":"cur"},{"id":3,"v":"9","x":2,"y":0}],"ptrs":[{"name":"prev","at":1},{"name":"current","at":2},{"name":"next_node","at":2}]}]},
+  {"line":7,"text":"We are about to overwrite `current.next`, so first **save** where it points: `next_node` = node 9. Without this we would lose the rest of the list.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"good"},{"id":2,"v":"7","x":1,"y":0,"next":3,"tone":"cur"},{"id":3,"v":"9","x":2,"y":0}],"ptrs":[{"name":"prev","at":1},{"name":"current","at":2},{"name":"next_node","at":3}]}]},
+  {"line":8,"text":"**Flip the arrow**: node 7 now points back to node 4 instead of forward.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"good"},{"id":2,"v":"7","x":1,"y":0,"next":1,"tone":"cur"},{"id":3,"v":"9","x":2,"y":0}],"ptrs":[{"name":"prev","at":1},{"name":"current","at":2},{"name":"next_node","at":3}]}]},
+  {"line":9,"text":"Node 7 is now the head of the reversed part, so move `prev` onto it.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"good"},{"id":2,"v":"7","x":1,"y":0,"next":1,"tone":"cur"},{"id":3,"v":"9","x":2,"y":0}],"ptrs":[{"name":"prev","at":2},{"name":"current","at":2},{"name":"next_node","at":3}]}]},
+  {"line":10,"text":"Step forward using the saved pointer: `current` = node 9.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"good"},{"id":2,"v":"7","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"9","x":2,"y":0,"tone":"cur"}],"ptrs":[{"name":"prev","at":2},{"name":"current","at":3},{"name":"next_node","at":3}]}]},
+  {"line":7,"text":"We are about to overwrite `current.next`, so first **save** where it points: `next_node` = None. Without this we would lose the rest of the list.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"good"},{"id":2,"v":"7","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"9","x":2,"y":0,"tone":"cur"}],"ptrs":[{"name":"prev","at":2},{"name":"current","at":3},{"name":"next_node","at":null}]}]},
+  {"line":8,"text":"**Flip the arrow**: node 9 now points back to node 7 instead of forward.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"good"},{"id":2,"v":"7","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"9","x":2,"y":0,"next":2,"tone":"cur"}],"ptrs":[{"name":"prev","at":2},{"name":"current","at":3},{"name":"next_node","at":null}]}]},
+  {"line":9,"text":"Node 9 is now the head of the reversed part, so move `prev` onto it.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"good"},{"id":2,"v":"7","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"9","x":2,"y":0,"next":2,"tone":"cur"}],"ptrs":[{"name":"prev","at":3},{"name":"current","at":3},{"name":"next_node","at":null}]}]},
+  {"line":10,"text":"Step forward using the saved pointer: `current` = None.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"good"},{"id":2,"v":"7","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"9","x":2,"y":0,"next":2,"tone":"good"}],"ptrs":[{"name":"prev","at":3},{"name":"current","at":null},{"name":"next_node","at":null}]}]},
+  {"line":6,"text":"`current` is None â€” we walked off the end, so every arrow has been flipped.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"good"},{"id":2,"v":"7","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"9","x":2,"y":0,"next":2,"tone":"good"}],"ptrs":[{"name":"prev","at":3},{"name":"current","at":null},{"name":"next_node","at":null}]}]},
+  {"line":12,"text":"`prev` is on node 9, the new head. Return it.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"good"},{"id":2,"v":"7","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"9","x":2,"y":0,"next":2,"tone":"good"}],"ptrs":[{"name":"prev","at":3},{"name":"current","at":null},{"name":"next_node","at":null}]}]},
+  {"line":12,"text":"Done — the answer is **`[9,7,4]`**. Each link turns around, making the former last node (9) the new front.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"4","x":0,"y":0,"tone":"good"},{"id":2,"v":"7","x":1,"y":0,"next":1,"tone":"good"},{"id":3,"v":"9","x":2,"y":0,"next":2,"tone":"good"}],"ptrs":[{"name":"prev","at":3},{"name":"current","at":null},{"name":"next_node","at":null}]}],"final":true}
  ]
 }

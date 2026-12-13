@@ -7,23 +7,27 @@
  "difficulty": "Easy",
  "url": "https://leetcode.com/problems/linked-list-cycle/",
  "pattern": "Fast and slow pointers",
- "statement": "Given the head of a linked list, return `True` if the list contains a **cycle** — that is, if following `next` pointers eventually leads back to a node already visited.",
+ "statement": "Detect whether stepping forward along `next` references from `head` traps you in an endless loop (returning `True`), or reaches `None` (returning `False`).",
  "example": {
-  "input": "head = [3,2,0,-4], where the last node links back to the node at index 1",
+  "input": "head = [8, 5, 1, 9, 4], where the last node links back to index 2",
   "output": "True",
-  "why": "After −4 the list goes back to 2, so walking it never ends."
+  "why": "From 4 the link jumps back to node 1 at index 2, creating an endless loop."
  },
  "more": [
   {
-   "input": "head = [1,2]",
+   "input": "head = [6,7,8]",
    "output": "True"
   },
   {
-   "input": "head = [1]",
+   "input": "head = None",
    "output": "False"
   },
   {
-   "input": "head = [1,2,3,4]",
+   "input": "head = [9]",
+   "output": "False"
+  },
+  {
+   "input": "head = [10,20,30,40]",
    "output": "False"
   }
  ],
@@ -31,7 +35,7 @@
  "idea": [
   "We could remember every visited node in a set and stop when one repeats, but that costs O(n) memory.",
   "Instead, send two runners down the list: `slow` moves one node per step, `fast` moves two.",
-  "With no cycle, `fast` simply reaches the end. With a cycle, `fast` can never leave it and closes the gap to `slow` by one node per step — so they are guaranteed to meet."
+  "With no cycle, `fast` simply reaches the end. With a cycle, `fast` can never leave it and closes the gap to `slow` by one node per step â€” so they are guaranteed to meet."
  ],
  "code": "class Solution:\n    def hasCycle(self, head: ListNode) -> bool:\n        if not head or not head.next:\n            return False\n\n        slow = head\n        fast = head.next\n\n        while slow != fast:\n            if not fast or not fast.next:\n                return False\n            slow = slow.next\n            fast = fast.next.next\n\n        return True",
  "say": {
@@ -55,12 +59,12 @@
   "spaceWhy": "Just two pointers."
  },
  "steps": [
-  {"line":2,"text":"Our example input is drawn on the stage. Each step runs one highlighted line of the code.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"3","x":0,"y":0,"next":2},{"id":2,"v":"2","x":1,"y":0,"next":3},{"id":3,"v":"0","x":2,"y":0,"next":4},{"id":4,"v":"-4","x":3,"y":0,"next":2}]}]},
-  {"line":7,"text":"Two runners: `slow` takes 1 step at a time and `fast` takes 2. If there is a loop, `fast` cannot run off the end — it keeps circling and must catch `slow`.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"3","x":0,"y":0,"next":2,"tone":"cur"},{"id":2,"v":"2","x":1,"y":0,"next":3,"tone":"alt"},{"id":3,"v":"0","x":2,"y":0,"next":4},{"id":4,"v":"-4","x":3,"y":0,"next":2}],"ptrs":[{"name":"slow","at":1},{"name":"fast","at":2}]}]},
-  {"line":13,"text":"`slow` steps to node 2; `fast` jumps two nodes to node -4.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"3","x":0,"y":0,"next":2},{"id":2,"v":"2","x":1,"y":0,"next":3,"tone":"cur"},{"id":3,"v":"0","x":2,"y":0,"next":4},{"id":4,"v":"-4","x":3,"y":0,"next":2,"tone":"alt"}],"ptrs":[{"name":"slow","at":2},{"name":"fast","at":4}]}]},
-  {"line":13,"text":"`slow` steps to node 0; `fast` jumps two nodes to node 0.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"3","x":0,"y":0,"next":2},{"id":2,"v":"2","x":1,"y":0,"next":3},{"id":3,"v":"0","x":2,"y":0,"next":4,"tone":"alt"},{"id":4,"v":"-4","x":3,"y":0,"next":2}],"ptrs":[{"name":"slow","at":3},{"name":"fast","at":3}]}]},
-  {"line":9,"text":"`slow` and `fast` are standing on the **same node** (0). That can only happen inside a loop.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"3","x":0,"y":0,"next":2},{"id":2,"v":"2","x":1,"y":0,"next":3},{"id":3,"v":"0","x":2,"y":0,"next":4,"tone":"good"},{"id":4,"v":"-4","x":3,"y":0,"next":2}],"ptrs":[{"name":"slow","at":3},{"name":"fast","at":3}]}]},
-  {"line":15,"text":"The runners met, so the list has a cycle → **True**.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"3","x":0,"y":0,"next":2},{"id":2,"v":"2","x":1,"y":0,"next":3},{"id":3,"v":"0","x":2,"y":0,"next":4,"tone":"good"},{"id":4,"v":"-4","x":3,"y":0,"next":2}],"ptrs":[{"name":"slow","at":3},{"name":"fast","at":3}]}]},
-  {"line":15,"text":"Done — the answer is **`True`**. After −4 the list goes back to 2, so walking it never ends.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"3","x":0,"y":0,"next":2},{"id":2,"v":"2","x":1,"y":0,"next":3},{"id":3,"v":"0","x":2,"y":0,"next":4,"tone":"good"},{"id":4,"v":"-4","x":3,"y":0,"next":2}],"ptrs":[{"name":"slow","at":3},{"name":"fast","at":3}]}],"final":true}
+  {"line":2,"text":"Our example input is drawn on the stage. Each step runs one highlighted line of the code.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"8","x":0,"y":0,"next":2},{"id":2,"v":"5","x":1,"y":0,"next":3},{"id":3,"v":"1","x":2,"y":0,"next":4},{"id":4,"v":"9","x":3,"y":0,"next":5},{"id":5,"v":"4","x":4,"y":0,"next":3}]}]},
+  {"line":7,"text":"Two runners: `slow` takes 1 step at a time and `fast` takes 2. If there is a loop, `fast` cannot run off the end â€” it keeps circling and must catch `slow`.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"8","x":0,"y":0,"next":2,"tone":"cur"},{"id":2,"v":"5","x":1,"y":0,"next":3,"tone":"alt"},{"id":3,"v":"1","x":2,"y":0,"next":4},{"id":4,"v":"9","x":3,"y":0,"next":5},{"id":5,"v":"4","x":4,"y":0,"next":3}],"ptrs":[{"name":"slow","at":1},{"name":"fast","at":2}]}]},
+  {"line":13,"text":"`slow` steps to node 5; `fast` jumps two nodes to node 9.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"8","x":0,"y":0,"next":2},{"id":2,"v":"5","x":1,"y":0,"next":3,"tone":"cur"},{"id":3,"v":"1","x":2,"y":0,"next":4},{"id":4,"v":"9","x":3,"y":0,"next":5,"tone":"alt"},{"id":5,"v":"4","x":4,"y":0,"next":3}],"ptrs":[{"name":"slow","at":2},{"name":"fast","at":4}]}]},
+  {"line":13,"text":"`slow` steps to node 1; `fast` jumps two nodes to node 1.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"8","x":0,"y":0,"next":2},{"id":2,"v":"5","x":1,"y":0,"next":3},{"id":3,"v":"1","x":2,"y":0,"next":4,"tone":"alt"},{"id":4,"v":"9","x":3,"y":0,"next":5},{"id":5,"v":"4","x":4,"y":0,"next":3}],"ptrs":[{"name":"slow","at":3},{"name":"fast","at":3}]}]},
+  {"line":9,"text":"`slow` and `fast` are standing on the **same node** (1). That can only happen inside a loop.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"8","x":0,"y":0,"next":2},{"id":2,"v":"5","x":1,"y":0,"next":3},{"id":3,"v":"1","x":2,"y":0,"next":4,"tone":"good"},{"id":4,"v":"9","x":3,"y":0,"next":5},{"id":5,"v":"4","x":4,"y":0,"next":3}],"ptrs":[{"name":"slow","at":3},{"name":"fast","at":3}]}]},
+  {"line":15,"text":"The runners met, so the list has a cycle â†’ **True**.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"8","x":0,"y":0,"next":2},{"id":2,"v":"5","x":1,"y":0,"next":3},{"id":3,"v":"1","x":2,"y":0,"next":4,"tone":"good"},{"id":4,"v":"9","x":3,"y":0,"next":5},{"id":5,"v":"4","x":4,"y":0,"next":3}],"ptrs":[{"name":"slow","at":3},{"name":"fast","at":3}]}]},
+  {"line":15,"text":"Done — the answer is **`True`**. From 4 the link jumps back to node 1 at index 2, creating an endless loop.","views":[{"t":"list","id":"list","nodes":[{"id":1,"v":"8","x":0,"y":0,"next":2},{"id":2,"v":"5","x":1,"y":0,"next":3},{"id":3,"v":"1","x":2,"y":0,"next":4,"tone":"good"},{"id":4,"v":"9","x":3,"y":0,"next":5},{"id":5,"v":"4","x":4,"y":0,"next":3}],"ptrs":[{"name":"slow","at":3},{"name":"fast","at":3}]}],"final":true}
  ]
 }

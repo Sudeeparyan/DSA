@@ -7,29 +7,29 @@
  "difficulty": "Easy",
  "url": "https://leetcode.com/problems/last-stone-weight/",
  "pattern": "Max-heap: repeatedly take the largest",
- "statement": "You have stones with positive weights. Each turn, smash the **two heaviest** stones `x ≥ y` together: if they are equal both are destroyed, otherwise the lighter one is destroyed and the heavier one is left with weight `x − y`. Return the weight of the last remaining stone, or 0 if none is left.",
+ "statement": "Smash the **two heaviest** positive-weight stones `x â‰¥ y` each round: equal weights vanish, while unequal weights destroy `y` and leave `x âˆ’ y`. Report the sole survivor's weight, or `0` when all vanish.",
  "example": {
-  "input": "stones = [2,7,4,1,8,1]",
+  "input": "stones = [3,9,5,2,6,2]",
   "output": "1",
-  "why": "8 vs 7 → 1, 4 vs 2 → 2, 2 vs 1 → 1, 1 vs 1 → gone. One stone of weight 1 remains."
+  "why": "9 vs 6 â†’ 3, 5 vs 3 â†’ 2, 3 vs 2 â†’ 1, 2 vs 2 â†’ gone. One stone of weight 1 survives."
  },
  "more": [
   {
-   "input": "stones = [1]",
-   "output": "1"
+   "input": "stones = [4]",
+   "output": "4"
   },
   {
-   "input": "stones = [2,2]",
+   "input": "stones = [5,5]",
    "output": "0"
   },
   {
-   "input": "stones = [3,7,2]",
-   "output": "2"
+   "input": "stones = [1,4,8,2]",
+   "output": "1"
   }
  ],
  "picture": "Picture a pile of stones where you can always grab the heaviest at once. Each turn, take the two heaviest and smash them together. If they weigh the same, both are gone; if not, a smaller stone of the difference goes back on the pile. Python's heap always hands out the *smallest* item first, so the code stores every weight with a minus sign: then the heaviest stone is the smallest number.",
  "idea": [
-  "Every turn we need the two heaviest stones *right now* — and the list keeps changing as new stones are pushed back.",
+  "Every turn we need the two heaviest stones *right now* â€” and the list keeps changing as new stones are pushed back.",
   "Re-sorting after every smash is wasteful. A **max-heap** hands us the largest item in O(log n) and accepts new items in O(log n).",
   "Python only has a min-heap, so store each weight as a **negative** number: the heaviest stone becomes the smallest value and sits on top."
  ],
@@ -44,7 +44,7 @@
   "10": "Take out the heaviest stone. The minus sign in front turns the stored `-8` back into `8`.",
   "11": "Take out the next heaviest.",
   "13": "Do the two weigh different amounts?",
-  "14": "Then a stone of the difference, `x − y`, survives: put it back (with its minus sign).",
+  "14": "Then a stone of the difference, `x âˆ’ y`, survives: put it back (with its minus sign).",
   "16": "If a stone is left, return its weight (minus sign removed); if none is left, return 0."
  },
  "complexity": {
@@ -54,23 +54,23 @@
   "spaceWhy": "The heap holds every stone."
  },
  "steps": [
-  {"line":4,"text":"Our example: **`stones = [2,7,4,1,8,1]`**. Each step runs one highlighted line of the code.","views":[]},
-  {"line":5,"text":"Python's `heapq` is a **min**-heap. Storing every weight as a negative number turns it into a max-heap. (The picture shows the real, positive weights.)","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"2","l":2,"r":3,"tone":"cur"},{"id":2,"v":"7","l":4,"r":5},{"id":3,"v":"4","l":6},{"id":4,"v":"1"},{"id":5,"v":"8"},{"id":6,"v":"1"}],"roots":[1],"shape":"circle"}]},
-  {"line":7,"text":"Heapify rearranges the list into a heap in O(n). The heaviest stone, **8**, is now on top.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"cur"},{"id":2,"v":"7","l":4,"r":5},{"id":3,"v":"4","l":6},{"id":4,"v":"1"},{"id":5,"v":"2"},{"id":6,"v":"1"}],"roots":[1],"shape":"circle"}]},
-  {"line":10,"text":"Pop the heaviest stone: `x` = **8**.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"7","l":2,"r":3,"tone":"cur"},{"id":2,"v":"2","l":4,"r":5},{"id":3,"v":"4"},{"id":4,"v":"1"},{"id":5,"v":"1"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"8"}]}]},
-  {"line":11,"text":"Pop the next heaviest: `y` = **7**. Smash 8 against 7.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"4","l":2,"r":3,"tone":"cur"},{"id":2,"v":"2","l":4},{"id":3,"v":"1"},{"id":4,"v":"1"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"8"},{"k":"y","v":"7"}]}]},
-  {"line":14,"text":"They differ, so the lighter one is destroyed and 8 − 7 = **1** is left. Push that back into the heap.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"4","l":2,"r":3,"tone":"cur"},{"id":2,"v":"2","l":4,"r":5},{"id":3,"v":"1"},{"id":4,"v":"1"},{"id":5,"v":"1"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"8"},{"k":"y","v":"7"}]}]},
-  {"line":10,"text":"Pop the heaviest stone: `x` = **4**.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"2","l":2,"r":3,"tone":"cur"},{"id":2,"v":"1","l":4},{"id":3,"v":"1"},{"id":4,"v":"1"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"4","changed":true},{"k":"y","v":"7"}]}]},
-  {"line":11,"text":"Pop the next heaviest: `y` = **2**. Smash 4 against 2.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"cur"},{"id":2,"v":"1"},{"id":3,"v":"1"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"4"},{"k":"y","v":"2","changed":true}]}]},
-  {"line":14,"text":"They differ, so the lighter one is destroyed and 4 − 2 = **2** is left. Push that back into the heap.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"2","l":2,"r":3,"tone":"cur"},{"id":2,"v":"1","l":4},{"id":3,"v":"1"},{"id":4,"v":"1"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"4"},{"k":"y","v":"2"}]}]},
-  {"line":10,"text":"Pop the heaviest stone: `x` = **2**.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"cur"},{"id":2,"v":"1"},{"id":3,"v":"1"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"2","changed":true},{"k":"y","v":"2"}]}]},
-  {"line":11,"text":"Pop the next heaviest: `y` = **1**. Smash 2 against 1.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","l":2,"tone":"cur"},{"id":2,"v":"1"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"2"},{"k":"y","v":"1","changed":true}]}]},
-  {"line":14,"text":"They differ, so the lighter one is destroyed and 2 − 1 = **1** is left. Push that back into the heap.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"cur"},{"id":2,"v":"1"},{"id":3,"v":"1"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"2"},{"k":"y","v":"1"}]}]},
-  {"line":10,"text":"Pop the heaviest stone: `x` = **1**.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","l":2,"tone":"cur"},{"id":2,"v":"1"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"1","changed":true},{"k":"y","v":"1"}]}]},
-  {"line":11,"text":"Pop the next heaviest: `y` = **1**. Smash 1 against 1.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","tone":"cur"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"1"},{"k":"y","v":"1"}]}]},
-  {"line":13,"text":"Both stones weigh 1, so they destroy each other completely. Nothing goes back into the heap.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","tone":"cur"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"1"},{"k":"y","v":"1"}]}]},
-  {"line":9,"text":"Fewer than two stones remain, so there is nothing left to smash.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","tone":"cur"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"1"},{"k":"y","v":"1"}]}]},
-  {"line":16,"text":"One stone is left with weight 1 → return **1**.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","tone":"cur"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"1"},{"k":"y","v":"1"}]}]},
-  {"line":16,"text":"Done — the answer is **`1`**. 8 vs 7 → 1, 4 vs 2 → 2, 2 vs 1 → 1, 1 vs 1 → gone. One stone of weight 1 remains.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","tone":"cur"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"1"},{"k":"y","v":"1"}]}],"final":true}
+  {"line":4,"text":"Our example: **`stones = [3,9,5,2,6,2]`**. Each step runs one highlighted line of the code.","views":[]},
+  {"line":5,"text":"Python's `heapq` is a **min**-heap. Storing every weight as a negative number turns it into a max-heap. (The picture shows the real, positive weights.)","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"3","l":2,"r":3,"tone":"cur"},{"id":2,"v":"9","l":4,"r":5},{"id":3,"v":"5","l":6},{"id":4,"v":"2"},{"id":5,"v":"6"},{"id":6,"v":"2"}],"roots":[1],"shape":"circle"}]},
+  {"line":7,"text":"Heapify rearranges the list into a heap in O(n). The heaviest stone, **9**, is now on top.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"9","l":2,"r":3,"tone":"cur"},{"id":2,"v":"6","l":4,"r":5},{"id":3,"v":"5","l":6},{"id":4,"v":"2"},{"id":5,"v":"3"},{"id":6,"v":"2"}],"roots":[1],"shape":"circle"}]},
+  {"line":10,"text":"Pop the heaviest stone: `x` = **9**.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"6","l":2,"r":3,"tone":"cur"},{"id":2,"v":"3","l":4,"r":5},{"id":3,"v":"5"},{"id":4,"v":"2"},{"id":5,"v":"2"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"9"}]}]},
+  {"line":11,"text":"Pop the next heaviest: `y` = **6**. Smash 9 against 6.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"5","l":2,"r":3,"tone":"cur"},{"id":2,"v":"3","l":4},{"id":3,"v":"2"},{"id":4,"v":"2"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"9"},{"k":"y","v":"6"}]}]},
+  {"line":14,"text":"They differ, so the lighter one is destroyed and 9 âˆ’ 6 = **3** is left. Push that back into the heap.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"5","l":2,"r":3,"tone":"cur"},{"id":2,"v":"3","l":4,"r":5},{"id":3,"v":"2"},{"id":4,"v":"2"},{"id":5,"v":"3"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"9"},{"k":"y","v":"6"}]}]},
+  {"line":10,"text":"Pop the heaviest stone: `x` = **5**.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"3","l":2,"r":3,"tone":"cur"},{"id":2,"v":"3","l":4},{"id":3,"v":"2"},{"id":4,"v":"2"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"5","changed":true},{"k":"y","v":"6"}]}]},
+  {"line":11,"text":"Pop the next heaviest: `y` = **3**. Smash 5 against 3.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"3","l":2,"r":3,"tone":"cur"},{"id":2,"v":"2"},{"id":3,"v":"2"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"5"},{"k":"y","v":"3","changed":true}]}]},
+  {"line":14,"text":"They differ, so the lighter one is destroyed and 5 âˆ’ 3 = **2** is left. Push that back into the heap.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"3","l":2,"r":3,"tone":"cur"},{"id":2,"v":"2","l":4},{"id":3,"v":"2"},{"id":4,"v":"2"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"5"},{"k":"y","v":"3"}]}]},
+  {"line":10,"text":"Pop the heaviest stone: `x` = **3**.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"2","l":2,"r":3,"tone":"cur"},{"id":2,"v":"2"},{"id":3,"v":"2"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"3","changed":true},{"k":"y","v":"3"}]}]},
+  {"line":11,"text":"Pop the next heaviest: `y` = **2**. Smash 3 against 2.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"2","l":2,"tone":"cur"},{"id":2,"v":"2"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"3"},{"k":"y","v":"2","changed":true}]}]},
+  {"line":14,"text":"They differ, so the lighter one is destroyed and 3 âˆ’ 2 = **1** is left. Push that back into the heap.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"2","l":2,"r":3,"tone":"cur"},{"id":2,"v":"2"},{"id":3,"v":"1"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"3"},{"k":"y","v":"2"}]}]},
+  {"line":10,"text":"Pop the heaviest stone: `x` = **2**.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"2","l":2,"tone":"cur"},{"id":2,"v":"1"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"2","changed":true},{"k":"y","v":"2"}]}]},
+  {"line":11,"text":"Pop the next heaviest: `y` = **2**. Smash 2 against 2.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","tone":"cur"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"2"},{"k":"y","v":"2"}]}]},
+  {"line":13,"text":"Both stones weigh 2, so they destroy each other completely. Nothing goes back into the heap.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","tone":"cur"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"2"},{"k":"y","v":"2"}]}]},
+  {"line":9,"text":"Fewer than two stones remain, so there is nothing left to smash.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","tone":"cur"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"2"},{"k":"y","v":"2"}]}]},
+  {"line":16,"text":"One stone is left with weight 1 â†’ return **1**.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","tone":"cur"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"2"},{"k":"y","v":"2"}]}]},
+  {"line":16,"text":"Done — the answer is **`1`**. 9 vs 6 â†’ 3, 5 vs 3 â†’ 2, 3 vs 2 â†’ 1, 2 vs 2 â†’ gone. One stone of weight 1 survives.","views":[{"t":"tree","id":"max_heap","title":"max-heap  (heaviest stone on top)","nodes":[{"id":1,"v":"1","tone":"cur"}],"roots":[1],"shape":"circle"},{"t":"vars","id":"vars","items":[{"k":"x","v":"2"},{"k":"y","v":"2"}]}],"final":true}
  ]
 }
