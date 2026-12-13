@@ -7,32 +7,32 @@
  "difficulty": "Medium",
  "url": "https://leetcode.com/problems/multiply-strings/",
  "pattern": "Grade-school multiplication, digit by digit",
- "statement": "Two non-negative integers are given as strings `num1` and `num2`. Return their product as a string — without converting the whole strings to integers.",
+ "statement": "Multiply two non-negative decimal strings `num1` and `num2` digit by digit, returning their exact string product without big-integer parsing.",
  "example": {
-  "input": "num1 = \"23\", num2 = \"45\"",
-  "output": "\"1035\"",
-  "why": "23 × 45 = 1035."
+  "input": "num1 = \"34\", num2 = \"56\"",
+  "output": "\"1904\"",
+  "why": "34 × 56 = 1904."
  },
  "more": [
   {
-   "input": "num1 = \"2\", num2 = \"3\"",
-   "output": "\"6\""
+   "input": "num1 = \"4\", num2 = \"7\"",
+   "output": "\"28\""
   },
   {
-   "input": "num1 = \"123\", num2 = \"456\"",
-   "output": "\"56088\""
+   "input": "num1 = \"234\", num2 = \"567\"",
+   "output": "\"132678\""
   },
   {
-   "input": "num1 = \"0\", num2 = \"52\"",
+   "input": "num1 = \"0\", num2 = \"91\"",
    "output": "\"0\""
   },
   {
-   "input": "num1 = \"999\", num2 = \"999\"",
-   "output": "\"998001\""
+   "input": "num1 = \"888\", num2 = \"99\"",
+   "output": "\"87912\""
   },
   {
-   "input": "num1 = \"9\", num2 = \"9\"",
-   "output": "\"81\""
+   "input": "num1 = \"8\", num2 = \"7\"",
+   "output": "\"56\""
   }
  ],
  "picture": "Picture long multiplication on paper, with a row of boxes for the answer. Multiply every digit of the first number by every digit of the second. Where each small product goes depends only on the two digits' positions: digit `i` times digit `j` lands in box `i + j + 1`. Add it to what that box already holds, keep the last digit there, and carry the rest into the box on its left.",
@@ -74,13 +74,13 @@
   "spaceWhy": "The result array."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`num1 = \"23\", num2 = \"45\"`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"2"},{"v":"3"}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"4"},{"v":"5"}]}]},
-  {"line":7,"text":"A 2-digit number times a 2-digit number has at most 4 digits, so `result` gets 4 cells. The product of digit i and digit j belongs in cell **i + j + 1**; its carry goes to cell **i + j**.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"2"},{"v":"3"}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"4"},{"v":"5"}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"0"},{"v":"0"},{"v":"0"},{"v":"0"}]}]},
-  {"line":14,"text":"3 × 5 = 15. Add what is already in cell 3: 15. Keep its last digit **5** in cell 3 and carry **1** into cell 2.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"2"},{"v":"3"}],"ptrs":[{"name":"i","at":1}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"4"},{"v":"5"}],"ptrs":[{"name":"j","at":1}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"0"},{"v":"0"},{"v":"1","tone":"alt"},{"v":"5","tone":"cur"}]}]},
-  {"line":14,"text":"3 × 4 = 12. Add what is already in cell 2: 13. Keep its last digit **3** in cell 2 and carry **1** into cell 1.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"2"},{"v":"3"}],"ptrs":[{"name":"i","at":1}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"4"},{"v":"5"}],"ptrs":[{"name":"j","at":0}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"0"},{"v":"1","tone":"alt"},{"v":"3","tone":"cur"},{"v":"5"}]}]},
-  {"line":14,"text":"2 × 5 = 10. Add what is already in cell 2: 13. Keep its last digit **3** in cell 2 and carry **1** into cell 1.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"2"},{"v":"3"}],"ptrs":[{"name":"i","at":0}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"4"},{"v":"5"}],"ptrs":[{"name":"j","at":1}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"0"},{"v":"2","tone":"alt"},{"v":"3","tone":"cur"},{"v":"5"}]}]},
-  {"line":14,"text":"2 × 4 = 8. Add what is already in cell 1: 10. Keep its last digit **0** in cell 1 and carry **1** into cell 0.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"2"},{"v":"3"}],"ptrs":[{"name":"i","at":0}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"4"},{"v":"5"}],"ptrs":[{"name":"j","at":0}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"1","tone":"alt"},{"v":"0","tone":"cur"},{"v":"3"},{"v":"5"}]}]},
-  {"line":16,"text":"Join the cells into a string and strip leading zeros: **1035**.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"2"},{"v":"3"}],"ptrs":[{"name":"i","at":0}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"4"},{"v":"5"}],"ptrs":[{"name":"j","at":0}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"1"},{"v":"0"},{"v":"3"},{"v":"5"}]}]},
-  {"line":16,"text":"Done — the answer is **`\"1035\"`**. 23 × 45 = 1035.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"2"},{"v":"3"}],"ptrs":[{"name":"i","at":0}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"4"},{"v":"5"}],"ptrs":[{"name":"j","at":0}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"1"},{"v":"0"},{"v":"3"},{"v":"5"}]}],"final":true}
+  {"line":2,"text":"Our example: **`num1 = \"34\", num2 = \"56\"`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"3"},{"v":"4"}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"5"},{"v":"6"}]}]},
+  {"line":7,"text":"A 2-digit number times a 2-digit number has at most 4 digits, so `result` gets 4 cells. The product of digit i and digit j belongs in cell **i + j + 1**; its carry goes to cell **i + j**.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"3"},{"v":"4"}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"5"},{"v":"6"}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"0"},{"v":"0"},{"v":"0"},{"v":"0"}]}]},
+  {"line":14,"text":"4 × 6 = 24. Add what is already in cell 3: 24. Keep its last digit **4** in cell 3 and carry **2** into cell 2.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"3"},{"v":"4"}],"ptrs":[{"name":"i","at":1}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"5"},{"v":"6"}],"ptrs":[{"name":"j","at":1}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"0"},{"v":"0"},{"v":"2","tone":"alt"},{"v":"4","tone":"cur"}]}]},
+  {"line":14,"text":"4 × 5 = 20. Add what is already in cell 2: 22. Keep its last digit **2** in cell 2 and carry **2** into cell 1.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"3"},{"v":"4"}],"ptrs":[{"name":"i","at":1}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"5"},{"v":"6"}],"ptrs":[{"name":"j","at":0}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"0"},{"v":"2","tone":"alt"},{"v":"2","tone":"cur"},{"v":"4"}]}]},
+  {"line":14,"text":"3 × 6 = 18. Add what is already in cell 2: 20. Keep its last digit **0** in cell 2 and carry **2** into cell 1.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"3"},{"v":"4"}],"ptrs":[{"name":"i","at":0}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"5"},{"v":"6"}],"ptrs":[{"name":"j","at":1}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"0"},{"v":"4","tone":"alt"},{"v":"0","tone":"cur"},{"v":"4"}]}]},
+  {"line":14,"text":"3 × 5 = 15. Add what is already in cell 1: 19. Keep its last digit **9** in cell 1 and carry **1** into cell 0.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"3"},{"v":"4"}],"ptrs":[{"name":"i","at":0}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"5"},{"v":"6"}],"ptrs":[{"name":"j","at":0}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"1","tone":"alt"},{"v":"9","tone":"cur"},{"v":"0"},{"v":"4"}]}]},
+  {"line":16,"text":"Join the cells into a string and strip leading zeros: **1904**.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"3"},{"v":"4"}],"ptrs":[{"name":"i","at":0}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"5"},{"v":"6"}],"ptrs":[{"name":"j","at":0}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"1"},{"v":"9"},{"v":"0"},{"v":"4"}]}]},
+  {"line":16,"text":"Done — the answer is **`\"1904\"`**. 34 × 56 = 1904.","views":[{"t":"array","id":"num1","title":"num1","cells":[{"v":"3"},{"v":"4"}],"ptrs":[{"name":"i","at":0}]},{"t":"array","id":"num2","title":"num2","cells":[{"v":"5"},{"v":"6"}],"ptrs":[{"name":"j","at":0}]},{"t":"array","id":"result","title":"result  (one digit per cell)","cells":[{"v":"1"},{"v":"9"},{"v":"0"},{"v":"4"}]}],"final":true}
  ]
 }

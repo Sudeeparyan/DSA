@@ -7,24 +7,24 @@
  "difficulty": "Medium",
  "url": "https://leetcode.com/problems/rotate-image/",
  "pattern": "Transpose, then reverse each row",
- "statement": "Rotate an `n × n` matrix by **90 degrees clockwise**, in place (without allocating a second matrix).",
+ "statement": "Turn an `n × n` square grid a quarter turn clockwise directly inside the input array, using no extra grid.",
  "example": {
-  "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
-  "output": "[[7,4,1],[8,5,2],[9,6,3]]",
-  "why": "The first column, read from the bottom up (7, 4, 1), has become the first row."
+  "input": "matrix = [[2,4,6],[8,1,3],[5,7,9]]",
+  "output": "[[5,8,2],[7,1,4],[9,3,6]]",
+  "why": "The first column, read from the bottom up (5, 8, 2), has become the first row."
  },
  "more": [
   {
-   "input": "matrix = [[5,1,9,11],\n          [2,4,8,10],\n          [13,3,6,7],\n          [15,14,12,16]]",
-   "output": "[[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]"
+   "input": "matrix = [[10,2,8,12],\n          [4,6,9,11],\n          [14,5,7,3],\n          [16,15,13,1]]",
+   "output": "[[16,14,4,10],[15,5,6,2],[13,7,9,8],[1,3,11,12]]"
   },
   {
-   "input": "matrix = [[1]]",
-   "output": "[[1]]"
+   "input": "matrix = [[7]]",
+   "output": "[[7]]"
   },
   {
-   "input": "matrix = [[1,2],[3,4]]",
-   "output": "[[3,1],[4,2]]"
+   "input": "matrix = [[5,6],[7,8]]",
+   "output": "[[7,5],[8,6]]"
   }
  ],
  "picture": "Picture the numbers printed on a square card. A quarter turn clockwise can be done with two flips. First flip the card over the diagonal that runs from the top-left corner to the bottom-right one, so every row becomes a column. Then flip each row left to right. Together the two flips put every number exactly where a quarter turn would.",
@@ -62,14 +62,14 @@
   "spaceWhy": "Only swaps inside the matrix."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`matrix = [[1,2,3],[4,5,6],[7,8,9]]`**. Each step runs one highlighted line of the code.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"1"},{"v":"2"},{"v":"3"}],[{"v":"4"},{"v":"5"},{"v":"6"}],[{"v":"7"},{"v":"8"},{"v":"9"}]]}]},
-  {"line":6,"text":"A 90° clockwise rotation = **transpose** (mirror across the diagonal from top-left to bottom-right), then **reverse each row**. Step 1: transpose.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"1"},{"v":"2"},{"v":"3"}],[{"v":"4"},{"v":"5"},{"v":"6"}],[{"v":"7"},{"v":"8"},{"v":"9"}]]}]},
-  {"line":11,"text":"Swap (0, 1) with its mirror cell (1, 0): 2 and 4 trade places.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"1"},{"v":"4","tone":"cur"},{"v":"3"}],[{"v":"2","tone":"alt"},{"v":"5"},{"v":"6"}],[{"v":"7"},{"v":"8"},{"v":"9"}]]}]},
-  {"line":11,"text":"Swap (0, 2) with its mirror cell (2, 0): 3 and 7 trade places.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"1"},{"v":"4"},{"v":"7","tone":"cur"}],[{"v":"2"},{"v":"5"},{"v":"6"}],[{"v":"3","tone":"alt"},{"v":"8"},{"v":"9"}]]}]},
-  {"line":11,"text":"Swap (1, 2) with its mirror cell (2, 1): 6 and 8 trade places.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"1"},{"v":"4"},{"v":"7"}],[{"v":"2"},{"v":"5"},{"v":"8","tone":"cur"}],[{"v":"3"},{"v":"6","tone":"alt"},{"v":"9"}]]}]},
-  {"line":15,"text":"The matrix is transposed: its rows have become its columns. Step 2: reverse each row. Row 0: [1, 4, 7] → **[7, 4, 1]**.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"7","tone":"good"},{"v":"4","tone":"good"},{"v":"1","tone":"good"}],[{"v":"2"},{"v":"5"},{"v":"8"}],[{"v":"3","tone":"alt"},{"v":"6"},{"v":"9"}]]}]},
-  {"line":15,"text":"Reverse row 1: [2, 5, 8] → **[8, 5, 2]**.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"7"},{"v":"4"},{"v":"1"}],[{"v":"8","tone":"good"},{"v":"5","tone":"good"},{"v":"2","tone":"good"}],[{"v":"3"},{"v":"6","tone":"alt"},{"v":"9"}]]}]},
-  {"line":15,"text":"Reverse row 2: [3, 6, 9] → **[9, 6, 3]**.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"7"},{"v":"4"},{"v":"1"}],[{"v":"8"},{"v":"5"},{"v":"2"}],[{"v":"9","tone":"good"},{"v":"6","tone":"good"},{"v":"3","tone":"good"}]]}]},
-  {"line":14,"text":"Done. The matrix is rotated 90° clockwise: `[[7, 4, 1], [8, 5, 2], [9, 6, 3]]`. It was changed in place, so nothing is returned.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"7"},{"v":"4"},{"v":"1"}],[{"v":"8"},{"v":"5"},{"v":"2"}],[{"v":"9"},{"v":"6"},{"v":"3","tone":"alt"}]]}],"final":true}
+  {"line":2,"text":"Our example: **`matrix = [[2,4,6],[8,1,3],[5,7,9]]`**. Each step runs one highlighted line of the code.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"2"},{"v":"4"},{"v":"6"}],[{"v":"8"},{"v":"1"},{"v":"3"}],[{"v":"5"},{"v":"7"},{"v":"9"}]]}]},
+  {"line":6,"text":"A 90° clockwise rotation = **transpose** (mirror across the diagonal from top-left to bottom-right), then **reverse each row**. Step 1: transpose.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"2"},{"v":"4"},{"v":"6"}],[{"v":"8"},{"v":"1"},{"v":"3"}],[{"v":"5"},{"v":"7"},{"v":"9"}]]}]},
+  {"line":11,"text":"Swap (0, 1) with its mirror cell (1, 0): 4 and 8 trade places.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"2"},{"v":"8","tone":"cur"},{"v":"6"}],[{"v":"4","tone":"alt"},{"v":"1"},{"v":"3"}],[{"v":"5"},{"v":"7"},{"v":"9"}]]}]},
+  {"line":11,"text":"Swap (0, 2) with its mirror cell (2, 0): 6 and 5 trade places.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"2"},{"v":"8"},{"v":"5","tone":"cur"}],[{"v":"4"},{"v":"1"},{"v":"3"}],[{"v":"6","tone":"alt"},{"v":"7"},{"v":"9"}]]}]},
+  {"line":11,"text":"Swap (1, 2) with its mirror cell (2, 1): 3 and 7 trade places.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"2"},{"v":"8"},{"v":"5"}],[{"v":"4"},{"v":"1"},{"v":"7","tone":"cur"}],[{"v":"6"},{"v":"3","tone":"alt"},{"v":"9"}]]}]},
+  {"line":15,"text":"The matrix is transposed: its rows have become its columns. Step 2: reverse each row. Row 0: [2, 8, 5] → **[5, 8, 2]**.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"5","tone":"good"},{"v":"8","tone":"good"},{"v":"2","tone":"good"}],[{"v":"4"},{"v":"1"},{"v":"7"}],[{"v":"6","tone":"alt"},{"v":"3"},{"v":"9"}]]}]},
+  {"line":15,"text":"Reverse row 1: [4, 1, 7] → **[7, 1, 4]**.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"5"},{"v":"8"},{"v":"2"}],[{"v":"7","tone":"good"},{"v":"1","tone":"good"},{"v":"4","tone":"good"}],[{"v":"6"},{"v":"3","tone":"alt"},{"v":"9"}]]}]},
+  {"line":15,"text":"Reverse row 2: [6, 3, 9] → **[9, 3, 6]**.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"5"},{"v":"8"},{"v":"2"}],[{"v":"7"},{"v":"1"},{"v":"4"}],[{"v":"9","tone":"good"},{"v":"3","tone":"good"},{"v":"6","tone":"good"}]]}]},
+  {"line":14,"text":"Done. The matrix is rotated 90° clockwise: `[[5, 8, 2], [7, 1, 4], [9, 3, 6]]`. It was changed in place, so nothing is returned.","views":[{"t":"grid","id":"matrix","title":"matrix","cells":[[{"v":"5"},{"v":"8"},{"v":"2"}],[{"v":"7"},{"v":"1"},{"v":"4"}],[{"v":"9"},{"v":"3"},{"v":"6","tone":"alt"}]]}],"final":true}
  ]
 }
