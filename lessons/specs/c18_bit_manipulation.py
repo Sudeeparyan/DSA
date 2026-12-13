@@ -5,11 +5,11 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "number-of-1-bits",
     pattern="Read the lowest bit, then shift",
-    statement="""Given a positive integer `n`, return how many `1` bits its binary representation
-    contains (its *Hamming weight*).""",
-    args="n=11",
+    statement="""Take positive whole number `n` and count how many bits are set to `1` in its binary
+    digits (its Hamming weight).""",
+    args="n=13",
     expected=3,
-    why="11 in binary is 1011, which contains three 1s.",
+    why="13 in binary is 1101, which contains three 1s.",
     picture="""Picture the number written in binary as a row of light switches, each on (1) or off (0): 11 is
     `1011`. To count the switches that are on, look only at the last one and note whether it is on.
     Then slide the whole row one place to the right, so the last switch drops off and the next one
@@ -49,17 +49,17 @@ lesson(
     },
     time=("O(log n)", "One loop per binary digit of n — at most 32 for a 32-bit integer."),
     space=("O(1)", "Only a counter is stored."),
-    tests=[("n=128", 1), ("n=2147483645", 30), ("n=1", 1)],
+    tests=[("n=64", 1), ("n=255", 8), ("n=4294967293", 31)],
 )
 
 lesson(
     "single-number",
     pattern="XOR cancels pairs",
-    statement="""In the array `nums` every number appears **exactly twice**, except for one number
-    that appears only once. Find that single number, using constant extra space.""",
-    args="nums=[4, 1, 2, 1, 2]",
-    expected=4,
-    why="1 and 2 each appear twice; 4 appears once.",
+    statement="""Every integer in list `nums` appears twice except for a lone element occurring once.
+    Locate that lone integer in O(1) extra memory.""",
+    args="nums=[7, 3, 5, 3, 5]",
+    expected=7,
+    why="3 and 5 each appear twice; 7 appears once.",
     picture="""Picture a row of light switches, all off. Each number says which switches to flip: the ones
     where its binary form has a 1. Flipping a switch twice puts it back, so a number that comes
     twice undoes itself. Once every number has had its turn, the switches show exactly the number
@@ -101,17 +101,17 @@ lesson(
     },
     time=("O(n)", "One XOR per number."),
     space=("O(1)", "One variable."),
-    tests=[("nums=[2, 2, 1]", 1), ("nums=[1]", 1), ("nums=[-1, 7, -1]", 7), ("nums=[0, 3, 3]", 0)],
+    tests=[("nums=[9, 9, 4]", 4), ("nums=[42]", 42), ("nums=[-6, 12, -6]", 12), ("nums=[0, 8, 8]", 0)],
 )
 
 lesson(
     "counting-bits",
     pattern="DP on bits: drop the last bit",
-    statement="""Given an integer `num`, return an array where entry `i` (for every `i` from 0 to
-    `num`) is the **number of 1 bits** in the binary form of `i`.""",
-    args="num=5",
-    expected=[0, 1, 1, 2, 1, 2],
-    why="0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101 in binary.",
+    statement="""For whole number `num`, build an array of length `num + 1` where index `i` holds the
+    count of set `1` bits in `i`'s binary representation.""",
+    args="num=6",
+    expected=[0, 1, 1, 2, 1, 2, 2],
+    why="0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101, 6 = 110 in binary.",
     picture="""Picture the numbers written in binary. Dropping the last digit of a number is the same as
     halving it and rounding down: 5 is `101`, and without its last digit it is `10`, which is 2. So
     the 1s in 5 are the 1s in 2, which we already counted, plus 1 if the dropped digit was a 1.
@@ -154,17 +154,17 @@ lesson(
     },
     time=("O(n)", "One table lookup per number."),
     space=("O(1)", "Nothing besides the output array."),
-    tests=[("num=2", [0, 1, 1]), ("num=0", [0]), ("num=8", [0, 1, 1, 2, 1, 2, 2, 3, 1])],
+    tests=[("num=3", [0, 1, 1, 2]), ("num=1", [0, 1]), ("num=7", [0, 1, 1, 2, 1, 2, 2, 3])],
 )
 
 lesson(
     "reverse-bits",
     pattern="Take the lowest bit, append it to the result",
-    statement="""Reverse the bits of a 32-bit unsigned integer `n`: the lowest bit becomes the
-    highest, the second lowest the second highest, and so on.""",
-    args="n=11",
-    expected=3489660928,
-    why="11 is 000…01011. Reversed, the bits read 11010…000, which is 3489660928.",
+    statement="""Flip the 32-bit binary sequence of unsigned integer `n` end-to-end so bit 0 swaps
+    with bit 31, bit 1 swaps with bit 30, and so forth.""",
+    args="n=13",
+    expected=2952790016,
+    why="13 is 000…01101. Reversed, the bits read 10110…000, which is 2952790016.",
     picture="""Picture a string of 32 beads, each black (1) or white (0). Take beads off its right end one at a
     time and thread each onto the right end of a second string, first pushing the beads already
     there one place to the left. The bead taken first gets pushed left 31 times and ends up at the
@@ -214,17 +214,17 @@ lesson(
     },
     time=("O(1)", "Always exactly 32 rounds."),
     space=("O(1)", "One result variable."),
-    tests=[("n=43261596", 964176192), ("n=4294967293", 3221225471), ("n=0", 0), ("n=1", 2147483648)],
+    tests=[("n=2", 1073741824), ("n=4", 536870912), ("n=4294967295", 4294967295), ("n=6", 1610612736)],
 )
 
 lesson(
     "missing-number",
     pattern="XOR every index with every value",
-    statement="""`nums` contains `n` **distinct** numbers taken from the range `0 … n`, so exactly one
-    number of that range is missing. Return the missing number.""",
-    args="nums=[3, 0, 1]",
-    expected=2,
-    why="The range is 0 … 3, and 2 is the only number that does not appear.",
+    statement="""Array `nums` holds `n` unique values chosen from `0, 1, …, n`, leaving out one value
+    from that interval. Identify the absent integer.""",
+    args="nums=[4, 0, 2, 1]",
+    expected=3,
+    why="The range is 0 … 4, and 3 is the only number that does not appear.",
     picture="""Picture two piles of cards: one with every number from 0 to `n`, and one with the numbers in the
     list. Every number except the missing one is in both piles. Pair up equal cards and throw each
     pair away: the one card left is the missing number. XOR (`^`) does exactly this pairing, because
@@ -271,16 +271,17 @@ lesson(
     },
     time=("O(n)", "One pass over the array, with two XOR operations per index."),
     space=("O(1)", "One variable."),
-    tests=[("nums=[0, 1]", 2), ("nums=[9, 6, 4, 2, 3, 5, 7, 0, 1]", 8), ("nums=[0]", 1), ("nums=[1]", 0)],
+    tests=[("nums=[0, 2]", 1), ("nums=[8, 6, 4, 2, 3, 5, 7, 0, 1]", 9), ("nums=[0, 1, 2]", 3), ("nums=[2, 1]", 0)],
 )
 
 lesson(
     "sum-of-two-integers",
     pattern="Add with XOR, carry with AND",
-    statement="""Return the sum of two integers `a` and `b` **without using `+` or `−`**.""",
-    args="a=5, b=3",
-    expected=8,
-    why="5 + 3 = 8, obtained with XOR, AND and shifts only.",
+    statement="""Compute `a + b` for two whole numbers `a` and `b` while avoiding both the `+` and `−`
+    operators.""",
+    args="a=6, b=7",
+    expected=13,
+    why="6 + 7 = 13, obtained with XOR, AND and shifts only.",
     picture="""Picture adding two binary numbers on paper in two separate passes. Pass one writes each column's
     digit but ignores carries: 0 + 1 is 1, and 1 + 1 is 0. That is XOR. Pass two writes only the
     carries, each moved one column left; a carry appears where both digits are 1. That is AND, then
@@ -338,18 +339,17 @@ lesson(
     },
     time=("O(1)", "At most 32 rounds, because every round moves the carries one bit to the left."),
     space=("O(1)", "Only the two numbers a and b are stored."),
-    tests=[("a=1, b=2", 3), ("a=2, b=3", 5), ("a=-2, b=3", 1), ("a=-1, b=-1", -2), ("a=0, b=0", 0), ("a=-5, b=5", 0),
-           ("a=1000, b=-1000", 0)],
+    tests=[("a=4, b=5", 9), ("a=-3, b=7", 4), ("a=-4, b=-6", -10), ("a=-8, b=8", 0), ("a=250, b=-250", 0)],
 )
 
 lesson(
     "reverse-integer",
     pattern="Pop the last digit, push it onto the result",
-    statement="""Given a signed 32-bit integer `x`, return `x` with its digits reversed. If the
-    reversed value does not fit into a signed 32-bit integer, return `0`.""",
-    args="x=-123",
-    expected=-321,
-    why="The digits 1, 2, 3 are reversed to 3, 2, 1; the sign stays.",
+    statement="""Take signed 32-bit number `x` and reverse the order of its base-10 digits while
+    keeping its sign. Return `0` whenever the flipped value overflows 32-bit signed bounds.""",
+    args="x=-456",
+    expected=-654,
+    why="The digits 4, 5, 6 are reversed to 6, 5, 4; the sign stays.",
     picture="""Picture taking the last digit off the end of the number and writing it at the end of a new
     number, again and again: from 123 you write 3, then 32, then 321. The sign is set aside at the
     start and put back at the end. Before writing each digit, check that the new number will not
@@ -403,7 +403,7 @@ lesson(
     },
     time=("O(log x)", "One round per digit of x."),
     space=("O(1)", "A few numbers."),
-    tests=[("x=123", 321), ("x=120", 21), ("x=0", 0), ("x=1534236469", 0), ("x=-2147483648", 0), ("x=1463847412", 2147483641)],
+    tests=[("x=789", 987), ("x=450", 54), ("x=-100", -1), ("x=1999999999", 0), ("x=-1999999999", 0), ("x=-1463847412", -2147483641)],
 )
 
 # end of c18_bit_manipulation
