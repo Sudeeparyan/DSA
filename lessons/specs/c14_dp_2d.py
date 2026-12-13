@@ -456,11 +456,11 @@ lesson(
 lesson(
     "longest-increasing-path-in-a-matrix",
     pattern="DFS with memoisation",
-    statement="""Given a matrix of integers, return the length of the longest path in which every
-    step moves up, down, left or right to a cell with a **strictly larger** value.""",
-    args="matrix=[[9, 9, 4], [6, 6, 8], [2, 1, 1]]",
+    statement="""Find the greatest cell count along a four-way path in an integer grid where each move
+    steps strictly upward to a higher value.""",
+    args="matrix=[[5, 8, 7], [4, 2, 6], [3, 3, 9]]",
     expected=4,
-    why="1 → 2 → 6 → 9 (bottom middle, bottom left, middle left, top left).",
+    why="2 → 4 → 5 → 8 (centre, middle left, top left, top middle).",
     picture="""Picture each cell asking: *how long is the longest climb that starts at me?* The answer is 1 for
     the cell itself, plus the best climb from any higher neighbour. Climbs only go up, so they can
     never loop back. Each cell works its answer out once and writes it into a table, a *memo*; any
@@ -533,18 +533,18 @@ lesson(
     time=("O(m · n)", "Thanks to the memo table every cell is solved once, looking at four neighbours."),
     space=("O(m · n)", "The memo table and, at worst, a recursion as deep as the number of cells."),
     tests=[
-        ("matrix=[[3, 4, 5], [3, 2, 6], [2, 2, 1]]", 4),
-        ("matrix=[[1]]", 1),
-        ("matrix=[[7, 7], [7, 7]]", 1),
-        ("matrix=[[1, 2, 3, 4, 5]]", 5),
+        ("matrix=[[2, 3, 6], [1, 5, 7], [9, 8, 4]]", 6),
+        ("matrix=[[9]]", 1),
+        ("matrix=[[4, 4], [4, 4]]", 1),
+        ("matrix=[[10, 8, 6, 4]]", 4),
     ],
 )
 
 lesson(
     "distinct-subsequences",
     pattern="2-D DP: use the letter or skip it",
-    statement="""Given strings `s` and `t`, return the number of distinct **subsequences of `s`**
-    that are equal to `t` — the number of ways to delete letters from `s` so that `t` remains.""",
+    statement="""Count how many different ways letters can be deleted from `s` (keeping order) so the
+    remaining characters spell `t`.""",
     code="""
     class Solution:
         def numDistinct(self, s: str, t: str) -> int:
@@ -568,9 +568,9 @@ lesson(
 
             return dp[m][n]
     """,
-    args='s="babag", t="bag"',
-    expected=3,
-    why="b(0) a(1) g(4),  b(0) a(3) g(4)  and  b(2) a(3) g(4).",
+    args='s="caatt", t="cat"',
+    expected=4,
+    why="Pick c(0) with either a(1) or a(2), and either t(3) or t(4): 2 × 2 = 4 ways.",
     picture="""Picture a grid of boxes: *in how many ways can the first `j` letters of `t` be picked out of the
     first `i` letters of `s`?* An empty `t` can always be picked out in exactly one way: pick
     nothing. For any other box, look at the newest letter of `s`. You can always skip it, keeping
@@ -632,23 +632,22 @@ lesson(
     time=("O(m · n)", "One cell per pair of prefix lengths."),
     space=("O(m · n)", "The table (one row would be enough)."),
     tests=[
-        ('s="rabbbit", t="rabbit"', 3),
-        ('s="babgbag", t="bag"', 5),
-        ('s="a", t="b"', 0),
-        ('s="abc", t=""', 1),
-        ('s="", t="a"', 0),
-        ('s="aaa", t="aa"', 3),
+        ('s="moooon", t="moon"', 6),
+        ('s="xyz", t="w"', 0),
+        ('s="def", t=""', 1),
+        ('s="", t="z"', 0),
+        ('s="bbbb", t="bb"', 6),
     ],
 )
 
 lesson(
     "edit-distance",
     pattern="2-D DP: insert, delete or replace",
-    statement="""Return the minimum number of operations needed to turn `word1` into `word2`. One
-    operation **inserts** a letter, **deletes** a letter or **replaces** a letter.""",
-    args='word1="horse", word2="ros"',
+    statement="""Calculate the fewest single-letter edits — inserting, removing, or swapping one
+    character — needed to transform `word1` into `word2`.""",
+    args='word1="snow", word2="note"',
     expected=3,
-    why="horse → rorse (replace h by r) → rose (delete r) → ros (delete e).",
+    why="snow → now (delete s) → not (replace w by t) → note (insert e).",
     picture="""Picture a grid of boxes: *how many edits turn the first `i` letters of `word1` into the first
     `j` letters of `word2`?* Turning a word into nothing takes one delete per letter, and nothing
     into a word one insert per letter: that fills the first row and column. For any other box, if
@@ -710,24 +709,22 @@ lesson(
     time=("O(m · n)", "One cell per pair of prefix lengths, each in O(1)."),
     space=("O(m · n)", "The table (two rows would be enough)."),
     tests=[
-        ('word1="intention", word2="execution"', 5),
-        ('word1="", word2="abc"', 3),
-        ('word1="abc", word2=""', 3),
-        ('word1="", word2=""', 0),
-        ('word1="same", word2="same"', 0),
+        ('word1="sunday", word2="saturday"', 3),
+        ('word1="", word2="xyzw"', 4),
+        ('word1="xyzw", word2=""', 4),
+        ('word1="echo", word2="echo"', 0),
     ],
 )
 
 lesson(
     "burst-balloons",
     pattern="Interval DP: choose the balloon that is burst last",
-    statement="""Each balloon has a number. Bursting balloon `i` earns
-    `nums[i − 1] · nums[i] · nums[i + 1]` coins, where the neighbours are the nearest balloons
-    still **unburst** (a missing neighbour counts as 1). Burst all balloons; return the maximum
-    number of coins.""",
-    args="nums=[3, 1, 5]",
-    expected=35,
-    why="Burst 1 first (3·1·5 = 15), then 3 (1·3·5 = 15), then 5 (1·5·1 = 5): 35 coins.",
+    statement="""Pop every numbered balloon in `nums` to maximize total coins, where popping balloon
+    `i` awards `left * nums[i] * right` using the nearest remaining unpopped neighbours (missing
+    borders count as 1).""",
+    args="nums=[2, 4, 3]",
+    expected=33,
+    why="Burst 4 first (2·4·3 = 24), then 2 (1·2·3 = 6), then 3 (1·3·1 = 3): 33 coins.",
     picture="""Picture choosing which balloon in a stretch to burst *last*. If balloon `k` goes last between
     two fixed walls, its neighbours at that moment are the walls themselves, and the balloons to its
     left and to its right become two separate, smaller puzzles. So a grid of boxes answers *the most
@@ -794,18 +791,17 @@ lesson(
     },
     time=("O(n³)", "O(n²) intervals, and up to n choices for the last balloon in each."),
     space=("O(n²)", "The table has one cell for every pair (left, right)."),
-    tests=[("nums=[3, 1, 5, 8]", 167), ("nums=[1, 5]", 10), ("nums=[7]", 7), ("nums=[9, 76, 64, 21]", 116718)],
+    tests=[("nums=[4, 2, 6]", 78), ("nums=[2, 7]", 21), ("nums=[9]", 9), ("nums=[4, 1, 5, 2]", 72)],
 )
 
 lesson(
     "regular-expression-matching",
     pattern="2-D DP over string and pattern prefixes",
-    statement="""Implement regular-expression matching for a string `s` and a pattern `p`, where `.`
-    matches **any single character** and `*` means **zero or more of the element before it**. The
-    match must cover the **entire** string.""",
-    args='s="aab", p="c*a*b"',
+    statement="""Match text `s` completely against pattern `p`, where `.` stands for any single letter
+    and `*` repeats the preceding symbol zero or more times.""",
+    args='s="bbc", p="d*b*c"',
     expected=True,
-    why="`c*` stands for zero c's, `a*` for two a's, and `b` matches b.",
+    why="`d*` stands for zero d's, `b*` for two b's, and `c` matches c.",
     picture="""Picture a grid of boxes: *do the first `i` letters of the text match the first `j` characters of
     the pattern?* An ordinary letter, or `.`, must match exactly one letter, so the box copies the
     one diagonally up-left. A `*` is more flexible. It can mean *zero copies*, ignoring the letter
@@ -894,13 +890,13 @@ lesson(
     time=("O(m · n)", "One cell per pair of prefix lengths, each in O(1)."),
     space=("O(m · n)", "The table has (m + 1) × (n + 1) cells."),
     tests=[
-        ('s="aa", p="a"', False),
-        ('s="aa", p="a*"', True),
-        ('s="ab", p=".*"', True),
-        ('s="mississippi", p="mis*is*p*."', False),
-        ('s="", p="a*b*"', True),
-        ('s="ab", p=".*c"', False),
-        ('s="aaa", p="ab*a*c*a"', True),
+        ('s="xx", p="x"', False),
+        ('s="zz", p="z*"', True),
+        ('s="cd", p=".."', True),
+        ('s="tennessee", p="ten*es*e"', False),
+        ('s="", p="x*y*"', True),
+        ('s="xy", p=".*z"', False),
+        ('s="bbb", p="bc*b*d*b"', True),
     ],
 )
 
