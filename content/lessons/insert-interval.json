@@ -7,32 +7,32 @@
  "difficulty": "Medium",
  "url": "https://leetcode.com/problems/insert-interval/",
  "pattern": "One pass: left of it, right of it, or overlapping",
- "statement": "`intervals` is a list of non-overlapping intervals **sorted by start**. Insert `newInterval` so that the list stays sorted and non-overlapping, merging wherever necessary.",
+ "statement": "Given disjoint intervals ordered by ascending start time, add `newInterval` into its proper place while preserving sort order and merging any ranges that touch or overlap.",
  "example": {
-  "input": "intervals = [[1,2],[3,5],[6,7],[8,10],[12,16]], newInterval = [4,8]",
-  "output": "[[1,2],[3,10],[12,16]]",
-  "why": "[4, 8] overlaps [3, 5], [6, 7] and [8, 10]; together they become [3, 10]."
+  "input": "intervals = [[1,2],[4,6],[7,9],[10,12],[15,18]], newInterval = [5,11]",
+  "output": "[[1,2],[4,12],[15,18]]",
+  "why": "[5, 11] overlaps [4, 6], [7, 9] and [10, 12], combining into [4, 12]."
  },
  "more": [
   {
-   "input": "intervals = [[1,3],[6,9]], newInterval = [2,5]",
-   "output": "[[1,5],[6,9]]"
+   "input": "intervals = [[2,4],[7,10]], newInterval = [3,8]",
+   "output": "[[2,10]]"
   },
   {
-   "input": "intervals = [], newInterval = [5,7]",
-   "output": "[[5,7]]"
+   "input": "intervals = [], newInterval = [2,6]",
+   "output": "[[2,6]]"
   },
   {
-   "input": "intervals = [[1,5]], newInterval = [6,8]",
-   "output": "[[1,5],[6,8]]"
+   "input": "intervals = [[2,4]], newInterval = [5,9]",
+   "output": "[[2,4],[5,9]]"
   },
   {
-   "input": "intervals = [[3,5]], newInterval = [0,1]",
-   "output": "[[0,1],[3,5]]"
+   "input": "intervals = [[5,8]], newInterval = [1,3]",
+   "output": "[[1,3],[5,8]]"
   },
   {
-   "input": "intervals = [[1,5]], newInterval = [2,3]",
-   "output": "[[1,5]]"
+   "input": "intervals = [[2,9]], newInterval = [4,6]",
+   "output": "[[2,9]]"
   }
  ],
  "picture": "Picture a row of booked time slots, in order and not overlapping, and one new booking to fit in. Walk along the row. A slot that ends before the new booking starts stays as it is. A slot that overlaps the new booking melts into it, stretching it. Once a slot starts after the new booking ends, the booking cannot grow any more: put it in, and carry on with the rest of the row.",
@@ -72,15 +72,15 @@
   "spaceWhy": "The result list."
  },
  "steps": [
-  {"line":2,"text":"Our example input is drawn on the stage. Each step runs one highlighted line of the code.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":3,"b":5},{"a":6,"b":7},{"a":8,"b":10},{"a":12,"b":16}]}],"min":1,"max":16}]},
-  {"line":6,"text":"The interval to insert, [4, 8], is the **pending** interval (purple). Walk through the sorted list and compare each interval with it.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":3,"b":5},{"a":6,"b":7},{"a":8,"b":10},{"a":12,"b":16,"tone":"cur"}]},{"label":"pending","items":[{"a":4,"b":8,"tone":"alt"}]},{"label":"result","items":[]}],"min":1,"max":16}]},
-  {"line":10,"text":"[1, 2] ends at 2, **before** the pending interval starts (4). It lies entirely to the left — copy it to the result unchanged.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2,"tone":"cur"},{"a":3,"b":5},{"a":6,"b":7},{"a":8,"b":10},{"a":12,"b":16}]},{"label":"pending","items":[{"a":4,"b":8,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2,"tone":"good"}]}],"min":1,"max":16}]},
-  {"line":16,"text":"[3, 5] **overlaps** the pending interval [4, 8]. Absorb it: start = min(4, 3) = 3, end = max(8, 5) = 8. Pending is now **[3, 8]**.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":3,"b":5,"tone":"cur"},{"a":6,"b":7},{"a":8,"b":10},{"a":12,"b":16}]},{"label":"pending","items":[{"a":3,"b":8,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2}]}],"min":1,"max":16}]},
-  {"line":16,"text":"[6, 7] **overlaps** the pending interval [3, 8]. Absorb it: start = min(3, 6) = 3, end = max(8, 7) = 8. Pending is now **[3, 8]**.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":3,"b":5},{"a":6,"b":7,"tone":"cur"},{"a":8,"b":10},{"a":12,"b":16}]},{"label":"pending","items":[{"a":3,"b":8,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2}]}],"min":1,"max":16}]},
-  {"line":16,"text":"[8, 10] **overlaps** the pending interval [3, 8]. Absorb it: start = min(3, 8) = 3, end = max(8, 10) = 10. Pending is now **[3, 10]**.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":3,"b":5},{"a":6,"b":7},{"a":8,"b":10,"tone":"cur"},{"a":12,"b":16}]},{"label":"pending","items":[{"a":3,"b":10,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2}]}],"min":1,"max":16}]},
-  {"line":13,"text":"[12, 16] starts at 12, **after** the pending interval [3, 10] ends. Nothing later can overlap it either, so [3, 10] goes into the result — and [12, 16] becomes the new pending interval.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":3,"b":5},{"a":6,"b":7},{"a":8,"b":10},{"a":12,"b":16,"tone":"cur"}]},{"label":"pending","items":[{"a":12,"b":16,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2},{"a":3,"b":10,"tone":"good"}]}],"min":1,"max":16}]},
-  {"line":18,"text":"The list is finished. Whatever is still pending, [12, 16], is appended last.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":3,"b":5},{"a":6,"b":7},{"a":8,"b":10},{"a":12,"b":16}]},{"label":"pending","items":[{"a":12,"b":16,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2},{"a":3,"b":10},{"a":12,"b":16,"tone":"good"}]}],"min":1,"max":16}]},
-  {"line":19,"text":"The new interval has been inserted and merged: **[[1, 2], [3, 10], [12, 16]]**.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":3,"b":5},{"a":6,"b":7},{"a":8,"b":10},{"a":12,"b":16}]},{"label":"pending","items":[{"a":12,"b":16,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2},{"a":3,"b":10},{"a":12,"b":16}]}],"min":1,"max":16}]},
-  {"line":19,"text":"Done — the answer is **`[[1,2],[3,10],[12,16]]`**. [4, 8] overlaps [3, 5], [6, 7] and [8, 10]; together they become [3, 10].","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":3,"b":5},{"a":6,"b":7},{"a":8,"b":10},{"a":12,"b":16}]},{"label":"pending","items":[{"a":12,"b":16,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2},{"a":3,"b":10},{"a":12,"b":16}]}],"min":1,"max":16}],"final":true}
+  {"line":2,"text":"Our example input is drawn on the stage. Each step runs one highlighted line of the code.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":4,"b":6},{"a":7,"b":9},{"a":10,"b":12},{"a":15,"b":18}]}],"min":1,"max":18}]},
+  {"line":6,"text":"The interval to insert, [5, 11], is the **pending** interval (purple). Walk through the sorted list and compare each interval with it.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":4,"b":6},{"a":7,"b":9},{"a":10,"b":12},{"a":15,"b":18,"tone":"cur"}]},{"label":"pending","items":[{"a":5,"b":11,"tone":"alt"}]},{"label":"result","items":[]}],"min":1,"max":18}]},
+  {"line":10,"text":"[1, 2] ends at 2, **before** the pending interval starts (5). It lies entirely to the left — copy it to the result unchanged.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2,"tone":"cur"},{"a":4,"b":6},{"a":7,"b":9},{"a":10,"b":12},{"a":15,"b":18}]},{"label":"pending","items":[{"a":5,"b":11,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2,"tone":"good"}]}],"min":1,"max":18}]},
+  {"line":16,"text":"[4, 6] **overlaps** the pending interval [5, 11]. Absorb it: start = min(5, 4) = 4, end = max(11, 6) = 11. Pending is now **[4, 11]**.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":4,"b":6,"tone":"cur"},{"a":7,"b":9},{"a":10,"b":12},{"a":15,"b":18}]},{"label":"pending","items":[{"a":4,"b":11,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2}]}],"min":1,"max":18}]},
+  {"line":16,"text":"[7, 9] **overlaps** the pending interval [4, 11]. Absorb it: start = min(4, 7) = 4, end = max(11, 9) = 11. Pending is now **[4, 11]**.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":4,"b":6},{"a":7,"b":9,"tone":"cur"},{"a":10,"b":12},{"a":15,"b":18}]},{"label":"pending","items":[{"a":4,"b":11,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2}]}],"min":1,"max":18}]},
+  {"line":16,"text":"[10, 12] **overlaps** the pending interval [4, 11]. Absorb it: start = min(4, 10) = 4, end = max(11, 12) = 12. Pending is now **[4, 12]**.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":4,"b":6},{"a":7,"b":9},{"a":10,"b":12,"tone":"cur"},{"a":15,"b":18}]},{"label":"pending","items":[{"a":4,"b":12,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2}]}],"min":1,"max":18}]},
+  {"line":13,"text":"[15, 18] starts at 15, **after** the pending interval [4, 12] ends. Nothing later can overlap it either, so [4, 12] goes into the result — and [15, 18] becomes the new pending interval.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":4,"b":6},{"a":7,"b":9},{"a":10,"b":12},{"a":15,"b":18,"tone":"cur"}]},{"label":"pending","items":[{"a":15,"b":18,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2},{"a":4,"b":12,"tone":"good"}]}],"min":1,"max":18}]},
+  {"line":18,"text":"The list is finished. Whatever is still pending, [15, 18], is appended last.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":4,"b":6},{"a":7,"b":9},{"a":10,"b":12},{"a":15,"b":18}]},{"label":"pending","items":[{"a":15,"b":18,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2},{"a":4,"b":12},{"a":15,"b":18,"tone":"good"}]}],"min":1,"max":18}]},
+  {"line":19,"text":"The new interval has been inserted and merged: **[[1, 2], [4, 12], [15, 18]]**.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":4,"b":6},{"a":7,"b":9},{"a":10,"b":12},{"a":15,"b":18}]},{"label":"pending","items":[{"a":15,"b":18,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2},{"a":4,"b":12},{"a":15,"b":18}]}],"min":1,"max":18}]},
+  {"line":19,"text":"Done — the answer is **`[[1,2],[4,12],[15,18]]`**. [5, 11] overlaps [4, 6], [7, 9] and [10, 12], combining into [4, 12].","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":2},{"a":4,"b":6},{"a":7,"b":9},{"a":10,"b":12},{"a":15,"b":18}]},{"label":"pending","items":[{"a":15,"b":18,"tone":"alt"}]},{"label":"result","items":[{"a":1,"b":2},{"a":4,"b":12},{"a":15,"b":18}]}],"min":1,"max":18}],"final":true}
  ]
 }
