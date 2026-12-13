@@ -7,23 +7,23 @@
  "difficulty": "Easy",
  "url": "https://leetcode.com/problems/balanced-binary-tree/",
  "pattern": "Tree recursion: height with an early failure signal",
- "statement": "A binary tree is **height-balanced** if, at every node, the heights of the left and right subtrees differ by at most 1. Return `True` if the given tree is balanced.",
+ "statement": "Check whether a binary tree satisfies height balance: for each node, its left and right branch heights may be at most 1 apart. Return `True` when every node passes.",
  "example": {
-  "input": "root = [1,2,2,3,3,None,None,4,4]",
+  "input": "root = [8,3,12,1,6,None,None,0]",
   "output": "False",
-  "why": "At the root the left subtree has height 3 and the right subtree height 1 — a difference of 2."
+  "why": "Every subtree below 8 is balanced, yet at the root the left branch reaches height 3 while the right branch has height 1."
  },
  "more": [
   {
-   "input": "root = [3,9,20,None,None,15,7]",
+   "input": "root = [42]",
    "output": "True"
   },
   {
-   "input": "root = None",
+   "input": "root = [0,-3,-3,None,-1,2]",
    "output": "True"
   },
   {
-   "input": "root = [1,2,2,3,None,None,3,4,None,None,4]",
+   "input": "root = [5,None,9,None,14,None,20]",
    "output": "False"
   }
  ],
@@ -54,19 +54,18 @@
   "spaceWhy": "The recursion stack is as deep as the tree's height h."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`root = [1,2,2,3,3,None,None,4,4]`**. Each step runs one highlighted line of the code.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3},{"id":2,"v":"2","l":4,"r":5},{"id":3,"v":"2"},{"id":4,"v":"3","l":6,"r":7},{"id":5,"v":"3"},{"id":6,"v":"4"},{"id":7,"v":"4"}],"roots":[1]}]},
-  {"line":4,"text":"An empty spot has height 0.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"win"},{"id":2,"v":"2","l":4,"r":5,"tone":"win"},{"id":3,"v":"2"},{"id":4,"v":"3","l":6,"r":7,"tone":"win"},{"id":5,"v":"3"},{"id":6,"v":"4","tone":"win"},{"id":7,"v":"4"}],"roots":[1]}]},
-  {"line":8,"text":"Node 4 is a leaf: both sides have height 0, so it is balanced and has height 1.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"win"},{"id":2,"v":"2","l":4,"r":5,"tone":"win"},{"id":3,"v":"2"},{"id":4,"v":"3","l":6,"r":7,"tone":"win"},{"id":5,"v":"3"},{"id":6,"v":"4","tone":"cur"},{"id":7,"v":"4"}],"roots":[1]}]},
-  {"line":8,"text":"Node 4 is a leaf: both sides have height 0, so it is balanced and has height 1.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"win"},{"id":2,"v":"2","l":4,"r":5,"tone":"win"},{"id":3,"v":"2"},{"id":4,"v":"3","l":6,"r":7,"tone":"win"},{"id":5,"v":"3"},{"id":6,"v":"4","badge":"1"},{"id":7,"v":"4","tone":"cur"}],"roots":[1]}]},
-  {"line":8,"text":"At node 3: left height 1, right height 1. They differ by 0, which is allowed.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"win"},{"id":2,"v":"2","l":4,"r":5,"tone":"win"},{"id":3,"v":"2"},{"id":4,"v":"3","l":6,"r":7,"tone":"cur"},{"id":5,"v":"3"},{"id":6,"v":"4","badge":"1"},{"id":7,"v":"4","badge":"1"}],"roots":[1]}]},
-  {"line":10,"text":"Node 3 reports its height: max(1, 1) + 1 = **2**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"win"},{"id":2,"v":"2","l":4,"r":5,"tone":"win"},{"id":3,"v":"2"},{"id":4,"v":"3","l":6,"r":7,"tone":"cur"},{"id":5,"v":"3"},{"id":6,"v":"4","badge":"1"},{"id":7,"v":"4","badge":"1"}],"roots":[1]}]},
-  {"line":8,"text":"Node 3 is a leaf: both sides have height 0, so it is balanced and has height 1.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"win"},{"id":2,"v":"2","l":4,"r":5,"tone":"win"},{"id":3,"v":"2"},{"id":4,"v":"3","l":6,"r":7,"badge":"2"},{"id":5,"v":"3","tone":"cur"},{"id":6,"v":"4","badge":"1"},{"id":7,"v":"4","badge":"1"}],"roots":[1]}]},
-  {"line":8,"text":"At node 2: left height 2, right height 1. They differ by 1, which is allowed.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"win"},{"id":2,"v":"2","l":4,"r":5,"tone":"cur"},{"id":3,"v":"2"},{"id":4,"v":"3","l":6,"r":7,"badge":"2"},{"id":5,"v":"3","badge":"1"},{"id":6,"v":"4","badge":"1"},{"id":7,"v":"4","badge":"1"}],"roots":[1]}]},
-  {"line":10,"text":"Node 2 reports its height: max(2, 1) + 1 = **3**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"win"},{"id":2,"v":"2","l":4,"r":5,"tone":"cur"},{"id":3,"v":"2"},{"id":4,"v":"3","l":6,"r":7,"badge":"2"},{"id":5,"v":"3","badge":"1"},{"id":6,"v":"4","badge":"1"},{"id":7,"v":"4","badge":"1"}],"roots":[1]}]},
-  {"line":8,"text":"Node 2 is a leaf: both sides have height 0, so it is balanced and has height 1.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"win"},{"id":2,"v":"2","l":4,"r":5,"badge":"3"},{"id":3,"v":"2","tone":"cur"},{"id":4,"v":"3","l":6,"r":7,"badge":"2"},{"id":5,"v":"3","badge":"1"},{"id":6,"v":"4","badge":"1"},{"id":7,"v":"4","badge":"1"}],"roots":[1]}]},
-  {"line":8,"text":"At node 1: left height 3, right height 1. They differ by 2 — **more than 1**. The tree is unbalanced here.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"bad"},{"id":2,"v":"2","l":4,"r":5,"badge":"3"},{"id":3,"v":"2","badge":"1"},{"id":4,"v":"3","l":6,"r":7,"badge":"2"},{"id":5,"v":"3","badge":"1"},{"id":6,"v":"4","badge":"1"},{"id":7,"v":"4","badge":"1"}],"roots":[1]}]},
-  {"line":9,"text":"Report **infinity** upward: a signal that something below is unbalanced.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"bad"},{"id":2,"v":"2","l":4,"r":5,"badge":"3"},{"id":3,"v":"2","badge":"1"},{"id":4,"v":"3","l":6,"r":7,"badge":"2"},{"id":5,"v":"3","badge":"1"},{"id":6,"v":"4","badge":"1"},{"id":7,"v":"4","badge":"1"}],"roots":[1]}]},
-  {"line":12,"text":"The root came back with infinity, so somewhere two sides differed by more than 1 → **False**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"badge":"∞"},{"id":2,"v":"2","l":4,"r":5,"badge":"3"},{"id":3,"v":"2","badge":"1"},{"id":4,"v":"3","l":6,"r":7,"badge":"2"},{"id":5,"v":"3","badge":"1"},{"id":6,"v":"4","badge":"1"},{"id":7,"v":"4","badge":"1"}],"roots":[1]}]},
-  {"line":12,"text":"Done — the answer is **`False`**. At the root the left subtree has height 3 and the right subtree height 1 — a difference of 2.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"badge":"∞"},{"id":2,"v":"2","l":4,"r":5,"badge":"3"},{"id":3,"v":"2","badge":"1"},{"id":4,"v":"3","l":6,"r":7,"badge":"2"},{"id":5,"v":"3","badge":"1"},{"id":6,"v":"4","badge":"1"},{"id":7,"v":"4","badge":"1"}],"roots":[1]}],"final":true}
+  {"line":2,"text":"Our example: **`root = [8,3,12,1,6,None,None,0]`**. Each step runs one highlighted line of the code.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3},{"id":2,"v":"3","l":4,"r":5},{"id":3,"v":"12"},{"id":4,"v":"1","l":6},{"id":5,"v":"6"},{"id":6,"v":"0"}],"roots":[1]}]},
+  {"line":4,"text":"An empty spot has height 0.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"win"},{"id":2,"v":"3","l":4,"r":5,"tone":"win"},{"id":3,"v":"12"},{"id":4,"v":"1","l":6,"tone":"win"},{"id":5,"v":"6"},{"id":6,"v":"0","tone":"win"}],"roots":[1]}]},
+  {"line":8,"text":"Node 0 is a leaf: both sides have height 0, so it is balanced and has height 1.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"win"},{"id":2,"v":"3","l":4,"r":5,"tone":"win"},{"id":3,"v":"12"},{"id":4,"v":"1","l":6,"tone":"win"},{"id":5,"v":"6"},{"id":6,"v":"0","tone":"cur"}],"roots":[1]}]},
+  {"line":8,"text":"At node 1: left height 1, right height 0. They differ by 1, which is allowed.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"win"},{"id":2,"v":"3","l":4,"r":5,"tone":"win"},{"id":3,"v":"12"},{"id":4,"v":"1","l":6,"tone":"cur"},{"id":5,"v":"6"},{"id":6,"v":"0","badge":"1"}],"roots":[1]}]},
+  {"line":10,"text":"Node 1 reports its height: max(1, 0) + 1 = **2**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"win"},{"id":2,"v":"3","l":4,"r":5,"tone":"win"},{"id":3,"v":"12"},{"id":4,"v":"1","l":6,"tone":"cur"},{"id":5,"v":"6"},{"id":6,"v":"0","badge":"1"}],"roots":[1]}]},
+  {"line":8,"text":"Node 6 is a leaf: both sides have height 0, so it is balanced and has height 1.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"win"},{"id":2,"v":"3","l":4,"r":5,"tone":"win"},{"id":3,"v":"12"},{"id":4,"v":"1","l":6,"badge":"2"},{"id":5,"v":"6","tone":"cur"},{"id":6,"v":"0","badge":"1"}],"roots":[1]}]},
+  {"line":8,"text":"At node 3: left height 2, right height 1. They differ by 1, which is allowed.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"win"},{"id":2,"v":"3","l":4,"r":5,"tone":"cur"},{"id":3,"v":"12"},{"id":4,"v":"1","l":6,"badge":"2"},{"id":5,"v":"6","badge":"1"},{"id":6,"v":"0","badge":"1"}],"roots":[1]}]},
+  {"line":10,"text":"Node 3 reports its height: max(2, 1) + 1 = **3**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"win"},{"id":2,"v":"3","l":4,"r":5,"tone":"cur"},{"id":3,"v":"12"},{"id":4,"v":"1","l":6,"badge":"2"},{"id":5,"v":"6","badge":"1"},{"id":6,"v":"0","badge":"1"}],"roots":[1]}]},
+  {"line":8,"text":"Node 12 is a leaf: both sides have height 0, so it is balanced and has height 1.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"win"},{"id":2,"v":"3","l":4,"r":5,"badge":"3"},{"id":3,"v":"12","tone":"cur"},{"id":4,"v":"1","l":6,"badge":"2"},{"id":5,"v":"6","badge":"1"},{"id":6,"v":"0","badge":"1"}],"roots":[1]}]},
+  {"line":8,"text":"At node 8: left height 3, right height 1. They differ by 2 — **more than 1**. The tree is unbalanced here.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"bad"},{"id":2,"v":"3","l":4,"r":5,"badge":"3"},{"id":3,"v":"12","badge":"1"},{"id":4,"v":"1","l":6,"badge":"2"},{"id":5,"v":"6","badge":"1"},{"id":6,"v":"0","badge":"1"}],"roots":[1]}]},
+  {"line":9,"text":"Report **infinity** upward: a signal that something below is unbalanced.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"bad"},{"id":2,"v":"3","l":4,"r":5,"badge":"3"},{"id":3,"v":"12","badge":"1"},{"id":4,"v":"1","l":6,"badge":"2"},{"id":5,"v":"6","badge":"1"},{"id":6,"v":"0","badge":"1"}],"roots":[1]}]},
+  {"line":12,"text":"The root came back with infinity, so somewhere two sides differed by more than 1 → **False**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"badge":"∞"},{"id":2,"v":"3","l":4,"r":5,"badge":"3"},{"id":3,"v":"12","badge":"1"},{"id":4,"v":"1","l":6,"badge":"2"},{"id":5,"v":"6","badge":"1"},{"id":6,"v":"0","badge":"1"}],"roots":[1]}]},
+  {"line":12,"text":"Done — the answer is **`False`**. Every subtree below 8 is balanced, yet at the root the left branch reaches height 3 while the right branch has height 1.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"badge":"∞"},{"id":2,"v":"3","l":4,"r":5,"badge":"3"},{"id":3,"v":"12","badge":"1"},{"id":4,"v":"1","l":6,"badge":"2"},{"id":5,"v":"6","badge":"1"},{"id":6,"v":"0","badge":"1"}],"roots":[1]}],"final":true}
  ]
 }

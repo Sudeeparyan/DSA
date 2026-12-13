@@ -7,23 +7,23 @@
  "difficulty": "Easy",
  "url": "https://leetcode.com/problems/subtree-of-another-tree/",
  "pattern": "Try every node as the starting point",
- "statement": "Given two binary trees `s` and `t`, return `True` if `t` appears inside `s` as a **subtree**: some node of `s`, together with *all* of its descendants, is identical to `t`.",
+ "statement": "Check whether the entire tree `t` matches some node of `s` along with every descendant underneath it, returning `True` if such an exact copy exists.",
  "example": {
-  "input": "s = [3,4,5,1,2], t = [4,1,2]",
+  "input": "s = [8,2,5,None,None,4,9], t = [5,4,9]",
   "output": "True",
-  "why": "The node 4 in s, with its children 1 and 2, is exactly the tree t."
+  "why": "Starting at node 5 inside s, that node and its children 4 and 9 match t completely."
  },
  "more": [
   {
-   "input": "s = [3,4,5,1,2,None,None,None,None,0], t = [4,1,2]",
+   "input": "s = [8,2,5,None,None,4,9,1], t = [5,4,9]",
    "output": "False"
   },
   {
-   "input": "s = [1], t = [1]",
-   "output": "True"
+   "input": "s = None, t = [2]",
+   "output": "False"
   },
   {
-   "input": "s = [1,1], t = [1]",
+   "input": "s = [6,6,3,None,6,None,None,2], t = [6,2]",
    "output": "True"
   }
  ],
@@ -56,16 +56,19 @@
   "spaceWhy": "The recursion stack is as deep as the height of s."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`s = [3,4,5,1,2], t = [4,1,2]`**. Each step runs one highlighted line of the code.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"3","l":2,"r":3,"tone":"win"},{"id":2,"v":"4","l":4,"r":5},{"id":3,"v":"5"},{"id":4,"v":"1"},{"id":5,"v":"2"},{"id":6,"v":"4","l":7,"r":8},{"id":7,"v":"1"},{"id":8,"v":"2"}],"roots":[1,6],"ptrs":[{"name":"s","at":1},{"name":"t","at":6}]}]},
-  {"line":5,"text":"Could `t` start at node 3? Compare the two trees node by node.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"3","l":2,"r":3,"tone":"win"},{"id":2,"v":"4","l":4,"r":5},{"id":3,"v":"5"},{"id":4,"v":"1"},{"id":5,"v":"2"},{"id":6,"v":"4","l":7,"r":8},{"id":7,"v":"1"},{"id":8,"v":"2"}],"roots":[1,6],"ptrs":[{"name":"s","at":1},{"name":"t","at":6}]}]},
-  {"line":12,"text":"Comparing node 3 with node 4: they differ.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"3","l":2,"r":3,"tone":"bad"},{"id":2,"v":"4","l":4,"r":5},{"id":3,"v":"5"},{"id":4,"v":"1"},{"id":5,"v":"2"},{"id":6,"v":"4","l":7,"r":8,"tone":"bad"},{"id":7,"v":"1"},{"id":8,"v":"2"}],"roots":[1,6],"ptrs":[{"name":"s","at":1},{"name":"t","at":6},{"name":"p","at":1},{"name":"q","at":6}]}]},
-  {"line":5,"text":"They are not identical, so `t` does not start at node 3. Look inside its left subtree, then its right.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"3","l":2,"r":3,"tone":"win"},{"id":2,"v":"4","l":4,"r":5},{"id":3,"v":"5"},{"id":4,"v":"1"},{"id":5,"v":"2"},{"id":6,"v":"4","l":7,"r":8},{"id":7,"v":"1"},{"id":8,"v":"2"}],"roots":[1,6],"ptrs":[{"name":"s","at":1},{"name":"t","at":6}]}]},
-  {"line":5,"text":"Could `t` start at node 4? Compare the two trees node by node.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"3","l":2,"r":3},{"id":2,"v":"4","l":4,"r":5,"tone":"win"},{"id":3,"v":"5"},{"id":4,"v":"1"},{"id":5,"v":"2"},{"id":6,"v":"4","l":7,"r":8},{"id":7,"v":"1"},{"id":8,"v":"2"}],"roots":[1,6],"ptrs":[{"name":"s","at":2},{"name":"t","at":6}]}]},
-  {"line":12,"text":"Node 4 matches node 4. Keep comparing the nodes below them.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"3","l":2,"r":3},{"id":2,"v":"4","l":4,"r":5,"tone":"good"},{"id":3,"v":"5"},{"id":4,"v":"1"},{"id":5,"v":"2"},{"id":6,"v":"4","l":7,"r":8,"tone":"good"},{"id":7,"v":"1"},{"id":8,"v":"2"}],"roots":[1,6],"ptrs":[{"name":"s","at":2},{"name":"t","at":6},{"name":"p","at":2},{"name":"q","at":6}]}]},
-  {"line":12,"text":"Node 1 matches node 1. Keep comparing the nodes below them.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"3","l":2,"r":3},{"id":2,"v":"4","l":4,"r":5,"tone":"win"},{"id":3,"v":"5"},{"id":4,"v":"1","tone":"good"},{"id":5,"v":"2"},{"id":6,"v":"4","l":7,"r":8},{"id":7,"v":"1","tone":"good"},{"id":8,"v":"2"}],"roots":[1,6],"ptrs":[{"name":"s","at":2},{"name":"t","at":6},{"name":"p","at":4},{"name":"q","at":7}]}]},
-  {"line":12,"text":"Node 2 matches node 2. Keep comparing the nodes below them.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"3","l":2,"r":3},{"id":2,"v":"4","l":4,"r":5,"tone":"win"},{"id":3,"v":"5"},{"id":4,"v":"1"},{"id":5,"v":"2","tone":"good"},{"id":6,"v":"4","l":7,"r":8},{"id":7,"v":"1"},{"id":8,"v":"2","tone":"good"}],"roots":[1,6],"ptrs":[{"name":"s","at":2},{"name":"t","at":6},{"name":"p","at":5},{"name":"q","at":8}]}]},
-  {"line":5,"text":"Every node matched: the subtree at node 4 **is** `t`.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"3","l":2,"r":3},{"id":2,"v":"4","l":4,"r":5,"tone":"good"},{"id":3,"v":"5"},{"id":4,"v":"1","tone":"good"},{"id":5,"v":"2","tone":"good"},{"id":6,"v":"4","l":7,"r":8,"tone":"good"},{"id":7,"v":"1","tone":"good"},{"id":8,"v":"2","tone":"good"}],"roots":[1,6],"ptrs":[{"name":"s","at":2},{"name":"t","at":6}]}]},
-  {"line":6,"text":"A matching subtree was found → **True**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"3","l":2,"r":3},{"id":2,"v":"4","l":4,"r":5,"tone":"good"},{"id":3,"v":"5"},{"id":4,"v":"1","tone":"good"},{"id":5,"v":"2","tone":"good"},{"id":6,"v":"4","l":7,"r":8,"tone":"good"},{"id":7,"v":"1","tone":"good"},{"id":8,"v":"2","tone":"good"}],"roots":[1,6],"ptrs":[{"name":"s","at":2},{"name":"t","at":6}]}]},
-  {"line":7,"text":"Done — the answer is **`True`**. The node 4 in s, with its children 1 and 2, is exactly the tree t.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"3","l":2,"r":3,"tone":"win"},{"id":2,"v":"4","l":4,"r":5},{"id":3,"v":"5"},{"id":4,"v":"1"},{"id":5,"v":"2"},{"id":6,"v":"4","l":7,"r":8},{"id":7,"v":"1"},{"id":8,"v":"2"}],"roots":[1,6],"ptrs":[{"name":"s","at":1},{"name":"t","at":6}]}],"final":true}
+  {"line":2,"text":"Our example: **`s = [8,2,5,None,None,4,9], t = [5,4,9]`**. Each step runs one highlighted line of the code.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"win"},{"id":2,"v":"2"},{"id":3,"v":"5","l":4,"r":5},{"id":4,"v":"4"},{"id":5,"v":"9"},{"id":6,"v":"5","l":7,"r":8},{"id":7,"v":"4"},{"id":8,"v":"9"}],"roots":[1,6],"ptrs":[{"name":"s","at":1},{"name":"t","at":6}]}]},
+  {"line":5,"text":"Could `t` start at node 8? Compare the two trees node by node.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"win"},{"id":2,"v":"2"},{"id":3,"v":"5","l":4,"r":5},{"id":4,"v":"4"},{"id":5,"v":"9"},{"id":6,"v":"5","l":7,"r":8},{"id":7,"v":"4"},{"id":8,"v":"9"}],"roots":[1,6],"ptrs":[{"name":"s","at":1},{"name":"t","at":6}]}]},
+  {"line":12,"text":"Comparing node 8 with node 5: they differ.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"bad"},{"id":2,"v":"2"},{"id":3,"v":"5","l":4,"r":5},{"id":4,"v":"4"},{"id":5,"v":"9"},{"id":6,"v":"5","l":7,"r":8,"tone":"bad"},{"id":7,"v":"4"},{"id":8,"v":"9"}],"roots":[1,6],"ptrs":[{"name":"s","at":1},{"name":"t","at":6},{"name":"p","at":1},{"name":"q","at":6}]}]},
+  {"line":5,"text":"They are not identical, so `t` does not start at node 8. Look inside its left subtree, then its right.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"win"},{"id":2,"v":"2"},{"id":3,"v":"5","l":4,"r":5},{"id":4,"v":"4"},{"id":5,"v":"9"},{"id":6,"v":"5","l":7,"r":8},{"id":7,"v":"4"},{"id":8,"v":"9"}],"roots":[1,6],"ptrs":[{"name":"s","at":1},{"name":"t","at":6}]}]},
+  {"line":5,"text":"Could `t` start at node 2? Compare the two trees node by node.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3},{"id":2,"v":"2","tone":"win"},{"id":3,"v":"5","l":4,"r":5},{"id":4,"v":"4"},{"id":5,"v":"9"},{"id":6,"v":"5","l":7,"r":8},{"id":7,"v":"4"},{"id":8,"v":"9"}],"roots":[1,6],"ptrs":[{"name":"s","at":2},{"name":"t","at":6}]}]},
+  {"line":12,"text":"Comparing node 2 with node 5: they differ.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3},{"id":2,"v":"2","tone":"bad"},{"id":3,"v":"5","l":4,"r":5},{"id":4,"v":"4"},{"id":5,"v":"9"},{"id":6,"v":"5","l":7,"r":8,"tone":"bad"},{"id":7,"v":"4"},{"id":8,"v":"9"}],"roots":[1,6],"ptrs":[{"name":"s","at":2},{"name":"t","at":6},{"name":"p","at":2},{"name":"q","at":6}]}]},
+  {"line":5,"text":"They are not identical, so `t` does not start at node 2. Look inside its left subtree, then its right.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3},{"id":2,"v":"2","tone":"win"},{"id":3,"v":"5","l":4,"r":5},{"id":4,"v":"4"},{"id":5,"v":"9"},{"id":6,"v":"5","l":7,"r":8},{"id":7,"v":"4"},{"id":8,"v":"9"}],"roots":[1,6],"ptrs":[{"name":"s","at":2},{"name":"t","at":6}]}]},
+  {"line":5,"text":"Could `t` start at node 5? Compare the two trees node by node.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3},{"id":2,"v":"2"},{"id":3,"v":"5","l":4,"r":5,"tone":"win"},{"id":4,"v":"4"},{"id":5,"v":"9"},{"id":6,"v":"5","l":7,"r":8},{"id":7,"v":"4"},{"id":8,"v":"9"}],"roots":[1,6],"ptrs":[{"name":"s","at":3},{"name":"t","at":6}]}]},
+  {"line":12,"text":"Node 5 matches node 5. Keep comparing the nodes below them.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3},{"id":2,"v":"2"},{"id":3,"v":"5","l":4,"r":5,"tone":"good"},{"id":4,"v":"4"},{"id":5,"v":"9"},{"id":6,"v":"5","l":7,"r":8,"tone":"good"},{"id":7,"v":"4"},{"id":8,"v":"9"}],"roots":[1,6],"ptrs":[{"name":"s","at":3},{"name":"t","at":6},{"name":"p","at":3},{"name":"q","at":6}]}]},
+  {"line":12,"text":"Node 4 matches node 4. Keep comparing the nodes below them.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3},{"id":2,"v":"2"},{"id":3,"v":"5","l":4,"r":5,"tone":"win"},{"id":4,"v":"4","tone":"good"},{"id":5,"v":"9"},{"id":6,"v":"5","l":7,"r":8},{"id":7,"v":"4","tone":"good"},{"id":8,"v":"9"}],"roots":[1,6],"ptrs":[{"name":"s","at":3},{"name":"t","at":6},{"name":"p","at":4},{"name":"q","at":7}]}]},
+  {"line":12,"text":"Node 9 matches node 9. Keep comparing the nodes below them.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3},{"id":2,"v":"2"},{"id":3,"v":"5","l":4,"r":5,"tone":"win"},{"id":4,"v":"4"},{"id":5,"v":"9","tone":"good"},{"id":6,"v":"5","l":7,"r":8},{"id":7,"v":"4"},{"id":8,"v":"9","tone":"good"}],"roots":[1,6],"ptrs":[{"name":"s","at":3},{"name":"t","at":6},{"name":"p","at":5},{"name":"q","at":8}]}]},
+  {"line":5,"text":"Every node matched: the subtree at node 5 **is** `t`.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3},{"id":2,"v":"2"},{"id":3,"v":"5","l":4,"r":5,"tone":"good"},{"id":4,"v":"4","tone":"good"},{"id":5,"v":"9","tone":"good"},{"id":6,"v":"5","l":7,"r":8,"tone":"good"},{"id":7,"v":"4","tone":"good"},{"id":8,"v":"9","tone":"good"}],"roots":[1,6],"ptrs":[{"name":"s","at":3},{"name":"t","at":6}]}]},
+  {"line":6,"text":"A matching subtree was found → **True**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3},{"id":2,"v":"2"},{"id":3,"v":"5","l":4,"r":5,"tone":"good"},{"id":4,"v":"4","tone":"good"},{"id":5,"v":"9","tone":"good"},{"id":6,"v":"5","l":7,"r":8,"tone":"good"},{"id":7,"v":"4","tone":"good"},{"id":8,"v":"9","tone":"good"}],"roots":[1,6],"ptrs":[{"name":"s","at":3},{"name":"t","at":6}]}]},
+  {"line":7,"text":"Done — the answer is **`True`**. Starting at node 5 inside s, that node and its children 4 and 9 match t completely.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"8","l":2,"r":3,"tone":"win"},{"id":2,"v":"2"},{"id":3,"v":"5","l":4,"r":5},{"id":4,"v":"4"},{"id":5,"v":"9"},{"id":6,"v":"5","l":7,"r":8},{"id":7,"v":"4"},{"id":8,"v":"9"}],"roots":[1,6],"ptrs":[{"name":"s","at":1},{"name":"t","at":6}]}],"final":true}
  ]
 }
