@@ -7,32 +7,32 @@
  "difficulty": "Medium",
  "url": "https://leetcode.com/problems/longest-palindromic-substring/",
  "pattern": "Expand around every centre",
- "statement": "Given a string `s`, return the longest substring of `s` that is a **palindrome** (reads the same forwards and backwards).",
+ "statement": "Find the widest contiguous slice of `s` that spells the same letters left-to-right and right-to-left.",
  "example": {
-  "input": "s = \"babad\"",
-  "output": "\"bab\"",
-  "why": "'bab' is a palindrome of length 3. ('aba' is just as long; this code keeps the first one it finds.)"
+  "input": "s = \"mnoonp\"",
+  "output": "\"noon\"",
+  "why": "'noon' is a palindrome of length 4 around the gap between the two 'o's."
  },
  "more": [
   {
-   "input": "s = \"cbbd\"",
-   "output": "\"bb\""
+   "input": "s = \"dqqe\"",
+   "output": "\"qq\""
   },
   {
-   "input": "s = \"a\"",
-   "output": "\"a\""
+   "input": "s = \"z\"",
+   "output": "\"z\""
   },
   {
-   "input": "s = \"ac\"",
-   "output": "\"a\""
+   "input": "s = \"xy\"",
+   "output": "\"x\""
   },
   {
-   "input": "s = \"racecar\"",
-   "output": "\"racecar\""
+   "input": "s = \"madam\"",
+   "output": "\"madam\""
   },
   {
-   "input": "s = \"abba\"",
-   "output": "\"abba\""
+   "input": "s = \"deed\"",
+   "output": "\"deed\""
   }
  ],
  "picture": "Picture every palindrome growing outward from its middle, like ripples: `aba` grows from the `b`, and `abba` grows from the gap between the two `b`s. So stand at every possible middle, each letter and each gap between two letters, and grow outward while the letters on both sides match. Keep the longest palindrome you grow.",
@@ -69,28 +69,31 @@
   "spaceWhy": "Every expansion hands back its palindrome as a new string of up to n characters. (Returning the two indexes instead would need only O(1).)"
  },
  "steps": [
-  {"line":2,"text":"Our example: **`s = \"babad\"`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}]}]},
-  {"line":14,"text":"`longest` will hold the longest palindrome found so far.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"\""}]}]},
-  {"line":5,"text":"Centre on the letter `b` (index 0). A single letter is always a palindrome — now grow outward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":0}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"\""}]}]},
-  {"line":5,"text":"The expansion would leave the string → stop. This centre gives `b`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":-1},{"name":"right","at":1}],"ranges":[{"from":0,"to":0,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"\""}]}]},
-  {"line":20,"text":"`b` (length 1) is longer than the best so far → `longest` = `b`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"i","at":0}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"b\"","changed":true}]}]},
-  {"line":5,"text":"Centre on the gap between index 0 and 1: `b` ≠ `a`, so there is no even-length palindrome here.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":1}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"b\""}]}]},
-  {"line":5,"text":"Centre on the letter `a` (index 1). A single letter is always a palindrome — now grow outward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":1},{"name":"right","at":1}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"b\""}]}]},
-  {"line":5,"text":"`s[0]` and `s[2]` are both `b`: the ends match, so `bab` is a palindrome. Grow outward again.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":2}],"ranges":[{"from":1,"to":1,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"b\""}]}]},
-  {"line":5,"text":"The expansion would leave the string → stop. This centre gives `bab`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":-1},{"name":"right","at":3}],"ranges":[{"from":0,"to":2,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"b\""}]}]},
-  {"line":20,"text":"`bab` (length 3) is longer than the best so far → `longest` = `bab`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"i","at":1}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\"","changed":true}]}]},
-  {"line":5,"text":"Centre on the gap between index 1 and 2: `a` ≠ `b`, so there is no even-length palindrome here.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":1},{"name":"right","at":2}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\""}]}]},
-  {"line":5,"text":"Centre on the letter `b` (index 2). A single letter is always a palindrome — now grow outward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":2},{"name":"right","at":2}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\""}]}]},
-  {"line":5,"text":"`s[1]` and `s[3]` are both `a`: the ends match, so `aba` is a palindrome. Grow outward again.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":1},{"name":"right","at":3}],"ranges":[{"from":2,"to":2,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\""}]}]},
-  {"line":5,"text":"`s[0]` = `b` and `s[4]` = `d` differ → stop. This centre gives `aba`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":4}],"ranges":[{"from":1,"to":3,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\""}]}]},
-  {"line":5,"text":"Centre on the gap between index 2 and 3: `b` ≠ `a`, so there is no even-length palindrome here.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":2},{"name":"right","at":3}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\""}]}]},
-  {"line":5,"text":"Centre on the letter `a` (index 3). A single letter is always a palindrome — now grow outward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":3},{"name":"right","at":3}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\""}]}]},
-  {"line":5,"text":"`s[2]` = `b` and `s[4]` = `d` differ → stop. This centre gives `a`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":2},{"name":"right","at":4}],"ranges":[{"from":3,"to":3,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\""}]}]},
-  {"line":5,"text":"Centre on the gap between index 3 and 4: `a` ≠ `d`, so there is no even-length palindrome here.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":3},{"name":"right","at":4}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\""}]}]},
-  {"line":5,"text":"Centre on the letter `d` (index 4). A single letter is always a palindrome — now grow outward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":4},{"name":"right","at":4}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\""}]}]},
-  {"line":5,"text":"The expansion would leave the string → stop. This centre gives `d`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":3},{"name":"right","at":5}],"ranges":[{"from":4,"to":4,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\""}]}]},
-  {"line":5,"text":"Nothing follows index 4, so there is no even-length centre here.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"left","at":4},{"name":"right","at":5}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\""}]}]},
-  {"line":27,"text":"Every centre has been tried. The longest palindrome is **`bab`**.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"i","at":4}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\""}]}]},
-  {"line":27,"text":"Done — the answer is **`\"bab\"`**. 'bab' is a palindrome of length 3. ('aba' is just as long; this code keeps the first one it finds.)","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"b"},{"v":"a"},{"v":"b"},{"v":"a"},{"v":"d"}],"ptrs":[{"name":"i","at":4}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"bab\""}]}],"final":true}
+  {"line":2,"text":"Our example: **`s = \"mnoonp\"`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}]}]},
+  {"line":14,"text":"`longest` will hold the longest palindrome found so far.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"\""}]}]},
+  {"line":5,"text":"Centre on the letter `m` (index 0). A single letter is always a palindrome — now grow outward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":0}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"\""}]}]},
+  {"line":5,"text":"The expansion would leave the string → stop. This centre gives `m`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":-1},{"name":"right","at":1}],"ranges":[{"from":0,"to":0,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"\""}]}]},
+  {"line":20,"text":"`m` (length 1) is longer than the best so far → `longest` = `m`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"i","at":0}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"m\"","changed":true}]}]},
+  {"line":5,"text":"Centre on the gap between index 0 and 1: `m` ≠ `n`, so there is no even-length palindrome here.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":1}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"m\""}]}]},
+  {"line":5,"text":"Centre on the letter `n` (index 1). A single letter is always a palindrome — now grow outward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":1},{"name":"right","at":1}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"m\""}]}]},
+  {"line":5,"text":"`s[0]` = `m` and `s[2]` = `o` differ → stop. This centre gives `n`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":2}],"ranges":[{"from":1,"to":1,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"m\""}]}]},
+  {"line":5,"text":"Centre on the gap between index 1 and 2: `n` ≠ `o`, so there is no even-length palindrome here.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":1},{"name":"right","at":2}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"m\""}]}]},
+  {"line":5,"text":"Centre on the letter `o` (index 2). A single letter is always a palindrome — now grow outward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":2},{"name":"right","at":2}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"m\""}]}]},
+  {"line":5,"text":"`s[1]` = `n` and `s[3]` = `o` differ → stop. This centre gives `o`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":1},{"name":"right","at":3}],"ranges":[{"from":2,"to":2,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"m\""}]}]},
+  {"line":5,"text":"`s[2]` and `s[3]` are both `o`: the ends match, so `oo` is a palindrome. Grow outward again.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":2},{"name":"right","at":3}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"m\""}]}]},
+  {"line":5,"text":"`s[1]` and `s[4]` are both `n`: the ends match, so `noon` is a palindrome. Grow outward again.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":1},{"name":"right","at":4}],"ranges":[{"from":2,"to":3,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"m\""}]}]},
+  {"line":5,"text":"`s[0]` = `m` and `s[5]` = `p` differ → stop. This centre gives `noon`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":5}],"ranges":[{"from":1,"to":4,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"m\""}]}]},
+  {"line":25,"text":"`noon` (length 4) is longer than the best so far → `longest` = `noon`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"i","at":2}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"noon\"","changed":true}]}]},
+  {"line":5,"text":"Centre on the letter `o` (index 3). A single letter is always a palindrome — now grow outward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":3},{"name":"right","at":3}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"noon\""}]}]},
+  {"line":5,"text":"`s[2]` = `o` and `s[4]` = `n` differ → stop. This centre gives `o`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":2},{"name":"right","at":4}],"ranges":[{"from":3,"to":3,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"noon\""}]}]},
+  {"line":5,"text":"Centre on the gap between index 3 and 4: `o` ≠ `n`, so there is no even-length palindrome here.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":3},{"name":"right","at":4}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"noon\""}]}]},
+  {"line":5,"text":"Centre on the letter `n` (index 4). A single letter is always a palindrome — now grow outward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":4},{"name":"right","at":4}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"noon\""}]}]},
+  {"line":5,"text":"`s[3]` = `o` and `s[5]` = `p` differ → stop. This centre gives `n`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":3},{"name":"right","at":5}],"ranges":[{"from":4,"to":4,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"noon\""}]}]},
+  {"line":5,"text":"Centre on the gap between index 4 and 5: `n` ≠ `p`, so there is no even-length palindrome here.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":4},{"name":"right","at":5}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"noon\""}]}]},
+  {"line":5,"text":"Centre on the letter `p` (index 5). A single letter is always a palindrome — now grow outward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":5},{"name":"right","at":5}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"noon\""}]}]},
+  {"line":5,"text":"The expansion would leave the string → stop. This centre gives `p`.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":4},{"name":"right","at":6}],"ranges":[{"from":5,"to":5,"label":"palindrome","tone":"good"}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"noon\""}]}]},
+  {"line":5,"text":"Nothing follows index 5, so there is no even-length centre here.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"left","at":5},{"name":"right","at":6}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"noon\""}]}]},
+  {"line":27,"text":"Every centre has been tried. The longest palindrome is **`noon`**.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"i","at":5}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"noon\""}]}]},
+  {"line":27,"text":"Done — the answer is **`\"noon\"`**. 'noon' is a palindrome of length 4 around the gap between the two 'o's.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"m"},{"v":"n"},{"v":"o"},{"v":"o"},{"v":"n"},{"v":"p"}],"ptrs":[{"name":"i","at":5}]},{"t":"vars","id":"vars","items":[{"k":"longest","v":"\"noon\""}]}],"final":true}
  ]
 }

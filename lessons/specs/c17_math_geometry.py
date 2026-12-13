@@ -5,12 +5,12 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "rotate-image",
     pattern="Transpose, then reverse each row",
-    statement="""Rotate an `n × n` matrix by **90 degrees clockwise**, in place (without allocating
-    a second matrix).""",
-    args="matrix=[[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    statement="""Turn an `n × n` square grid a quarter turn clockwise directly inside the input
+    array, using no extra grid.""",
+    args="matrix=[[2, 4, 6], [8, 1, 3], [5, 7, 9]]",
     result="matrix",
-    expected=[[7, 4, 1], [8, 5, 2], [9, 6, 3]],
-    why="The first column, read from the bottom up (7, 4, 1), has become the first row.",
+    expected=[[5, 8, 2], [7, 1, 4], [9, 3, 6]],
+    why="The first column, read from the bottom up (5, 8, 2), has become the first row.",
     picture="""Picture the numbers printed on a square card. A quarter turn clockwise can be done with two
     flips. First flip the card over the diagonal that runs from the top-left corner to the
     bottom-right one, so every row becomes a column. Then flip each row left to right. Together the
@@ -66,22 +66,21 @@ lesson(
     time=("O(n²)", "Every cell is touched a constant number of times."),
     space=("O(1)", "Only swaps inside the matrix."),
     tests=[
-        ("matrix=[[5, 1, 9, 11], [2, 4, 8, 10], [13, 3, 6, 7], [15, 14, 12, 16]]",
-         [[15, 13, 2, 5], [14, 3, 4, 1], [12, 6, 8, 9], [16, 7, 10, 11]]),
-        ("matrix=[[1]]", [[1]]),
-        ("matrix=[[1, 2], [3, 4]]", [[3, 1], [4, 2]]),
+        ("matrix=[[10, 2, 8, 12], [4, 6, 9, 11], [14, 5, 7, 3], [16, 15, 13, 1]]",
+         [[16, 14, 4, 10], [15, 5, 6, 2], [13, 7, 9, 8], [1, 3, 11, 12]]),
+        ("matrix=[[7]]", [[7]]),
+        ("matrix=[[5, 6], [7, 8]]", [[7, 5], [8, 6]]),
     ],
 )
 
 lesson(
     "spiral-matrix",
     pattern="Peel off layers with four boundaries",
-    statement="""Given an `m × n` matrix, return all of its elements in **spiral order**: along the
-    top row, down the right column, back along the bottom row, up the left column, and so on
-    inward.""",
-    args="matrix=[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]",
-    expected=[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7],
-    why="Once around the outside (1 … 5), then the two cells left in the middle (6, 7).",
+    statement="""Collect every value from an `m × n` grid by winding clockwise inward from the
+    outer border layer by layer.""",
+    args="matrix=[[2, 3, 4, 5], [6, 7, 8, 9], [10, 11, 12, 13]]",
+    expected=[2, 3, 4, 5, 9, 13, 12, 11, 10, 6, 7, 8],
+    why="Once around the outside (2 … 6), then the two cells left in the middle (7, 8).",
     picture="""Picture walking round a rectangular garden from the outside in. Walk along the top edge, down
     the right edge, back along the bottom and up the left. Each edge you finish is fenced off by
     moving a boundary one step inward, so the next lap is one ring smaller. Stop when the boundaries
@@ -181,22 +180,22 @@ lesson(
     time=("O(m · n)", "Every element is read exactly once."),
     space=("O(1)", "Four boundaries (not counting the output list)."),
     tests=[
-        ("matrix=[[1, 2, 3], [4, 5, 6], [7, 8, 9]]", [1, 2, 3, 6, 9, 8, 7, 4, 5]),
-        ("matrix=[[1]]", [1]),
-        ("matrix=[[1, 2, 3]]", [1, 2, 3]),
-        ("matrix=[[1], [2], [3]]", [1, 2, 3]),
-        ("matrix=[[1, 2], [3, 4], [5, 6], [7, 8]]", [1, 2, 4, 6, 8, 7, 5, 3]),
+        ("matrix=[[10, 20, 30], [40, 50, 60], [70, 80, 90]]", [10, 20, 30, 60, 90, 80, 70, 40, 50]),
+        ("matrix=[[9]]", [9]),
+        ("matrix=[[4, 5, 6]]", [4, 5, 6]),
+        ("matrix=[[4], [5], [6]]", [4, 5, 6]),
+        ("matrix=[[2, 4], [6, 8], [10, 12], [14, 16]]", [2, 4, 8, 12, 16, 14, 10, 6]),
     ],
 )
 
 lesson(
     "set-matrix-zeroes",
     pattern="Record first, change afterwards",
-    statement="""Given an `m × n` matrix, if an element is `0`, set its **entire row and column** to
-    `0`. Do it in place.""",
-    args="matrix=[[0, 1, 2, 0], [3, 4, 5, 2], [1, 3, 1, 5]]",
+    statement="""Modify an `m × n` grid in place so every cell sharing a row or column with an
+    original `0` becomes `0`.""",
+    args="matrix=[[0, 2, 3, 0], [4, 5, 6, 7], [8, 9, 1, 2]]",
     result="matrix",
-    expected=[[0, 0, 0, 0], [0, 4, 5, 0], [0, 3, 1, 0]],
+    expected=[[0, 0, 0, 0], [0, 5, 6, 0], [0, 9, 1, 0]],
     why="The zeros at (0, 0) and (0, 3) clear row 0 and columns 0 and 3.",
     picture="""Picture a sheet of numbers where every 0 must wipe out its whole row and column. If you wiped
     while still reading, the zeros you had just written would look like original ones and wipe out
@@ -255,19 +254,18 @@ lesson(
     time=("O(m · n)", "Two passes over the matrix."),
     space=("O(m + n)", "The two sets. (The first row and column of the matrix itself can serve as the markers to reach O(1).)"),
     tests=[
-        ("matrix=[[1, 1, 1], [1, 0, 1], [1, 1, 1]]", [[1, 0, 1], [0, 0, 0], [1, 0, 1]]),
-        ("matrix=[[1, 2], [3, 4]]", [[1, 2], [3, 4]]),
-        ("matrix=[[0]]", [[0]]),
-        ("matrix=[[1, 0, 3]]", [[0, 0, 0]]),
+        ("matrix=[[2, 2, 2], [2, 0, 2], [2, 2, 2]]", [[2, 0, 2], [0, 0, 0], [2, 0, 2]]),
+        ("matrix=[[5, 6], [7, 8]]", [[5, 6], [7, 8]]),
+        ("matrix=[[0, 0]]", [[0, 0]]),
+        ("matrix=[[4, 0, 7]]", [[0, 0, 0]]),
     ],
 )
 
 lesson(
     "happy-number",
     pattern="Cycle detection with slow and fast pointers",
-    statement="""Replace a number by the **sum of the squares of its digits**, and repeat. A number
-    is *happy* if this process reaches `1`. Otherwise it loops forever without ever reaching 1.
-    Return `True` if `n` is happy.""",
+    statement="""Repeatedly sum the squares of each decimal digit of `n`: return `True` if this
+    chain eventually hits `1`, or `False` if it cycles endlessly.""",
     pre="""
     def _nx(x):
         return sum(int(d) ** 2 for d in str(x))
@@ -282,9 +280,9 @@ lesson(
             x = _nx(x)
         return out
     """,
-    args="n=19",
+    args="n=49",
     expected=True,
-    why="19 → 82 → 68 → 100 → 1.",
+    why="49 → 97 → 130 → 10 → 1.",
     picture="""Picture a chain where every number points to exactly one next number: the sum of its digits
     squared. Following it, you either reach 1 (and stay there) or go round in a circle forever. To
     tell which without writing every number down, send two walkers along the chain: one takes one
@@ -347,17 +345,17 @@ lesson(
     },
     time=("O(log n)", "The numbers shrink very quickly (any number below 1000 maps to at most 243), and the cycle is short."),
     space=("O(1)", "Two numbers — no set of seen values."),
-    tests=[("n=2", False), ("n=1", True), ("n=7", True), ("n=4", False), ("n=100", True)],
+    tests=[("n=3", False), ("n=10", True), ("n=13", True), ("n=16", False), ("n=200", False)],
 )
 
 lesson(
     "plus-one",
     pattern="Add from the right, carry while the digit is 9",
-    statement="""A large integer is given as an array of its `digits`, most significant digit first.
-    Add one to the integer and return the resulting array of digits.""",
-    args="digits=[1, 9, 9]",
-    expected=[2, 0, 0],
-    why="199 + 1 = 200: both 9s roll over to 0 and the carry finally lands on the 1.",
+    statement="""Increment a non-negative integer represented by its base-10 `digits` list
+    (highest place first) and return the updated digit list.""",
+    args="digits=[2, 9, 9]",
+    expected=[3, 0, 0],
+    why="299 + 1 = 300: both 9s roll over to 0 and the carry finally lands on the 2.",
     picture="""Picture the mileage counter in a car rolling over from 199 to 200. Adding one turns the last
     wheel first. A wheel showing less than 9 simply moves up one, and nothing else moves. A wheel
     showing 9 rolls round to 0 and nudges the wheel on its left. If every wheel showed 9, a new
@@ -406,18 +404,18 @@ lesson(
     },
     time=("O(n)", "At most one pass over the digits; usually it stops at the last digit."),
     space=("O(1)", "In place (a new list is built only when every digit was 9)."),
-    tests=[("digits=[1, 2, 3]", [1, 2, 4]), ("digits=[9]", [1, 0]), ("digits=[9, 9]", [1, 0, 0]),
-           ("digits=[0]", [1]), ("digits=[4, 3, 2, 1]", [4, 3, 2, 2])],
+    tests=[("digits=[3, 4, 5]", [3, 4, 6]), ("digits=[8]", [9]), ("digits=[9, 9, 9]", [1, 0, 0, 0]),
+           ("digits=[0, 0]", [0, 1]), ("digits=[6, 7, 8, 9]", [6, 7, 9, 0])],
 )
 
 lesson(
     "powx-n",
     pattern="Fast exponentiation (square the half)",
-    statement="""Implement `pow(x, n)`: compute `x` raised to the integer power `n` (which may be
-    negative).""",
-    args="x=2.0, n=10",
-    expected=1024.0,
-    why="2¹⁰ = (2⁵)² = 32² = 1024.",
+    statement="""Write `myPow(x, n)` to evaluate `xⁿ` for any floating-point base `x` and signed
+    integer exponent `n`.""",
+    args="x=3.0, n=6",
+    expected=729.0,
+    why="3⁶ = (3³)² = 27² = 729.",
     picture="""Picture working out 2¹⁰ by halving. 2¹⁰ is 2⁵ times 2⁵, so work out 2⁵ just once and multiply it
     by itself. 2⁵ is 2 × 2² × 2², and so on, down to a power of 0. Each step halves the power, so
     even a power of a billion takes about 30 steps instead of a billion multiplications.""",
@@ -476,18 +474,18 @@ lesson(
     },
     time=("O(log n)", "The exponent is halved on every call."),
     space=("O(log n)", "The recursion is about log₂(n) calls deep."),
-    tests=[("x=2.1, n=3", 9.261), ("x=2.0, n=-2", 0.25), ("x=5.0, n=0", 1.0), ("x=1.0, n=2147483647", 1.0),
-           ("x=-2.0, n=3", -8.0)],
+    tests=[("x=1.5, n=3", 3.375), ("x=4.0, n=-2", 0.0625), ("x=7.0, n=0", 1.0), ("x=1.0, n=1000000", 1.0),
+           ("x=-3.0, n=3", -27.0)],
 )
 
 lesson(
     "multiply-strings",
     pattern="Grade-school multiplication, digit by digit",
-    statement="""Two non-negative integers are given as strings `num1` and `num2`. Return their
-    product as a string — without converting the whole strings to integers.""",
-    args='num1="23", num2="45"',
-    expected="1035",
-    why="23 × 45 = 1035.",
+    statement="""Multiply two non-negative decimal strings `num1` and `num2` digit by digit,
+    returning their exact string product without big-integer parsing.""",
+    args='num1="34", num2="56"',
+    expected="1904",
+    why="34 × 56 = 1904.",
     picture="""Picture long multiplication on paper, with a row of boxes for the answer. Multiply every digit
     of the first number by every digit of the second. Where each small product goes depends only on
     the two digits' positions: digit `i` times digit `j` lands in box `i + j + 1`. Add it to what
@@ -553,16 +551,16 @@ lesson(
     },
     time=("O(m · n)", "Every pair of digits is multiplied once."),
     space=("O(m + n)", "The result array."),
-    tests=[('num1="2", num2="3"', "6"), ('num1="123", num2="456"', "56088"), ('num1="0", num2="52"', "0"),
-           ('num1="999", num2="999"', "998001"), ('num1="9", num2="9"', "81")],
+    tests=[('num1="4", num2="7"', "28"), ('num1="234", num2="567"', "132678"), ('num1="0", num2="91"', "0"),
+           ('num1="888", num2="99"', "87912"), ('num1="8", num2="7"', "56")],
 )
 
 lesson(
     "detect-squares",
     pattern="Hash map of points; fix one side, look up the other two corners",
-    statement="""Design a structure that receives points on the plane. `add(point)` stores a point
-    (duplicates are allowed and count separately). `count(point)` returns how many **axis-aligned
-    squares** with positive area can be formed using the query point and three stored points.""",
+    statement="""Track 2D integer points with `add(point)` (preserving duplicate multiplicities)
+    and answer `count(point)` by tallying non-zero-area axis-aligned squares cornered at
+    `point`.""",
     pre="""
     def _pts(obj, extra=None):
         pts = {(px, py) for px, col in obj.points.items() for py, c in col.items() if c}
@@ -570,10 +568,10 @@ lesson(
             pts.add(tuple(extra))
         return sorted(pts)
     """,
-    ops=["DetectSquares()", "add([3, 10])", "add([11, 2])", "add([3, 2])", "count([11, 10])", "count([14, 8])",
-         "add([11, 2])", "count([11, 10])"],
+    ops=["DetectSquares()", "add([2, 8])", "add([7, 3])", "add([2, 3])", "count([7, 8])", "count([10, 6])",
+         "add([7, 3])", "count([7, 8])"],
     expected=[None, None, None, None, 1, 0, None, 2],
-    why="(11, 10) completes a square with the three stored points. Adding (11, 2) a second time makes two such squares.",
+    why="(7, 8) completes a 5×5 square with the three stored points. Adding (7, 3) a second time makes two such squares.",
     picture="""Picture pins stuck in a corkboard, some of them pinned more than once. A square with sides along
     the grid lines that has the query point as a corner needs another corner straight above or below
     it, and that pin fixes the side length. The other two corners must then be that far to the left
@@ -588,7 +586,7 @@ lesson(
     views=[
         Graph("_pts(self, point if 'point' in dir() else None)", edges="sq", id="plane",
               title="points on the plane",
-              pos={(3, 10): (-2.6, 1.8), (11, 2): (1.4, -1.8), (3, 2): (-2.6, -1.8), (11, 10): (1.4, 1.8), (14, 8): (2.9, 0.9)},
+              pos={(2, 8): (-2.6, 1.8), (7, 3): (1.4, -1.8), (2, 3): (-2.6, -1.8), (7, 8): (1.4, 1.8), (10, 6): (2.9, 0.9)},
               labels="{k: '%d,%d' % k for k in _pts(self, point if 'point' in dir() else None)}",
               badges="{k: 'x%d' % self.points[k[0]][k[1]] for k in _pts(self) if self.points[k[0]][k[1]] > 1}",
               tones={"cur": "tuple(point)"}),
@@ -661,10 +659,10 @@ lesson(
     time=("O(1) add, O(n) count", "`count` looks at every stored point that shares the query's x-coordinate."),
     space=("O(n)", "One counter per distinct point."),
     tests=[
-        (["DetectSquares()", "add([0, 0])", "add([0, 2])", "add([2, 0])", "count([2, 2])", "add([4, 2])", "add([4, 0])",
-          "count([2, 2])", "count([0, 0])", "count([1, 1])"],
+        (["DetectSquares()", "add([1, 1])", "add([1, 4])", "add([4, 1])", "count([4, 4])", "add([7, 4])", "add([7, 1])",
+          "count([4, 4])", "count([1, 1])", "count([2, 2])"],
          [None, None, None, None, 1, None, None, 2, 0, 0]),
-        (["DetectSquares()", "add([5, 5])", "add([5, 5])", "count([5, 5])"], [None, None, None, 0]),
+        (["DetectSquares()", "add([6, 6])", "add([6, 6])", "count([6, 6])"], [None, None, None, 0]),
     ],
 )
 
