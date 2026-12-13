@@ -679,11 +679,11 @@ lesson(
 lesson(
     "validate-binary-search-tree",
     pattern="In-order traversal must be increasing",
-    statement="""Return `True` if a binary tree is a valid **binary search tree**: for every node,
-    all values in its left subtree are smaller and all values in its right subtree are larger.""",
-    args="root=T([5, 3, 8, 1, 6])",
+    statement="""Verify whether a binary tree obeys **binary search tree** ordering: each node must strictly
+    exceed every value in its left branch and stay strictly below every value in its right branch.""",
+    args="root=T([10, 6, 15, 2, 11])",
     expected=False,
-    why="6 sits in the left subtree of 5 but is larger than 5 — even though it is correctly to the right of 3.",
+    why="Node 11 sits on 6's right link, yet stays inside 10's left branch despite being greater than 10.",
     picture="""Picture reading a sorted bookshelf from left to right: every book must come after the one before
     it. A binary search tree read in order (left side, then the node, then the right side) is
     exactly such a shelf. So read the tree in that order, remembering the last value read. If a
@@ -752,15 +752,15 @@ lesson(
     },
     time=("O(n)", "Each node is read at most once."),
     space=("O(h)", "The recursion stack is as deep as the tree's height h."),
-    tests=[("root=T([2, 1, 3])", True), ("root=T([5, 1, 4, None, None, 3, 6])", False),
-           ("root=T([1, 1])", False), ("root=T([5, 3, 8, 1, 4])", True)],
+    tests=[("root=T([-9])", True), ("root=T([0, -5, 7, -8, -1, 3, 12])", True),
+           ("root=T([4, None, 4])", False)],
 )
 
 lesson(
     "kth-smallest-element-in-a-bst",
     pattern="In-order walk with a stack, stopping at the k-th value",
-    statement="""Given the root of a **binary search tree** and an integer `k`, return the `k`-th
-    smallest value in the tree (k = 1 means the smallest).""",
+    statement="""Find the `k`-th smallest number stored inside a **binary search tree**, using 1-based
+    counting where `k = 1` asks for the minimum value.""",
     code="""
     class Solution:
         def kthSmallest(self, root: TreeNode, k: int) -> int:
@@ -782,9 +782,9 @@ lesson(
                 # Everything in its right subtree comes next
                 current = current.right
     """,
-    args="root=T([5, 3, 6, 2, 4, None, None, 1]), k=3",
-    expected=3,
-    why="In sorted order the values are 1, 2, 3, 4, 5, 6, and the third is 3.",
+    args="root=T([8, 4, 12, 2, 6, 10, None, None, 3]), k=4",
+    expected=6,
+    why="Listed in sorted order, the values are 2, 3, 4, 6, 8, 10, 12, making 6 the fourth element.",
     picture="""Picture a binary search tree as a sorted shelf folded into the shape of a tree: reading it left
     side, node, right side gives the values from the smallest up. So read it in that order and
     count, and the `k`-th value read is the answer. A stack remembers the nodes passed on the way
@@ -854,15 +854,15 @@ lesson(
     },
     time=("O(h + k)", "The walk first goes down the height h of the tree, then stops after k values instead of visiting all n nodes."),
     space=("O(h)", "The stack holds at most one node per level of the tree."),
-    tests=[("root=T([3, 1, 4, None, 2]), k=1", 1), ("root=T([1]), k=1", 1),
-           ("root=T([5, 3, 6, 2, 4, None, None, 1]), k=6", 6)],
+    tests=[("root=T([0, -6, 5, -9, -2]), k=1", -9), ("root=T([7, 3, 11, None, 5]), k=4", 11),
+           ("root=T([-3]), k=1", -3)],
 )
 
 lesson(
     "construct-binary-tree-from-preorder-and-inorder-traversal",
     pattern="Preorder gives the root, inorder splits left / right",
-    statement="""`preorder` and `inorder` are the preorder and inorder traversals of the same binary
-    tree (all values are different). Rebuild the tree and return its root.""",
+    statement="""Reconstruct a unique-valued binary tree given its `preorder` and `inorder` traversal
+    sequences, and return the rebuilt root node.""",
     code="""
     class Solution:
         def buildTree(self, preorder: List[int], inorder: List[int]) -> TreeNode:
@@ -888,9 +888,9 @@ lesson(
 
             return build(0, len(inorder) - 1)
     """,
-    args="preorder=[3, 9, 20, 15, 7], inorder=[9, 3, 15, 20, 7]",
-    expected=[3, 9, 20, None, None, 15, 7],
-    why="3 is the root; 9 is everything to its left; 20 (with children 15 and 7) is its right subtree.",
+    args="preorder=[8, 4, 2, 6, 11, 9], inorder=[2, 4, 6, 8, 9, 11]",
+    expected=[8, 4, 11, 2, 6, 9],
+    why="8 splits inorder into [2, 4, 6] on the left (rooted at 4) and [9, 11] on the right (rooted at 11 with left child 9).",
     picture="""Picture two lists of the same family. One names every parent before their children (preorder);
     the other lists everyone from left to right (inorder). The next unused name in the preorder list
     is always the root of the part being built. Find that name in the inorder list: everyone to its
@@ -978,19 +978,18 @@ lesson(
     },
     time=("O(n)", "Every value becomes a node exactly once, and finding it in `inorder` is a single map lookup."),
     space=("O(n)", "The value → index map, plus a recursion as deep as the tree's height."),
-    tests=[("preorder=[-1], inorder=[-1]", [-1]), ("preorder=[1, 2], inorder=[2, 1]", [1, 2]),
-           ("preorder=[1, 2, 3], inorder=[1, 2, 3]", [1, None, 2, None, 3])],
+    tests=[("preorder=[42], inorder=[42]", [42]), ("preorder=[5, 3, 1], inorder=[1, 3, 5]", [5, 3, None, 1]),
+           ("preorder=[-4, 7, 2], inorder=[-4, 2, 7]", [-4, None, 7, 2])],
 )
 
 lesson(
     "binary-tree-maximum-path-sum",
     pattern="Tree recursion: best single branch vs best bending path",
-    statement="""A **path** is any chain of connected nodes in a binary tree (it need not pass through
-    the root, and it may not visit a node twice). Return the largest possible sum of the values
-    along a path.""",
-    args="root=T([-10, 9, 20, None, None, 15, 7])",
-    expected=42,
-    why="The best path is 15 → 20 → 7, with sum 42. Going up through −10 would only lower it.",
+    statement="""Find the highest total obtained by summing values along any simple connected route of
+    one or more nodes inside a binary tree, whether or not that route reaches the root.""",
+    args="root=T([-20, 4, 12, None, None, 9, 7])",
+    expected=28,
+    why="The winning route is 9 → 12 → 7 summing to 28; crossing the root −20 would drop the total.",
     picture="""Picture each node as a town whose value you collect when you pass through; some values are
     negative. Any trip climbs up to a highest town and comes down again. Working from the bottom up,
     each town asks its two sides how much the best one-way trip down from them is worth, and ignores
@@ -1054,14 +1053,14 @@ lesson(
     },
     time=("O(n)", "Every node is visited once."),
     space=("O(h)", "The recursion stack is as deep as the tree's height h."),
-    tests=[("root=T([1, 2, 3])", 6), ("root=T([-3])", -3), ("root=T([2, -1])", 2)],
+    tests=[("root=T([-8, -3, -6])", -3), ("root=T([5, 7, 9])", 21), ("root=T([-4, 11, -2])", 11)],
 )
 
 lesson(
     "serialize-and-deserialize-binary-tree",
     pattern="Preorder with markers for empty spots",
-    statement="""Design `serialize`, which turns a binary tree into a string, and `deserialize`, which
-    rebuilds exactly the same tree from that string.""",
+    statement="""Implement `serialize` to encode a binary tree as text and `deserialize` to reconstruct
+    an identical tree structure from that encoded text.""",
     code="""
     class Codec:
         def serialize(self, root):
@@ -1096,9 +1095,9 @@ lesson(
 
             return build_tree()
     """,
-    ops=["Codec()", "serialize(T([1, 2, 3, None, None, 4]))", "deserialize(_out[1])"],
-    expected=[None, "1,2,None,None,3,4,None,None,None", [1, 2, 3, None, None, 4]],
-    why="Writing None for every empty spot records the shape, so the string can be read back without guessing.",
+    ops=["Codec()", "serialize(T([5, 3, None, 1, 7]))", "deserialize(_out[1])"],
+    expected=[None, "5,3,1,None,None,7,None,None,None", [5, 3, None, 1, 7]],
+    why="Recording None for missing children preserves the gap on 5's right so 1 and 7 stay under 3 when decoded.",
     picture="""Picture writing a tree down as a list of instructions for rebuilding it, top first: each node's
     value, then its whole left side, then its whole right side, with *None* wherever a child is
     missing. Rebuilding just reads the list in the same order: each value makes a node, and a *None*
@@ -1178,8 +1177,8 @@ lesson(
     time=("O(n)", "Each node (and each empty spot) is written once and read once; the tokens are joined in a single pass."),
     space=("O(n)", "The string and the token list are proportional to the size of the tree."),
     tests=[
-        (["Codec()", "serialize(T([]))", "deserialize(_out[1])"], [None, "None", None]),
-        (["Codec()", "serialize(T([1, None, 2]))", "deserialize(_out[1])"], [None, "1,None,2,None,None", [1, None, 2]]),
+        (["Codec()", "serialize(T([-9]))", "deserialize(_out[1])"], [None, "-9,None,None", [-9]]),
+        (["Codec()", "serialize(T([2, None, 6, 4]))", "deserialize(_out[1])"], [None, "2,None,6,4,None,None,None", [2, None, 6, 4]]),
     ],
 )
 
