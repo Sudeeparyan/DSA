@@ -5,12 +5,12 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "container-with-most-water",
     pattern="Two pointers moving inward",
-    statement="""`height[i]` is the height of a vertical wall at position `i`. Pick two walls;
-    together with the floor they form a container. Return the largest amount of water any pair
-    of walls can hold. Water can only rise to the **shorter** of the two walls.""",
-    args="height=[1, 8, 6, 2, 5, 4, 8, 3, 7]",
-    expected=49,
-    why="Walls at index 1 (height 8) and index 8 (height 7): min(8, 7) × (8 − 1) = 49.",
+    statement="""Each value `height[i]` marks an upright wall at index `i`. Choose two walls to enclose
+    a basin with the floor, and find the maximum water capacity; water fills only up to the
+    **lower** wall.""",
+    args="height=[2, 6, 4, 9, 3, 5, 7, 1]",
+    expected=30,
+    why="Walls at index 1 (height 6) and index 6 (height 7): min(6, 7) × (6 − 1) = 30.",
     picture="""Picture a row of fence posts of different heights. Pick any two, and water can fill the space
     between them, but only as high as the **shorter** post. Start with the two posts that are
     farthest apart. Then, again and again, give up the shorter post and step inward from that side.
@@ -75,18 +75,18 @@ lesson(
     },
     time=("O(n)", "Each step moves one pointer inward, so the two pointers take n − 1 steps in total."),
     space=("O(1)", "Only two pointers and two numbers are stored."),
-    tests=[("height=[1, 1]", 1), ("height=[4, 3, 2, 1, 4]", 16), ("height=[1, 2, 1]", 2)],
+    tests=[("height=[5, 5]", 5), ("height=[3, 8, 2, 9, 3]", 16), ("height=[6, 1, 6]", 12)],
 )
 
 lesson(
     "valid-palindrome",
     pattern="Two pointers from both ends",
-    statement="""A phrase is a **palindrome** if, after ignoring everything that is not a letter or
-    digit and ignoring upper/lower case, it reads the same forwards and backwards. Given a string
-    `s`, return `True` if it is a palindrome.""",
-    args="s='A Toyota!'",
+    statement="""A text is a **palindrome** when stripping non-alphanumeric symbols and folding letter
+    case leaves a sequence reading identically left-to-right and right-to-left. Output `True` if `s`
+    qualifies.""",
+    args="s='Top spot!'",
     expected=True,
-    why='Keeping only letters and lowering them gives "atoyota", which reads the same both ways.',
+    why='Keeping only letters and lowering them gives "topspot", which reads the same both ways.',
     picture="""Picture two people reading the same sign: one starts at the front, the other at the back, and
     they walk toward each other. At each step both call out a letter, skipping spaces and
     punctuation. If the two letters ever differ, the sign is not a palindrome. If they meet in the
@@ -146,19 +146,18 @@ lesson(
     },
     time=("O(n)", "Each pointer only moves inward, so every character is looked at once."),
     space=("O(1)", "Just two pointers — no cleaned-up copy of the string is built."),
-    tests=[("s='race a car'", False), ("s=' '", True), ("s='0P'", False),
-           ("s='A man, a plan, a canal: Panama'", True)],
+    tests=[("s='hello world'", False), ("s='  !'", True), ("s='9Z'", False),
+           ("s='Never odd or even'", True)],
 )
 
 lesson(
     "two-sum-ii-input-array-is-sorted",
     pattern="Two pointers on a sorted array",
-    statement="""`numbers` is sorted in increasing order. Find the two numbers that add up to
-    `target` and return their positions, counting from **1**. Exactly one answer exists, and
-    only constant extra space may be used.""",
-    args="numbers=[1, 3, 4, 6, 8, 11], target=10",
-    expected=[3, 4],
-    why="The 3rd and 4th numbers are 4 and 6, and 4 + 6 = 10.",
+    statement="""Given ascending sorted array `numbers` and goal `target`, locate the sole pair
+    adding up to `target`. Return their **1-based** positions using O(1) auxiliary memory.""",
+    args="numbers=[2, 5, 7, 10, 14, 18], target=19",
+    expected=[2, 5],
+    why="The 2nd and 5th numbers are 5 and 14, and 5 + 14 = 19.",
     picture="""Picture the numbers lined up from smallest to largest, with one finger on each end. Add the two
     numbers under your fingers. Too small? Move the left finger right, to a bigger number. Too big?
     Move the right finger left, to a smaller one. Because the line is sorted, every move steers the
@@ -216,18 +215,18 @@ lesson(
     },
     time=("O(n)", "Every step moves one pointer inward, so there are at most n steps."),
     space=("O(1)", "Only the two pointers are stored."),
-    tests=[("numbers=[2, 7, 11, 15], target=9", [1, 2]), ("numbers=[2, 3, 4], target=6", [1, 3]),
-           ("numbers=[-1, 0], target=-1", [1, 2])],
+    tests=[("numbers=[1, 6, 9, 13], target=15", [2, 3]), ("numbers=[-5, -2, 0, 8], target=3", [1, 4]),
+           ("numbers=[-3, 4], target=1", [1, 2])],
 )
 
 lesson(
     "3sum",
     pattern="Sort, fix one number, two pointers for the rest",
-    statement="""Given an integer array `nums`, return every triplet of three **different
-    positions** whose values add up to 0. The answer must not contain the same triplet twice.""",
-    args="nums=[-1, 0, 1, 2, -1, -4]",
-    expected=[[-1, -1, 2], [-1, 0, 1]],
-    why="(-1) + (-1) + 2 = 0 and (-1) + 0 + 1 = 0. No other distinct triplet sums to 0.",
+    statement="""From integer list `nums`, collect all unique value triples taken from three separate
+    indices whose sum equals 0. Do not emit duplicate triples.""",
+    args="nums=[-3, 1, 2, -3, 0, 3]",
+    expected=[[-3, 0, 3], [-3, 1, 2]],
+    why="(-3) + 0 + 3 = 0 and (-3) + 1 + 2 = 0. No other distinct triplet sums to 0.",
     unordered=2,
     picture="""Picture picking teams of three whose scores add up to exactly zero. First line everyone up by
     score. Then let each person in turn be the team's first member, and find the other two among the
@@ -314,17 +313,17 @@ lesson(
     },
     time=("O(n²)", "Sorting is O(n log n); then each of the n first numbers gets one O(n) two-pointer sweep."),
     space=("O(1)", "Apart from the output (and the sort), only a few pointers are used."),
-    tests=[("nums=[0, 1, 1]", []), ("nums=[0, 0, 0]", [[0, 0, 0]]), ("nums=[-2, 0, 0, 2, 2]", [[-2, 0, 2]])],
+    tests=[("nums=[1, 2, 3]", []), ("nums=[0, 0, 0, 0]", [[0, 0, 0]]), ("nums=[-4, 1, 1, 3, 3]", [[-4, 1, 3]])],
 )
 
 lesson(
     "trapping-rain-water",
     pattern="Two pointers with running maximums",
-    statement="""`height[i]` is the height of a bar of width 1. After it rains, water is trapped
-    in the dips between bars. Return the total amount of trapped water.""",
-    args="height=[0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]",
-    expected=6,
-    why="1 unit sits at index 2, then 1 + 2 + 1 units at indexes 4–6, and 1 unit at index 9.",
+    statement="""Array `height` gives unit-wide elevation columns after rainfall. Compute how many
+    water units stay pooled inside the valleys between columns.""",
+    args="height=[0, 2, 1, 0, 3, 1, 2, 1]",
+    expected=4,
+    why="1 unit sits at index 2, 2 units at index 3, and 1 unit at index 5.",
     picture="""Picture rain falling on a row of bars. The water over a bar can only rise to the lower of two
     walls: the tallest bar somewhere on its left and the tallest somewhere on its right. Any higher
     and it would spill. Two people walk inward from the two ends, each remembering the tallest bar
@@ -406,7 +405,7 @@ lesson(
     },
     time=("O(n)", "Each step moves one pointer inward; every bar is handled once."),
     space=("O(1)", "Two pointers, two maximums and a running total."),
-    tests=[("height=[4, 2, 0, 3, 2, 5]", 9), ("height=[1, 2, 3]", 0), ("height=[3, 0, 3]", 3)],
+    tests=[("height=[5, 1, 0, 2, 4]", 9), ("height=[2, 4, 6]", 0), ("height=[4, 0, 4]", 4)],
 )
 
 # end of c02_two_pointers
