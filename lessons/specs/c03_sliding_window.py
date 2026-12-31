@@ -5,11 +5,11 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "best-time-to-buy-and-sell-stock",
     pattern="Track the lowest price so far",
-    statement="""`prices[i]` is a stock's price on day `i`. You may buy on one day and sell on a
-    **later** day. Return the largest profit possible, or 0 if no profit can be made.""",
-    args="prices=[7, 1, 5, 3, 6, 4]",
-    expected=5,
-    why="Buy on day 1 at price 1 and sell on day 4 at price 6: 6 − 1 = 5.",
+    statement="""Each entry `prices[i]` shows an asset's cost on day `i`. Choose one earlier day to
+    buy and one subsequent day to sell, returning the highest achievable gain (or 0 if none).""",
+    args="prices=[9, 2, 6, 4, 8, 5]",
+    expected=6,
+    why="Buy on day 1 at price 2 and sell on day 4 at price 8: 8 − 2 = 6.",
     picture="""Picture walking along a price chart one day at a time, with a sticky note in your pocket that
     says *the cheapest price so far*. Each day you ask: if I had bought on that cheapest day and
     sold today, how much would I make? You keep the best answer. You never have to look back,
@@ -73,17 +73,17 @@ lesson(
     },
     time=("O(n)", "One pass over the prices."),
     space=("O(1)", "Only the lowest price and the best profit are stored."),
-    tests=[("prices=[7, 6, 4, 3, 1]", 0), ("prices=[2, 4, 1]", 2), ("prices=[]", 0)],
+    tests=[("prices=[10, 8, 5, 2]", 0), ("prices=[3, 7, 2]", 4), ("prices=[5]", 0)],
 )
 
 lesson(
     "longest-substring-without-repeating-characters",
     pattern="Sliding window + set of characters inside it",
-    statement="""Given a string `s`, return the length of the longest **substring** (a run of
-    neighbouring characters) in which no character appears twice.""",
-    args="s='abcabcbb'",
-    expected=3,
-    why='The longest stretch without a repeat is "abc", of length 3.',
+    statement="""Inspect text `s` and output the character count of the widest contiguous slice that
+    holds zero repeated characters.""",
+    args="s='abcbda'",
+    expected=4,
+    why='The longest stretch without a repeat is "cbda", of length 4.',
     picture="""Picture a stretchy frame sliding along the letters. It grows on the right as long as each new
     letter is not already inside it. When the next letter would appear twice, the frame lets go of
     letters on its left, one at a time, until the old copy is gone. The widest the frame ever gets
@@ -148,18 +148,18 @@ lesson(
     },
     time=("O(n)", "`left` and `right` each move forward at most n times."),
     space=("O(k)", "The set holds the characters of the current window: at most the alphabet size k."),
-    tests=[("s='bbbbb'", 1), ("s='pwwkew'", 3), ("s=''", 0), ("s='dvdf'", 3)],
+    tests=[("s='zzzzz'", 1), ("s='qrsvbspk'", 5), ("s='a'", 1), ("s='abac'", 3)],
 )
 
 lesson(
     "longest-repeating-character-replacement",
     pattern="Sliding window: length − most common letter ≤ k",
-    statement="""Given a string `s` of uppercase letters and a number `k`, you may change at most
-    `k` characters to any other letter. Return the length of the longest substring that can be
-    made of **one single repeated letter**.""",
-    args="s='AABABBA', k=1",
+    statement="""With uppercase text `s` and budget `k`, you can overwrite up to `k` letters with
+    any uppercase character. Find the widest contiguous segment convertible to a single identical
+    letter.""",
+    args="s='XXYXYYX', k=1",
     expected=4,
-    why='Change one B in "AABA" to A and the four letters are all the same.',
+    why='Change one Y in "XXYX" to X and the four letters match.',
     picture="""Picture a frame sliding over a row of letter tiles, and you may repaint up to `k` tiles. Inside
     the frame, the cheapest plan is to keep the most common letter and repaint all the others. As
     long as *frame size − count of the most common letter* is at most `k`, the frame is fine and
@@ -232,17 +232,17 @@ lesson(
     },
     time=("O(n)", "`right` visits each character once and `left` only ever moves forward."),
     space=("O(1)", "The count map has at most 26 entries."),
-    tests=[("s='ABAB', k=2", 4), ("s='AAAA', k=0", 4), ("s='ABCDE', k=1", 2)],
+    tests=[("s='XYXY', k=2", 4), ("s='ZZZZ', k=0", 4), ("s='PQRST', k=1", 2), ("s='A', k=0", 1)],
 )
 
 lesson(
     "permutation-in-string",
     pattern="Fixed-size sliding window + letter counts",
-    statement="""Given strings `s1` and `s2`, return `True` if some **substring of `s2`** is a
-    permutation of `s1` — that is, it uses exactly the same letters, in any order.""",
-    args="s1='ab', s2='eidbaooo'",
+    statement="""Check whether text `s2` contains any contiguous slice whose characters can be
+    reordered to form text `s1`.""",
+    args="s1='xy', s2='mnoyxpp'",
     expected=True,
-    why='The substring "ba" of s2 is a rearrangement of "ab".',
+    why='The substring "yx" of s2 is a rearrangement of "xy".',
     picture="""Picture a window exactly as wide as `s1`, sliding along `s2` one letter at a time. You count the
     letters you see through the window. Whenever the counts match those of `s1` (say, one `a` and
     one `b`), the window holds a rearrangement of `s1`. Each slide changes only two counts: one
@@ -315,14 +315,14 @@ lesson(
     },
     time=("O(n)", "Each character of `s2` enters and leaves the window once; comparing two maps of at most 26 letters is O(1)."),
     space=("O(1)", "Two count maps with at most 26 entries each."),
-    tests=[("s1='ab', s2='eidboaoo'", False), ("s1='adc', s2='dcda'", True), ("s1='abc', s2='ab'", False)],
+    tests=[("s1='xy', s2='mnozxpp'", False), ("s1='cab', s2='zzbcaqq'", True), ("s1='abcd', s2='abc'", False)],
 )
 
 lesson(
     "minimum-window-substring",
     pattern="Grow until valid, then shrink while valid",
-    statement="""Given strings `s` and `t`, return the **shortest substring of `s`** that contains
-    every character of `t` (including repeats). Return an empty string if there is none.""",
+    statement="""Search text `s` for the narrowest contiguous slice that includes every letter of `t`
+    with matching multiplicity, or return `""` when impossible.""",
     code="""
     class Solution:
         def minWindow(self, s: str, t: str) -> str:
@@ -369,9 +369,9 @@ lesson(
                 return ""
             return s[min_start : min_start + min_length]
     """,
-    args="s='ABXCBA', t='ABC'",
-    expected="CBA",
-    why='"CBA" contains A, B and C, and no shorter substring of s does.',
+    args="s='XAYBZCAB', t='ABC'",
+    expected="CAB",
+    why='"CAB" contains A, B and C, and no shorter substring of s does.',
     picture="""Picture a stretchy frame on `s` and a shopping list made from `t`. Stretch the frame's right
     edge until everything on the list is inside. Then squeeze it from the left for as long as it
     still holds the whole list, writing down the smallest frame you manage. As soon as squeezing
@@ -488,17 +488,17 @@ lesson(
     time=("O(n + m)", "Each character of `s` enters and leaves the window at most once; counting `t` takes O(m). "
                       "The answer is cut out of `s` only once, at the very end."),
     space=("O(k)", "Two count maps, at most one entry per distinct character."),
-    tests=[("s='ADOBECODEBANC', t='ABC'", "BANC"), ("s='a', t='a'", "a"), ("s='a', t='aa'", "")],
+    tests=[("s='PQAXBYCZR', t='XYZ'", "XBYCZ"), ("s='m', t='m'", "m"), ("s='m', t='mm'", ""), ("s='ab', t='c'", "")],
 )
 
 lesson(
     "sliding-window-maximum",
     pattern="Monotonic deque of indexes",
-    statement="""A window of size `k` slides over `nums` from left to right, one step at a time.
-    Return the **maximum** value of every window.""",
-    args="nums=[1, 5, 3, 2, 1, 4], k=3",
-    expected=[5, 5, 3, 4],
-    why="The windows are [1,5,3], [5,3,2], [3,2,1] and [2,1,4], with maximums 5, 5, 3 and 4.",
+    statement="""Slide a fixed width-`k` span across integer list `nums` one position at a time,
+    collecting the peak number inside each position of the span.""",
+    args="nums=[2, 7, 4, 1, 3, 6], k=3",
+    expected=[7, 7, 4, 6],
+    why="The windows are [2,7,4], [7,4,1], [4,1,3] and [1,3,6], with maximums 7, 7, 4 and 6.",
     picture="""Picture a line of candidates for *the biggest number in the window*. When a new number arrives,
     every smaller number at the back of the line leaves: the newcomer is bigger *and* will stay in
     the window longer, so they can never be the biggest again. That keeps the line in order, biggest
@@ -571,8 +571,8 @@ lesson(
     },
     time=("O(n)", "Every index is added to the deque once and removed at most once."),
     space=("O(k)", "The deque never holds more than k indexes."),
-    tests=[("nums=[1, 3, -1, -3, 5, 3, 6, 7], k=3", [3, 3, 5, 5, 6, 7]), ("nums=[1], k=1", [1]),
-           ("nums=[9, 8, 7, 6], k=2", [9, 8, 7])],
+    tests=[("nums=[3, 1, -2, -4, 8, 2, 9], k=3", [3, 1, 8, 8, 9]), ("nums=[-5], k=1", [-5]),
+           ("nums=[12, 10, 8, 6], k=2", [12, 10, 8])],
 )
 
 # end of c03_sliding_window

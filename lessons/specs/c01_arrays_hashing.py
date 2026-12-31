@@ -5,11 +5,11 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "contains-duplicate",
     pattern="Hash set of seen values",
-    statement="""Given an integer array `nums`, return `True` if any value appears **at least
-    twice**, and `False` if every element is different.""",
-    args="nums=[1, 2, 3, 1]",
+    statement="""Look at a list of whole numbers `nums`. Say `True` when at least one value shows up
+    twice or more, and `False` when no value repeats.""",
+    args="nums=[4, 9, 2, 9]",
     expected=True,
-    why="The value 1 appears at index 0 and again at index 3.",
+    why="The value 9 shows up at index 1 and again at index 3.",
     picture="""Picture a doorkeeper with a notebook. As each guest arrives, the doorkeeper looks for their name
     in the notebook: if it is already there, that guest has come in twice. If not, the name is
     written down and the guest goes in. A **hash set** is that notebook, and looking something up in
@@ -64,17 +64,17 @@ lesson(
     },
     time=("O(n)", "One pass; each set lookup and insert takes O(1) on average."),
     space=("O(n)", "If all numbers are different, the set ends up holding every one of them."),
-    tests=[("nums=[1, 2, 3, 4]", False), ("nums=[1, 1, 1, 3, 3, 4, 3, 2, 4, 2]", True), ("nums=[7]", False)],
+    tests=[("nums=[5, 8, 12, 19]", False), ("nums=[-3, 0, 7, -3, 2]", True), ("nums=[42]", False), ("nums=[]", False)],
 )
 
 lesson(
     "valid-anagram",
     pattern="Count letters with a hash map",
-    statement="""Given two strings `s` and `t`, return `True` if `t` is an **anagram** of `s` —
-    it uses exactly the same letters the same number of times, just in a different order.""",
-    args="s='apple', t='papel'",
+    statement="""Check whether word `t` can be formed by rearranging all characters of word `s` —
+    identical counts for every letter, possibly in a new sequence.""",
+    args="s='listen', t='silent'",
     expected=True,
-    why="Both words contain a×1, p×2, l×1, e×1.",
+    why="Both words use e×1, i×1, l×1, n×1, s×1, t×1.",
     picture="""Picture two bags of letter tiles. Tip out the first bag and count its tiles: two `p`s, one `a`,
     and so on. Then take the tiles of the second bag one by one and cross off a matching tile from
     your count. If you ever need a tile that is not left, the two words do not use the same letters.""",
@@ -146,18 +146,17 @@ lesson(
     },
     time=("O(n)", "One pass over `s` to count and one pass over `t` to match."),
     space=("O(1)", "The map holds at most one entry per distinct letter (26 for lowercase English)."),
-    tests=[("s='rat', t='car'", False), ("s='ab', t='abc'", False), ("s='aacc', t='ccac'", False)],
+    tests=[("s='night', t='think'", False), ("s='cat', t='cats'", False), ("s='babb', t='abba'", False), ("s='', t=''", True)],
 )
 
 lesson(
     "two-sum",
     pattern="Hash map lookup",
-    statement="""Given a list of integers `nums` and a number `target`, find the two numbers that
-    add up to `target` and return their **indices**. Exactly one pair works, and you may not use
-    the same element twice.""",
-    args="nums=[3, 11, 5, 6], target=9",
-    expected=[0, 3],
-    why="nums[0] + nums[3] = 3 + 6 = 9.",
+    statement="""With whole-number array `nums` and goal value `target`, return the two positions
+    holding values that sum to `target`. One unique valid pair exists, using two separate slots.""",
+    args="nums=[8, 4, 15, 7], target=19",
+    expected=[1, 2],
+    why="nums[1] + nums[2] = 4 + 15 = 19.",
     picture="""Picture a party where every guest wears a number, and you need the two guests whose numbers add
     up to the target. As each guest walks in, they ask one question: *has my partner (target minus
     my number) already arrived?* A guest book records every number seen and where that guest is
@@ -218,20 +217,20 @@ lesson(
     time=("O(n)", "One pass over the list; every map lookup and insert is O(1) on average."),
     space=("O(n)", "In the worst case the map stores almost every number before the pair appears."),
     tests=[
-        ("nums=[2, 7, 11, 15], target=9", [0, 1]),
-        ("nums=[3, 2, 4], target=6", [1, 2]),
-        ("nums=[3, 3], target=6", [0, 1]),
+        ("nums=[5, 12, 3, 9], target=14", [0, 3]),
+        ("nums=[-4, 10, 6, 1], target=6", [0, 1]),
+        ("nums=[7, 7], target=14", [0, 1]),
     ],
 )
 
 lesson(
     "group-anagrams",
     pattern="Hash map keyed by a canonical form",
-    statement="""Given a list of strings, group the **anagrams** together (words made of exactly
-    the same letters). The groups and the words inside them may be returned in any order.""",
-    args="strs=['eat', 'tea', 'tan', 'ate', 'nat', 'bat']",
-    expected=[["eat", "tea", "ate"], ["tan", "nat"], ["bat"]],
-    why="eat / tea / ate share the letters a, e, t; tan / nat share a, n, t; bat is alone.",
+    statement="""Take an array `strs` of words and bundle together every collection sharing identical
+    letter counts. You may output the bundles and their members in any sequence.""",
+    args="strs=['pat', 'tap', 'dog', 'apt', 'god', 'sun']",
+    expected=[["pat", "tap", "apt"], ["dog", "god"], ["sun"]],
+    why="pat / tap / apt use a, p, t; dog / god use d, g, o; sun stands alone.",
     unordered=2,
     picture="""Picture a wall of pigeonholes, each with a label. For every word, write its letters in
     alphabetical order (`eat`, `tea` and `ate` all become `aet`) and drop the word into the
@@ -287,17 +286,17 @@ lesson(
     },
     time=("O(n · k log k)", "n words, and sorting a word of length k costs k log k."),
     space=("O(n · k)", "The map stores every word once."),
-    tests=[("strs=['']", [[""]]), ("strs=['a']", [["a"]]), ("strs=['ab', 'ba', 'abc']", [["ab", "ba"], ["abc"]])],
+    tests=[("strs=['x']", [["x"]]), ("strs=['', '']", [["", ""]]), ("strs=['stop', 'pots', 'tops', 'hat']", [["stop", "pots", "tops"], ["hat"]])],
 )
 
 lesson(
     "top-k-frequent-elements",
     pattern="Count, then keep the top k in a min-heap",
-    statement="""Given an integer array `nums` and an integer `k`, return the `k` values that
-    appear **most often**. The answer may be in any order.""",
-    args="nums=[5, 3, 3, 5, 5, 8], k=2",
-    expected=[3, 5],
-    why="5 appears three times and 3 appears twice; 8 appears only once.",
+    statement="""From integer list `nums` and positive count `k`, pick out the `k` distinct numbers
+    occurring the highest number of times. Any ordering of the result is valid.""",
+    args="nums=[7, 2, 7, 4, 7, 2], k=2",
+    expected=[2, 7],
+    why="7 appears three times and 2 appears twice; 4 appears once.",
     unordered=1,
     picture="""Picture a tally sheet with one mark per number every time it appears. Then picture a podium with
     only `k` places. The numbers climb on one by one; whenever the podium is too full, the one with
@@ -368,17 +367,17 @@ lesson(
     },
     time=("O(n log k)", "Counting is O(n). Each distinct number is pushed into a heap that never holds more than k + 1 items."),
     space=("O(n)", "The count map can hold every distinct number; the heap holds at most k + 1."),
-    tests=[("nums=[1], k=1", [1]), ("nums=[1, 1, 1, 2, 2, 3], k=2", [1, 2]), ("nums=[4, 4, 6, 6, 6, 7], k=1", [6])],
+    tests=[("nums=[-5], k=1", [-5]), ("nums=[9, 9, 9, 4, 4, 1, 2], k=2", [9, 4]), ("nums=[8, 3, 8, 3, 8, 5], k=1", [8])],
 )
 
 lesson(
     "product-of-array-except-self",
     pattern="Prefix product × suffix product",
-    statement="""Given an integer array `nums`, return an array where `answer[i]` is the product of
-    **every element except** `nums[i]`. It must run in O(n) time and may **not use division**.""",
-    args="nums=[1, 2, 3, 4]",
-    expected=[24, 12, 8, 6],
-    why="24 = 2·3·4,  12 = 1·3·4,  8 = 1·2·4,  6 = 1·2·3.",
+    statement="""For integer list `nums`, build an output list where slot `i` holds the product of all
+    other entries beside `nums[i]`. Achieve linear O(n) speed without performing division.""",
+    args="nums=[2, 3, 5, 4]",
+    expected=[60, 40, 24, 30],
+    why="60 = 3·5·4,  40 = 2·5·4,  24 = 2·3·4,  30 = 2·3·5.",
     picture="""Picture a row of people, each holding a number, where each person wants the product of everyone
     else's numbers. Walk along the row from the left, carrying a running product: it tells each
     person the product of everyone before them. Walk back from the right with a second running
@@ -458,7 +457,7 @@ lesson(
     },
     time=("O(n)", "Two passes over the array."),
     space=("O(1)", "Only two running products are stored besides the output array."),
-    tests=[("nums=[-1, 1, 0, -3, 3]", [0, 0, 9, 0, 0]), ("nums=[2, 3]", [3, 2])],
+    tests=[("nums=[5, 0, -2, 3]", [0, -30, 0, 0]), ("nums=[4, -1]", [-1, 4]), ("nums=[0, 0, 2]", [0, 0, 0])],
 )
 
 
@@ -471,17 +470,17 @@ def _sudoku_fact(k) -> str:
 
 
 _SUDOKU_BAD = """board=[
- ["8","3",".",".","7",".",".",".","."],
- ["6",".",".","1","9","5",".",".","."],
- [".","9","8",".",".",".",".","6","."],
- ["8",".",".",".","6",".",".",".","3"],
- ["4",".",".","8",".","3",".",".","1"],
- ["7",".",".",".","2",".",".",".","6"],
- [".","6",".",".",".",".","2","8","."],
- [".",".",".","4","1","9",".",".","5"],
- [".",".",".",".","8",".",".","7","9"]]"""
+ [".","4",".","2",".",".",".",".","6"],
+ ["5",".","4",".","1",".",".",".","."],
+ [".",".",".","7",".",".","3",".","."],
+ ["2",".",".",".","8",".",".",".","4"],
+ [".","7",".",".",".","3",".","5","."],
+ [".",".",".","6",".",".",".",".","1"],
+ [".",".","5",".",".","9",".",".","."],
+ ["8",".",".",".","6",".","4",".","."],
+ [".","2",".",".",".","4",".","9","."]]"""
 
-_SUDOKU_OK = _SUDOKU_BAD.replace('["8","3",".",".","7"', '["5","3",".",".","7"', 1)
+_SUDOKU_OK = _SUDOKU_BAD.replace('["5",".","4"', '["5",".","9"', 1)
 
 _SAME_UNIT = ("[(r, c) for r in range(9) for c in range(9) if board[r][c] == num and "
               "(r == i or c == j or (r // 3 == i // 3 and c // 3 == j // 3))]")
@@ -489,12 +488,11 @@ _SAME_UNIT = ("[(r, c) for r in range(9) for c in range(9) if board[r][c] == num
 lesson(
     "valid-sudoku",
     pattern="One hash set of row / column / box facts",
-    statement="""Decide whether a partly filled 9×9 Sudoku board is **valid so far**: no digit may
-    repeat within a row, within a column, or within any of the nine 3×3 boxes. Empty cells are
-    `.` and are ignored. (The board does not have to be solvable.)""",
+    statement="""Check a 9×9 Sudoku grid that is only partly completed: confirm each digit from 1 to
+    9 appears at most once per row, column, and 3×3 block, skipping `.` blanks.""",
     args=_SUDOKU_BAD,
     expected=False,
-    why="There are two 8s in the top-left 3×3 box: at (0, 0) and at (2, 2).",
+    why="There are two 4s in the top-left 3×3 box: at (0, 1) and at (1, 2).",
     picture="""Picture a checklist of *facts* such as "row 0 has an 8", "column 4 has a 7" and "the top-left
     box has a 3". Walk over the board once. Each digit adds three facts: one for its row, one for
     its column and one for its 3×3 box. If one of those facts is already on the list, the digit
@@ -560,9 +558,9 @@ lesson(
 lesson(
     "encode-and-decode-strings",
     pattern="Length prefix + delimiter",
-    statement="""Design `encode`, which packs a list of strings into **one** string, and `decode`,
-    which turns that string back into the original list. The strings may contain **any**
-    characters — including whatever delimiter you choose.""",
+    statement="""Implement `encode` to serialize a list of words into a single flat string, and
+    `decode` to recover the exact list. Inputs may hold arbitrary text, including separator
+    symbols.""",
     code="""
     class Codec:
         def encode(self, strs: List[str]) -> str:
@@ -583,9 +581,9 @@ lesson(
                 i = end_pos
             return decoded
     """,
-    ops=["Codec()", "encode(['lee', 'code', '#hi'])", "decode(_out[1])"],
-    expected=[None, "3#lee4#code3##hi", ["lee", "code", "#hi"]],
-    why="Each word is written as its length, a #, then the word — so even a word containing # is read back correctly.",
+    ops=["Codec()", "encode(['sun', 'moon', '7#star'])", "decode(_out[1])"],
+    expected=[None, "3#sun4#moon6#7#star", ["sun", "moon", "7#star"]],
+    why="Each string is written as its length, a #, then its text — so even a string with digits and # is read back cleanly.",
     picture="""Picture packing several notes into one long envelope. In front of each note you write how many
     characters it has, then a `#`: `3#lee4#code`. Whoever opens the envelope reads the number, then
     counts off exactly that many characters. So even a note full of `#` signs comes out whole.""",
@@ -665,20 +663,19 @@ lesson(
                   "The pieces are joined once at the end, so nothing is copied again and again."),
     space=("O(n)", "The encoded string and the decoded list are as large as the input."),
     tests=[
-        (["Codec()", "encode([''])", "decode(_out[1])"], [None, "0#", [""]]),
-        (["Codec()", "encode(['a#b', '12#', ''])", "decode(_out[1])"], [None, "3#a#b3#12#0#", ["a#b", "12#", ""]]),
+        (["Codec()", "encode(['x', ''])", "decode(_out[1])"], [None, "1#x0#", ["x", ""]]),
+        (["Codec()", "encode(['##', '9#9', 'ok'])", "decode(_out[1])"], [None, "2###3#9#92#ok", ["##", "9#9", "ok"]]),
     ],
 )
 
 lesson(
     "longest-consecutive-sequence",
     pattern="Hash set + only count from sequence starts",
-    statement="""Given an unsorted array of integers, return the length of the longest run of
-    **consecutive values** (such as 1, 2, 3, 4). The values can be anywhere in the array, and
-    the algorithm must run in O(n) time.""",
-    args="nums=[100, 4, 200, 1, 3, 2]",
+    statement="""From a list `nums` of integers in arbitrary order, find the length of the longest
+    unbroken chain of consecutive whole numbers (like 5, 6, 7). Your solution must take O(n) time.""",
+    args="nums=[50, 9, 12, 7, 10, 8]",
     expected=4,
-    why="The values 1, 2, 3, 4 are all present, a run of length 4.",
+    why="The chain 7, 8, 9, 10 is present, giving length 4.",
     picture="""Picture numbered cards scattered on a table. A card can only *start* a run when the card one
     below it is missing, like a 1 when there is no 0. From each such start, count upward, 2, 3, 4,
     for as long as the next card is on the table. Cards in the middle of a run never start a count
@@ -741,5 +738,5 @@ lesson(
     },
     time=("O(n)", "The inner loop only runs from the start of a run, so each number is visited at most twice in total."),
     space=("O(n)", "The set stores every distinct number."),
-    tests=[("nums=[0, 3, 7, 2, 5, 8, 4, 6, 0, 1]", 9), ("nums=[]", 0), ("nums=[1, 2, 0, 1]", 3)],
+    tests=[("nums=[-2, -1, 0, 5, 1, 2]", 5), ("nums=[42]", 1), ("nums=[4, 6, 4, 5, 4]", 3), ("nums=[10, 30, 50]", 1)],
 )

@@ -7,27 +7,27 @@
  "difficulty": "Easy",
  "url": "https://leetcode.com/problems/valid-palindrome/",
  "pattern": "Two pointers from both ends",
- "statement": "A phrase is a **palindrome** if, after ignoring everything that is not a letter or digit and ignoring upper/lower case, it reads the same forwards and backwards. Given a string `s`, return `True` if it is a palindrome.",
+ "statement": "A text is a **palindrome** when stripping non-alphanumeric symbols and folding letter case leaves a sequence reading identically left-to-right and right-to-left. Output `True` if `s` qualifies.",
  "example": {
-  "input": "s = \"A Toyota!\"",
+  "input": "s = \"Top spot!\"",
   "output": "True",
-  "why": "Keeping only letters and lowering them gives \"atoyota\", which reads the same both ways."
+  "why": "Keeping only letters and lowering them gives \"topspot\", which reads the same both ways."
  },
  "more": [
   {
-   "input": "s = \"race a car\"",
+   "input": "s = \"hello world\"",
    "output": "False"
   },
   {
-   "input": "s = \" \"",
+   "input": "s = \"  !\"",
    "output": "True"
   },
   {
-   "input": "s = \"0P\"",
+   "input": "s = \"9Z\"",
    "output": "False"
   },
   {
-   "input": "s = \"A man, a plan, a canal: Panama\"",
+   "input": "s = \"Never odd or even\"",
    "output": "True"
   }
  ],
@@ -60,18 +60,20 @@
   "spaceWhy": "Just two pointers — no cleaned-up copy of the string is built."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`s = \"A Toyota!\"`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"A"},{"v":"·"},{"v":"T"},{"v":"o"},{"v":"y"},{"v":"o"},{"v":"t"},{"v":"a"},{"v":"!"}]}]},
-  {"line":3,"text":"Put `left` on the first character and `right` on the last. We compare them pair by pair, moving inward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"A","tone":"cur"},{"v":"·"},{"v":"T"},{"v":"o"},{"v":"y"},{"v":"o"},{"v":"t"},{"v":"a"},{"v":"!","tone":"cur"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":8}]}]},
-  {"line":9,"text":"`\"!\"` is not a letter or digit, so it does not count. Step `right` over it.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"A","tone":"cur"},{"v":"·"},{"v":"T"},{"v":"o"},{"v":"y"},{"v":"o"},{"v":"t"},{"v":"a","tone":"cur"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":7}]}]},
-  {"line":11,"text":"Compare `A` with `a`, ignoring case: `a` equals `a` — this pair **matches**.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"A","tone":"good"},{"v":"·"},{"v":"T"},{"v":"o"},{"v":"y"},{"v":"o"},{"v":"t"},{"v":"a","tone":"good"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":7}]}]},
-  {"line":15,"text":"The pair matched, so move both pointers one step inward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"A","tone":"dim"},{"v":"·","tone":"cur"},{"v":"T"},{"v":"o"},{"v":"y"},{"v":"o"},{"v":"t","tone":"cur"},{"v":"a","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":1},{"name":"right","at":6}]}]},
-  {"line":7,"text":"`\" \"` is not a letter or digit, so it does not count. Step `left` over it.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"A","tone":"dim"},{"v":"·","tone":"dim"},{"v":"T","tone":"cur"},{"v":"o"},{"v":"y"},{"v":"o"},{"v":"t","tone":"cur"},{"v":"a","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":2},{"name":"right","at":6}]}]},
-  {"line":11,"text":"Compare `T` with `t`, ignoring case: `t` equals `t` — this pair **matches**.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"A","tone":"dim"},{"v":"·","tone":"dim"},{"v":"T","tone":"good"},{"v":"o"},{"v":"y"},{"v":"o"},{"v":"t","tone":"good"},{"v":"a","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":2},{"name":"right","at":6}]}]},
-  {"line":15,"text":"The pair matched, so move both pointers one step inward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"A","tone":"dim"},{"v":"·","tone":"dim"},{"v":"T","tone":"dim"},{"v":"o","tone":"cur"},{"v":"y"},{"v":"o","tone":"cur"},{"v":"t","tone":"dim"},{"v":"a","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":3},{"name":"right","at":5}]}]},
-  {"line":11,"text":"Compare `o` with `o`, ignoring case: `o` equals `o` — this pair **matches**.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"A","tone":"dim"},{"v":"·","tone":"dim"},{"v":"T","tone":"dim"},{"v":"o","tone":"good"},{"v":"y"},{"v":"o","tone":"good"},{"v":"t","tone":"dim"},{"v":"a","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":3},{"name":"right","at":5}]}]},
-  {"line":15,"text":"The pair matched, so move both pointers one step inward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"A","tone":"dim"},{"v":"·","tone":"dim"},{"v":"T","tone":"dim"},{"v":"o","tone":"dim"},{"v":"y","tone":"cur"},{"v":"o","tone":"dim"},{"v":"t","tone":"dim"},{"v":"a","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":4},{"name":"right","at":4}]}]},
-  {"line":5,"text":"The pointers have met in the middle. Every pair matched.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"A","tone":"dim"},{"v":"·","tone":"dim"},{"v":"T","tone":"dim"},{"v":"o","tone":"dim"},{"v":"y","tone":"cur"},{"v":"o","tone":"dim"},{"v":"t","tone":"dim"},{"v":"a","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":4},{"name":"right","at":4}]}]},
-  {"line":17,"text":"No mismatch was found, so the phrase is a palindrome → **True**.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"A","tone":"dim"},{"v":"·","tone":"dim"},{"v":"T","tone":"dim"},{"v":"o","tone":"dim"},{"v":"y","tone":"cur"},{"v":"o","tone":"dim"},{"v":"t","tone":"dim"},{"v":"a","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":4},{"name":"right","at":4}]}]},
-  {"line":17,"text":"Done — the answer is **`True`**. Keeping only letters and lowering them gives \"atoyota\", which reads the same both ways.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"A","tone":"dim"},{"v":"·","tone":"dim"},{"v":"T","tone":"dim"},{"v":"o","tone":"dim"},{"v":"y","tone":"cur"},{"v":"o","tone":"dim"},{"v":"t","tone":"dim"},{"v":"a","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":4},{"name":"right","at":4}]}],"final":true}
+  {"line":2,"text":"Our example: **`s = \"Top spot!\"`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T"},{"v":"o"},{"v":"p"},{"v":"·"},{"v":"s"},{"v":"p"},{"v":"o"},{"v":"t"},{"v":"!"}]}]},
+  {"line":3,"text":"Put `left` on the first character and `right` on the last. We compare them pair by pair, moving inward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"cur"},{"v":"o"},{"v":"p"},{"v":"·"},{"v":"s"},{"v":"p"},{"v":"o"},{"v":"t"},{"v":"!","tone":"cur"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":8}]}]},
+  {"line":9,"text":"`\"!\"` is not a letter or digit, so it does not count. Step `right` over it.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"cur"},{"v":"o"},{"v":"p"},{"v":"·"},{"v":"s"},{"v":"p"},{"v":"o"},{"v":"t","tone":"cur"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":7}]}]},
+  {"line":11,"text":"Compare `T` with `t`, ignoring case: `t` equals `t` — this pair **matches**.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"good"},{"v":"o"},{"v":"p"},{"v":"·"},{"v":"s"},{"v":"p"},{"v":"o"},{"v":"t","tone":"good"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":0},{"name":"right","at":7}]}]},
+  {"line":15,"text":"The pair matched, so move both pointers one step inward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"dim"},{"v":"o","tone":"cur"},{"v":"p"},{"v":"·"},{"v":"s"},{"v":"p"},{"v":"o","tone":"cur"},{"v":"t","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":1},{"name":"right","at":6}]}]},
+  {"line":11,"text":"Compare `o` with `o`, ignoring case: `o` equals `o` — this pair **matches**.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"dim"},{"v":"o","tone":"good"},{"v":"p"},{"v":"·"},{"v":"s"},{"v":"p"},{"v":"o","tone":"good"},{"v":"t","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":1},{"name":"right","at":6}]}]},
+  {"line":15,"text":"The pair matched, so move both pointers one step inward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"dim"},{"v":"o","tone":"dim"},{"v":"p","tone":"cur"},{"v":"·"},{"v":"s"},{"v":"p","tone":"cur"},{"v":"o","tone":"dim"},{"v":"t","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":2},{"name":"right","at":5}]}]},
+  {"line":11,"text":"Compare `p` with `p`, ignoring case: `p` equals `p` — this pair **matches**.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"dim"},{"v":"o","tone":"dim"},{"v":"p","tone":"good"},{"v":"·"},{"v":"s"},{"v":"p","tone":"good"},{"v":"o","tone":"dim"},{"v":"t","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":2},{"name":"right","at":5}]}]},
+  {"line":15,"text":"The pair matched, so move both pointers one step inward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"dim"},{"v":"o","tone":"dim"},{"v":"p","tone":"dim"},{"v":"·","tone":"cur"},{"v":"s","tone":"cur"},{"v":"p","tone":"dim"},{"v":"o","tone":"dim"},{"v":"t","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":3},{"name":"right","at":4}]}]},
+  {"line":7,"text":"`\" \"` is not a letter or digit, so it does not count. Step `left` over it.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"dim"},{"v":"o","tone":"dim"},{"v":"p","tone":"dim"},{"v":"·","tone":"dim"},{"v":"s","tone":"cur"},{"v":"p","tone":"dim"},{"v":"o","tone":"dim"},{"v":"t","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":4},{"name":"right","at":4}]}]},
+  {"line":11,"text":"Compare `s` with `s`, ignoring case: `s` equals `s` — this pair **matches**.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"dim"},{"v":"o","tone":"dim"},{"v":"p","tone":"dim"},{"v":"·","tone":"dim"},{"v":"s","tone":"good"},{"v":"p","tone":"dim"},{"v":"o","tone":"dim"},{"v":"t","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":4},{"name":"right","at":4}]}]},
+  {"line":15,"text":"The pair matched, so move both pointers one step inward.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"dim"},{"v":"o","tone":"dim"},{"v":"p","tone":"dim"},{"v":"·","tone":"cur"},{"v":"s","tone":"dim"},{"v":"p","tone":"cur"},{"v":"o","tone":"dim"},{"v":"t","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":5},{"name":"right","at":3}]}]},
+  {"line":5,"text":"The pointers have met in the middle. Every pair matched.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"dim"},{"v":"o","tone":"dim"},{"v":"p","tone":"dim"},{"v":"·","tone":"cur"},{"v":"s","tone":"dim"},{"v":"p","tone":"cur"},{"v":"o","tone":"dim"},{"v":"t","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":5},{"name":"right","at":3}]}]},
+  {"line":17,"text":"No mismatch was found, so the phrase is a palindrome → **True**.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"dim"},{"v":"o","tone":"dim"},{"v":"p","tone":"dim"},{"v":"·","tone":"cur"},{"v":"s","tone":"dim"},{"v":"p","tone":"cur"},{"v":"o","tone":"dim"},{"v":"t","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":5},{"name":"right","at":3}]}]},
+  {"line":17,"text":"Done — the answer is **`True`**. Keeping only letters and lowering them gives \"topspot\", which reads the same both ways.","views":[{"t":"array","id":"s","title":"s","cells":[{"v":"T","tone":"dim"},{"v":"o","tone":"dim"},{"v":"p","tone":"dim"},{"v":"·","tone":"cur"},{"v":"s","tone":"dim"},{"v":"p","tone":"cur"},{"v":"o","tone":"dim"},{"v":"t","tone":"dim"},{"v":"!","tone":"dim"}],"ptrs":[{"name":"left","at":5},{"name":"right","at":3}]}],"final":true}
  ]
 }
