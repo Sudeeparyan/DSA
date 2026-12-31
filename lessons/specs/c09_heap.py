@@ -5,20 +5,19 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "last-stone-weight",
     pattern="Max-heap: repeatedly take the largest",
-    statement="""You have stones with positive weights. Each turn, smash the **two heaviest**
-    stones `x ≥ y` together: if they are equal both are destroyed, otherwise the lighter one is
-    destroyed and the heavier one is left with weight `x − y`. Return the weight of the last
-    remaining stone, or 0 if none is left.""",
-    args="stones=[2, 7, 4, 1, 8, 1]",
+    statement="""Smash the **two heaviest** positive-weight stones `x â‰¥ y` each round: equal weights
+    vanish, while unequal weights destroy `y` and leave `x âˆ’ y`. Report the sole survivor's weight,
+    or `0` when all vanish.""",
+    args="stones=[3, 9, 5, 2, 6, 2]",
     expected=1,
-    why="8 vs 7 → 1,  4 vs 2 → 2,  2 vs 1 → 1,  1 vs 1 → gone. One stone of weight 1 remains.",
+    why="9 vs 6 â†’ 3,  5 vs 3 â†’ 2,  3 vs 2 â†’ 1,  2 vs 2 â†’ gone. One stone of weight 1 survives.",
     picture="""Picture a pile of stones where you can always grab the heaviest at once. Each turn, take the two
     heaviest and smash them together. If they weigh the same, both are gone; if not, a smaller stone
     of the difference goes back on the pile. Python's heap always hands out the *smallest* item
     first, so the code stores every weight with a minus sign: then the heaviest stone is the
     smallest number.""",
     idea=[
-        "Every turn we need the two heaviest stones *right now* — and the list keeps changing as new stones are pushed back.",
+        "Every turn we need the two heaviest stones *right now* â€” and the list keeps changing as new stones are pushed back.",
         "Re-sorting after every smash is wasteful. A **max-heap** hands us the largest item in O(log n) and accepts new items in O(log n).",
         "Python only has a min-heap, so store each weight as a **negative** number: the heaviest stone becomes the smallest value and sits on top.",
     ],
@@ -37,11 +36,11 @@ lesson(
         ("if x != y", dict(
             no="Both stones weigh {x}, so they destroy each other completely. Nothing goes back into the heap.")),
         ("heapq.heappush(max_heap, -(x - y))",
-         "They differ, so the lighter one is destroyed and {x} − {y} = **{x - y}** is left. Push that back into the heap."),
+         "They differ, so the lighter one is destroyed and {x} âˆ’ {y} = **{x - y}** is left. Push that back into the heap."),
         ("while len(max_heap) > 1", dict(
             no="Fewer than two stones remain, so there is nothing left to smash.")),
         ("return -max_heap[0] if max_heap else 0",
-         "{'One stone is left with weight ' + str(-max_heap[0]) if max_heap else 'No stones are left'} → return **{_ret}**."),
+         "{'One stone is left with weight ' + str(-max_heap[0]) if max_heap else 'No stones are left'} â†’ return **{_ret}**."),
     ],
     say={
         "def lastStoneWeight": (
@@ -63,7 +62,7 @@ lesson(
         "y = -heapq.heappop(max_heap)": "Take out the next heaviest.",
         "if x != y": "Do the two weigh different amounts?",
         "heapq.heappush(max_heap, -(x - y))": (
-            "Then a stone of the difference, `x − y`, survives: put it back (with its minus "
+            "Then a stone of the difference, `x âˆ’ y`, survives: put it back (with its minus "
             "sign)."
         ),
         "return -max_heap[0] if max_heap else 0": (
@@ -73,24 +72,24 @@ lesson(
     },
     time=("O(n log n)", "At most n smashes, and each one does a few heap pushes/pops costing O(log n)."),
     space=("O(n)", "The heap holds every stone."),
-    tests=[("stones=[1]", 1), ("stones=[2, 2]", 0), ("stones=[3, 7, 2]", 2)],
+    tests=[("stones=[4]", 4), ("stones=[5, 5]", 0), ("stones=[1, 4, 8, 2]", 1)],
 )
 
 lesson(
     "kth-largest-element-in-a-stream",
     pattern="Min-heap of size k",
-    statement="""Design a class that is given `k` and some starting numbers. Each call `add(val)`
-    adds a number to the stream and returns the **k-th largest** number seen so far.""",
-    ops=["KthLargest(3, [4, 5, 8])", "add(3)", "add(5)", "add(10)", "add(9)"],
-    expected=[None, 4, 5, 5, 8],
-    why="After adding 9 the numbers are 3, 4, 5, 5, 8, 9, 10 — the third largest is 8.",
+    statement="""Build a stream tracker initialized with `k` and starting values; each `add(val)`
+    inserts one integer and returns the `k`-th largest seen overall.""",
+    ops=["KthLargest(3, [7, 11])", "add(4)", "add(9)", "add(15)", "add(6)"],
+    expected=[None, 4, 7, 9, 9],
+    why="After adding 6 the numbers are 4, 6, 7, 9, 11, 15 â€” the third largest is 9.",
     picture="""Picture a club with only `k` seats that always holds the `k` biggest numbers seen so far, and
     its doorkeeper knows the smallest member at a glance. Each new number takes a seat; if that
     makes one too many, the smallest member leaves. The smallest member still inside is exactly the
     `k`-th biggest number.""",
     idea=[
         "Only the **k largest** numbers matter. Anything smaller than all of them can never become the k-th largest later, because numbers are only ever added.",
-        "Keep exactly those k numbers in a **min-heap**. Its top is the smallest of the k largest — which is precisely the k-th largest overall.",
+        "Keep exactly those k numbers in a **min-heap**. Its top is the smallest of the k largest â€” which is precisely the k-th largest overall.",
         "To add a number: push it, and if the heap now holds k + 1 numbers, pop the smallest. The answer is the new top.",
     ],
     views=[
@@ -104,7 +103,7 @@ lesson(
          "through the same `add` method."),
         ("heapq.heappush(self.min_heap, val)", "Push {val} into the min-heap."),
         ("if len(self.min_heap) > self.k", dict(
-            no="The heap holds {plural(len(self.min_heap), 'number')} — not more than k = {self.k} — so nothing is removed.")),
+            no="The heap holds {plural(len(self.min_heap), 'number')} â€” not more than k = {self.k} â€” so nothing is removed.")),
         ("heapq.heappop(self.min_heap)", dict(
             pre="Now it holds {len(self.min_heap)}: one more than k = {self.k}. The smallest, **{self.min_heap[0]}**, "
                 "can never be among the {self.k} largest again. Pop it.")),
@@ -139,38 +138,38 @@ lesson(
     time=("O(log k) per add", "One push and at most one pop on a heap of size k."),
     space=("O(k)", "The heap never keeps more than k numbers."),
     tests=[
-        (["KthLargest(3, [4, 5, 8, 2])", "add(3)", "add(5)", "add(10)", "add(9)", "add(4)"], [None, 4, 5, 5, 8, 8]),
-        (["KthLargest(1, [])", "add(-3)", "add(-2)", "add(-4)"], [None, -3, -2, -2]),
+        (["KthLargest(2, [5, 1, 8])", "add(3)", "add(10)", "add(6)"], [None, 5, 8, 8]),
+        (["KthLargest(1, [])", "add(-7)", "add(-2)", "add(-5)"], [None, -7, -2, -2]),
     ],
 )
 
 lesson(
     "k-closest-points-to-origin",
     pattern="Heap ordered by distance",
-    statement="""Given a list of points `[x, y]` and an integer `k`, return the `k` points closest to
-    the origin (0, 0). The answer may be in any order.""",
-    args="points=[[3, 3], [5, -1], [-2, 4], [1, 1]], k=2",
-    expected=[[1, 1], [3, 3]],
+    statement="""Given `k` and 2D coordinates `[x, y]`, output whichever `k` points lie nearest to
+    `(0, 0)` in any order.""",
+    args="points=[[2, 3], [-4, 1], [1, -2], [3, 4]], k=2",
+    expected=[[1, -2], [2, 3]],
     unordered=1,
-    why="Squared distances are 18, 26, 20 and 2, so the two closest points are (1, 1) and (3, 3).",
+    why="Squared distances are 13, 17, 5 and 25, so the two closest points are (1, -2) and (2, 3).",
     picture="""Picture everyone standing on a map, each holding a tag that says how far they are from the
     centre. Put all the tags into a heap, which can always hand you the smallest tag next. Take out
-    the first `k` tags: those people are the `k` closest. The distance is measured as x² + y².
+    the first `k` tags: those people are the `k` closest. The distance is measured as xÂ² + yÂ².
     Taking its square root would not change who is closest, so that step is skipped.""",
     idea=[
-        "The distance from (x, y) to the origin is √(x² + y²). To *compare* distances the square root is not needed: x² + y² orders the points the same way.",
+        "The distance from (x, y) to the origin is âˆš(xÂ² + yÂ²). To *compare* distances the square root is not needed: xÂ² + yÂ² orders the points the same way.",
         "We need the k smallest distances, not a full sort.",
         "Put every (distance, point) pair in a **min-heap** and pop k times. Each pop hands back the closest point that is still left.",
     ],
     views=[
         Arr("points", text=lambda p: f"({p[0]},{p[1]})"),
-        Heap("min_heap", title="min_heap of  distance² : point", tones={"cur": "0"},
+        Heap("min_heap", title="min_heap of  distanceÂ² : point", tones={"cur": "0"},
              text=lambda e: f"{e[0]}: ({e[1][0]},{e[1][1]})"),
         Items("result", title="result", text=lambda p: f"({p[0]},{p[1]})"),
     ],
     notes=[
         ("min_heap = [(distance(point), point) for point in points]",
-         "For every point compute x² + y² — the squared distance to the origin — and pair it with the point: "
+         "For every point compute xÂ² + yÂ² â€” the squared distance to the origin â€” and pair it with the point: "
          "{[d for d, _ in min_heap]}."),
         ("heapq.heapify(min_heap)", "Heapify: the pair with the **smallest distance** is now on top."),
         ("result.append(heapq.heappop(min_heap)[1])",
@@ -186,7 +185,7 @@ lesson(
         ),
         "def distance(point)": "A helper that measures how far a point is from the centre.",
         "return point[0] ** 2 + point[1] ** 2": (
-            "x² + y² (`**` means *to the power of*). This squared distance puts the points in the"
+            "xÂ² + yÂ² (`**` means *to the power of*). This squared distance puts the points in the"
             " same order as the real distance, so no square root is needed."
         ),
         "min_heap = [(distance(point), point) for point in points]": (
@@ -205,17 +204,17 @@ lesson(
     },
     time=("O(n + k log n)", "Heapify is O(n); each of the k pops costs O(log n)."),
     space=("O(n)", "The heap holds every point."),
-    tests=[("points=[[1, 3], [-2, 2]], k=1", [[-2, 2]]), ("points=[[3, 3], [5, -1], [-2, 4]], k=2", [[3, 3], [-2, 4]])],
+    tests=[("points=[[0, 2], [-3, 1]], k=1", [[0, 2]]), ("points=[[4, -1], [2, 2], [-1, 3]], k=2", [[2, 2], [-1, 3]])],
 )
 
 lesson(
     "kth-largest-element-in-an-array",
     pattern="Min-heap of size k",
-    statement="""Given an integer array `nums` and an integer `k`, return the **k-th largest**
-    element (in sorted order, not the k-th distinct one).""",
-    args="nums=[3, 2, 1, 5, 6, 4], k=2",
-    expected=5,
-    why="Sorted from the largest: 6, 5, 4, 3, 2, 1 — the second one is 5.",
+    statement="""Find the **k-th largest** value inside `nums` when arranged descending (counting
+    duplicates, not just unique values).""",
+    args="nums=[7, 1, 9, 4, 12, 3], k=3",
+    expected=7,
+    why="Sorted from the largest: 12, 9, 7, 4, 3, 1 â€” the third one is 7.",
     picture="""Picture a podium with exactly `k` places that always knows who stands on its lowest place. Walk
     through the numbers and let each one onto the podium. Whenever that makes one too many, the
     lowest steps off. At the end the `k` biggest numbers are on the podium, and the lowest of them
@@ -223,7 +222,7 @@ lesson(
     idea=[
         "Sorting the whole array works in O(n log n), but we only care about the top k.",
         "Keep a **min-heap that never holds more than k numbers**: the k largest seen so far.",
-        "Push every number; whenever the heap has k + 1 numbers, pop the smallest. At the end the top of the heap is the smallest of the k largest — the k-th largest.",
+        "Push every number; whenever the heap has k + 1 numbers, pop the smallest. At the end the top of the heap is the smallest of the k largest â€” the k-th largest.",
     ],
     views=[
         Arr("nums", ptrs={"num": "at('for num in nums')"},
@@ -236,9 +235,9 @@ lesson(
          "The heap will hold only the **k = {k} largest** numbers seen so far. Being a min-heap, the smallest "
          "of them sits on top, ready to be thrown out."),
         ("heapq.heappush(min_heap, num)",
-         "Next number: **{num}**. Push it onto the heap — it might be one of the {k} largest."),
+         "Next number: **{num}**. Push it onto the heap â€” it might be one of the {k} largest."),
         ("if len(min_heap) > k", dict(
-            no="The heap holds {plural(len(min_heap), 'number')} — not more than k = {k} — so everything stays.")),
+            no="The heap holds {plural(len(min_heap), 'number')} â€” not more than k = {k} â€” so everything stays.")),
         ("heapq.heappop(min_heap)", dict(
             pre="The heap holds {len(min_heap)} numbers, one too many. The smallest, **{min_heap[0]}**, cannot be among the "
                 "{k} largest. Pop it.")),
@@ -264,18 +263,18 @@ lesson(
     },
     time=("O(n log k)", "Each of the n numbers costs one push (and maybe one pop) on a heap of size k."),
     space=("O(k)", "The heap never holds more than k + 1 numbers."),
-    tests=[("nums=[3, 2, 3, 1, 2, 4, 5, 5, 6], k=4", 4), ("nums=[1], k=1", 1), ("nums=[7, 7, 7], k=2", 7)],
+    tests=[("nums=[4, 4, 2, 8, 5, 9], k=2", 8), ("nums=[6], k=1", 6), ("nums=[5, 5, 5, 5], k=3", 5)],
 )
 
 lesson(
     "task-scheduler",
     pattern="Greedy with a max-heap: most frequent task first",
-    statement="""A CPU must run the given `tasks` (letters), one per time slot. Two runs of the **same**
-    task must be at least `n` slots apart; if nothing may run, the CPU stays idle for that slot.
-    Return the smallest number of slots needed to finish everything.""",
-    args="tasks=['A', 'A', 'A', 'B', 'B', 'B'], n=2",
-    expected=8,
-    why="One best schedule is A B idle A B idle A B — eight slots.",
+    statement="""Schedule every lettered task on a single CPU (one slot each) so identical tasks
+    stay separated by at least `n` cooldown slots, leaving idle gaps when necessary. Compute the
+    minimum total slots.""",
+    args="tasks=['K', 'K', 'K', 'L', 'L', 'L', 'M', 'M', 'M'], n=3",
+    expected=11,
+    why="One optimal run is K L M idle K L M idle K L M â€” eleven slots.",
     picture="""Picture planning a timetable in rounds of `n + 1` time slots. Two runs of the same task must be
     at least `n` slots apart, so each task appears at most once per round. In each round, run the
     tasks with the most work left first, since they are the ones at risk of running out of rounds.
@@ -283,7 +282,7 @@ lesson(
     The very last round only needs as many slots as it has tasks.""",
     idea=[
         "The task with the most runs left is the bottleneck: its runs must be spread out, so it should be started as early and as often as allowed.",
-        "Work in blocks of `n + 1` slots. Inside one block each task runs at most once — that automatically keeps equal tasks `n` slots apart.",
+        "Work in blocks of `n + 1` slots. Inside one block each task runs at most once â€” that automatically keeps equal tasks `n` slots apart.",
         "Fill each block with the tasks that have the most runs left (a max-heap gives them). A full block costs `n + 1` slots, idle ones included; only the very last block costs just the slots it actually used.",
     ],
     views=[
@@ -306,7 +305,7 @@ lesson(
             no="Every available task has already run in this block, so nothing can run in this slot.")),
         ("cooldown += n + 1",
          "The tasks that still have runs left went back into the heap. More work is coming, so this block counts "
-         "in full — idle slots included: time so far **{cooldown}**."),
+         "in full â€” idle slots included: time so far **{cooldown}**."),
         ("cooldown += len(temp)",
          "No task has runs left, so this was the last block. It only costs the {plural(len(temp), 'slot')} actually used: "
          "total **{cooldown}**."),
@@ -344,21 +343,21 @@ lesson(
         ),
         "return cooldown": "Return the total number of slots.",
     },
-    time=("O(T · n)", "T = number of tasks, n = the gap. Counting takes O(T). The loop then walks every slot of every "
+    time=("O(T Â· n)", "T = number of tasks, n = the gap. Counting takes O(T). The loop then walks every slot of every "
                       "block, idle ones included, and there can be as many blocks as the most common task has runs. "
                       "The heap never holds more than 26 letters, so each heap operation is effectively O(1). "
                       "(A formula based only on the most common task gets the same answer in O(T).)"),
     space=("O(1)", "At most 26 counts."),
-    tests=[("tasks=['A', 'A', 'A', 'B', 'B', 'B'], n=0", 6),
-           ("tasks=['A','A','A','A','A','A','B','C','D','E','F','G'], n=2", 16), ("tasks=['A'], n=5", 1)],
+    tests=[("tasks=['P', 'P', 'Q', 'Q'], n=0", 4),
+           ("tasks=['M','M','M','M','N','O','P'], n=2", 10), ("tasks=['Z'], n=3", 1)],
 )
 
 lesson(
     "design-twitter",
     pattern="Hash maps + a heap that merges each person's newest tweets",
-    statement="""Design a tiny Twitter: `postTweet(user, tweetId)`, `follow(a, b)`, `unfollow(a, b)`
-    and `getNewsFeed(user)`, which returns the ids of the 10 most recent tweets posted by the user
-    or by anyone the user follows, newest first.""",
+    statement="""Build a micro-blog feed supporting `postTweet`, `follow`, `unfollow`, and
+    `getNewsFeed(userId)`, returning up to 10 most recent tweet IDs from `userId` and their
+    followees ordered newest to oldest.""",
     code="""
     import heapq
 
@@ -407,10 +406,10 @@ lesson(
             if followerId in self.user_followees:
                 self.user_followees[followerId].discard(followeeId)
     """,
-    ops=["Twitter()", "postTweet(1, 5)", "follow(1, 2)", "postTweet(2, 6)", "postTweet(1, 7)", "getNewsFeed(1)",
-         "unfollow(1, 2)", "getNewsFeed(1)"],
-    expected=[None, None, None, None, None, [7, 6, 5], None, [7, 5]],
-    why="While user 1 follows user 2, tweet 6 sits between user 1's own tweets, in order of time. After unfollowing, it is gone from the feed.",
+    ops=["Twitter()", "postTweet(3, 12)", "follow(3, 8)", "postTweet(8, 19)", "postTweet(3, 25)", "getNewsFeed(3)",
+         "unfollow(3, 8)", "getNewsFeed(3)"],
+    expected=[None, None, None, None, None, [25, 19, 12], None, [25, 12]],
+    why="While user 3 follows user 8, tweet 19 sits between user 3's own tweets in time order. After unfollowing, it disappears from the feed.",
     picture="""Picture each user keeping their tweets in a notebook, newest at the bottom, each with the time
     it was posted. To build someone's feed, look at the newest tweet of each person they follow, and
     their own. A heap shows which of those is the newest overall. Take it, then let that person's
@@ -421,9 +420,9 @@ lesson(
         "A feed needs only the 10 newest tweets, so do not gather and sort everything. Each person's list is already in time order: put just their **newest** tweet into a max-heap, take the newest overall, and replace it with that person's next older tweet. This is the *merge k sorted lists* idea.",
     ],
     views=[
-        HMap("self.user_tweets", id="tweets", title="user_tweets  (user → tweets written as id@time)",
+        HMap("self.user_tweets", id="tweets", title="user_tweets  (user â†’ tweets written as id@time)",
              val=lambda ts: " ".join(f"{tid}@{t}" for t, tid in ts)),
-        HMap("self.user_followees", id="follows", title="user_followees  (user → who they follow)"),
+        HMap("self.user_followees", id="follows", title="user_followees  (user â†’ who they follow)"),
         Heap("heap", title="heap  (one candidate per person: id@time, newest on top)",
              text=lambda e: f"{e[1]}@{-e[0]}", tones={"cur": "0"}),
         Items("feed", title="feed  (newest first)"),
@@ -444,7 +443,7 @@ lesson(
          ],
          {"tweets.cur": "user", "follows.cur": "userId"}),
         ("heapq.heapify(heap)",
-         "The heap holds **one candidate per person** — their newest tweet — with the newest of all on top. "
+         "The heap holds **one candidate per person** â€” their newest tweet â€” with the newest of all on top. "
          "Older tweets wait in their lists."),
         ("feed.append(tweet_id)",
          "The top of the heap is the newest tweet that is not in the feed yet: tweet {tweet_id}. Take it.",
@@ -531,25 +530,24 @@ lesson(
                            "O(log f). Posting and (un)following are O(1)."),
     space=("O(U + T)", "One entry per user, plus every tweet ever posted. A feed's heap holds at most one tweet per person."),
     tests=[
-        (["Twitter()", "postTweet(1, 1)", "postTweet(1, 2)", "getNewsFeed(1)", "follow(2, 1)", "getNewsFeed(2)",
-          "unfollow(2, 1)", "getNewsFeed(2)", "follow(1, 1)", "unfollow(3, 1)"],
-         [None, None, None, [2, 1], None, [2, 1], None, [], None, None]),
-        (["Twitter()"] + [f"postTweet({1 + i % 2}, {100 + i})" for i in range(14)] + ["follow(1, 2)", "getNewsFeed(1)",
-          "getNewsFeed(2)"],
-         [None] * 15 + [None, [113, 112, 111, 110, 109, 108, 107, 106, 105, 104], [113, 111, 109, 107, 105, 103, 101]]),
+        (["Twitter()", "postTweet(4, 11)", "postTweet(4, 14)", "getNewsFeed(4)", "follow(5, 4)", "getNewsFeed(5)",
+          "unfollow(5, 4)", "getNewsFeed(5)", "follow(4, 4)", "unfollow(6, 4)"],
+         [None, None, None, [14, 11], None, [14, 11], None, [], None, None]),
+        (["Twitter()"] + [f"postTweet({4 + i % 2}, {200 + i})" for i in range(12)] + ["follow(4, 5)", "getNewsFeed(4)",
+          "getNewsFeed(5)"],
+         [None] * 13 + [None, [211, 210, 209, 208, 207, 206, 205, 204, 203, 202], [211, 209, 207, 205, 203, 201]]),
     ],
 )
 
 lesson(
     "find-median-from-data-stream",
     pattern="Two heaps: smaller half and larger half",
-    statement="""Design a class that receives numbers one at a time (`addNum`) and can report the
-    **median** of everything received so far (`findMedian`). With an even count, the median is
-    the average of the two middle numbers.""",
-    ops=["MedianFinder()", "addNum(5)", "addNum(2)", "findMedian()", "addNum(8)", "findMedian()", "addNum(1)",
+    statement="""Implement a streaming tracker with `addNum` and `findMedian` that reports the
+    middle number so far, or the mean of the two middle numbers when the count is even.""",
+    ops=["MedianFinder()", "addNum(7)", "addNum(3)", "findMedian()", "addNum(10)", "findMedian()", "addNum(4)",
          "findMedian()"],
-    expected=[None, None, None, 3.5, None, 5, None, 3.5],
-    why="After 5, 2: median (2 + 5) / 2 = 3.5. After 8: the middle of 2, 5, 8 is 5. After 1: (2 + 5) / 2 = 3.5.",
+    expected=[None, None, None, 5.0, None, 7, None, 5.5],
+    why="After 7, 3: median (3 + 7) / 2 = 5.0. After 10: middle of 3, 7, 10 is 7. After 4: (4 + 7) / 2 = 5.5.",
     picture="""Picture the numbers split into two piles: a *small* pile and a *big* pile, with every small
     number at most every big number. Keep the piles the same size, or the small pile one bigger.
     Then the middle is always on top: the largest number of the small pile, or the average of that
@@ -560,9 +558,9 @@ lesson(
         "After every insertion, rebalance so the halves differ in size by at most one (the smaller half may hold the extra number). The median is that extra top, or the average of both tops.",
     ],
     views=[
-        Heap("self.max_heap", id="small", neg=True, title="max_heap  (smaller half — its largest on top)",
+        Heap("self.max_heap", id="small", neg=True, title="max_heap  (smaller half â€” its largest on top)",
              tones={"cur": "0"}),
-        Heap("self.min_heap", id="large", title="min_heap  (larger half — its smallest on top)",
+        Heap("self.min_heap", id="large", title="min_heap  (larger half â€” its smallest on top)",
              tones={"cur": "0"}),
         Vars("num"),
     ],
@@ -635,8 +633,8 @@ lesson(
     time=("O(log n) per add, O(1) per median", "Adding does a constant number of heap pushes and pops; the median just reads the tops."),
     space=("O(n)", "Every number is stored in one of the two heaps."),
     tests=[
-        (["MedianFinder()", "addNum(1)", "addNum(2)", "findMedian()", "addNum(3)", "findMedian()"],
-         [None, None, None, 1.5, None, 2]),
+        (["MedianFinder()", "addNum(-4)", "addNum(6)", "findMedian()", "addNum(9)", "findMedian()"],
+         [None, None, None, 1.0, None, 6]),
     ],
 )
 
