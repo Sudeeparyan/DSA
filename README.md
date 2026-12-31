@@ -57,7 +57,7 @@ push and pull request (`.github/workflows/check.yml`).
 | Path | What it is |
 | --- | --- |
 | `content/catalog.json` | The 150 problems: titles, topics, difficulty, order, solution file |
-| `solutions/` | One Python solution per problem (the code each lesson runs by default) |
+| `solutions/` | One Python solution per problem (the code each lesson runs by default) Copied from neetcode-gh/leetcode under the MIT License (see solutions/LICENSE). |
 | `lessons/specs/` | One `lesson(...)` per problem: the teaching text and captions, by topic |
 | `lessons/engine/` | The tracer and the data-structure "views" the specs use |
 | `lessons/checks/` | Brute-force references used by `lessons/verify.py` |

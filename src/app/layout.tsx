@@ -62,7 +62,7 @@ export default function RootLayout({
         </header>
         <main>{children}</main>
         <footer className="site-foot">
-          Based on the NeetCode 150 problem list. Not affiliated with NeetCode or LeetCode.
+          Based on the NeetCode 150 problem list. Not affiliated with NeetCode or LeetCode. Python solutions: Copyright (c) 2022 neetcode-gh, MIT License.
         </footer>
       </body>
     </html>
