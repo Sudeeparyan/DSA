@@ -7,24 +7,24 @@
  "difficulty": "Easy",
  "url": "https://leetcode.com/problems/same-tree/",
  "pattern": "Walk two trees in step",
- "statement": "Given the roots of two binary trees `p` and `q`, return `True` if they are the same: identical shape, and equal values in every position.",
+ "statement": "Compare two binary trees `p` and `q`, returning `True` only when both share the exact branching layout and carry matching node values everywhere.",
  "example": {
-  "input": "p = [1,2,3], q = [1,2,4]",
+  "input": "p = [7,4,9,None,5], q = [7,4,8,None,5]",
   "output": "False",
-  "why": "The right children differ: 3 in one tree, 4 in the other."
+  "why": "Both trees have the same shape and matching nodes on the left, but the right child holds 9 in p and 8 in q."
  },
  "more": [
   {
-   "input": "p = [1,2,3], q = [1,2,3]",
+   "input": "p = [-2,5,-2,1], q = [-2,5,-2,1]",
    "output": "True"
   },
   {
-   "input": "p = [1,2], q = [1,None,2]",
+   "input": "p = None, q = [3]",
    "output": "False"
   },
   {
-   "input": "p = None, q = None",
-   "output": "True"
+   "input": "p = [6,None,9], q = [6,9]",
+   "output": "False"
   }
  ],
  "picture": "Picture two people walking through two buildings at the same time, room by room, comparing as they go. If one finds a room where the other finds none, or the two rooms have different numbers on the door, the buildings differ. If every pair of rooms matches all the way down, they are the same.",
@@ -50,13 +50,15 @@
   "spaceWhy": "The recursion stack is as deep as the tree's height h."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`p = [1,2,3], q = [1,2,4]`**. Each step runs one highlighted line of the code.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"cur"},{"id":2,"v":"2"},{"id":3,"v":"3"},{"id":4,"v":"1","l":5,"r":6,"tone":"cur"},{"id":5,"v":"2"},{"id":6,"v":"4"}],"roots":[1,4],"ptrs":[{"name":"p","at":1},{"name":"q","at":4}]}]},
-  {"line":5,"text":"`p` holds 1 and `q` holds 1: these match. Now their left subtrees must match **and** their right subtrees must match.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"good"},{"id":2,"v":"2"},{"id":3,"v":"3"},{"id":4,"v":"1","l":5,"r":6,"tone":"good"},{"id":5,"v":"2"},{"id":6,"v":"4"}],"roots":[1,4],"ptrs":[{"name":"p","at":1},{"name":"q","at":4}]}]},
-  {"line":5,"text":"`p` holds 2 and `q` holds 2: these match. Now their left subtrees must match **and** their right subtrees must match.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3},{"id":2,"v":"2","tone":"good"},{"id":3,"v":"3"},{"id":4,"v":"1","l":5,"r":6},{"id":5,"v":"2","tone":"good"},{"id":6,"v":"4"}],"roots":[1,4],"ptrs":[{"name":"p","at":2},{"name":"q","at":5}]}]},
-  {"line":3,"text":"Both spots are empty, so they match: return True. (Every pair of empty spots ends this way.)","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3},{"id":2,"v":"2"},{"id":3,"v":"3"},{"id":4,"v":"1","l":5,"r":6},{"id":5,"v":"2"},{"id":6,"v":"4"}],"roots":[1,4]}]},
-  {"line":7,"text":"Below the pair of 2s: both sides matched, so return **True**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3},{"id":2,"v":"2","tone":"cur"},{"id":3,"v":"3"},{"id":4,"v":"1","l":5,"r":6},{"id":5,"v":"2","tone":"cur"},{"id":6,"v":"4"}],"roots":[1,4],"ptrs":[{"name":"p","at":2},{"name":"q","at":5}]}]},
-  {"line":5,"text":"`p` holds 3 but `q` holds 4. The values differ → **different**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3},{"id":2,"v":"2"},{"id":3,"v":"3","tone":"bad"},{"id":4,"v":"1","l":5,"r":6},{"id":5,"v":"2"},{"id":6,"v":"4","tone":"bad"}],"roots":[1,4],"ptrs":[{"name":"p","at":3},{"name":"q","at":6}]}]},
-  {"line":7,"text":"Below the pair of 1s: not everything matched, so return **False**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"cur"},{"id":2,"v":"2"},{"id":3,"v":"3"},{"id":4,"v":"1","l":5,"r":6,"tone":"cur"},{"id":5,"v":"2"},{"id":6,"v":"4"}],"roots":[1,4],"ptrs":[{"name":"p","at":1},{"name":"q","at":4}]}]},
-  {"line":7,"text":"Done — the answer is **`False`**. The right children differ: 3 in one tree, 4 in the other.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"1","l":2,"r":3,"tone":"cur"},{"id":2,"v":"2"},{"id":3,"v":"3"},{"id":4,"v":"1","l":5,"r":6,"tone":"cur"},{"id":5,"v":"2"},{"id":6,"v":"4"}],"roots":[1,4],"ptrs":[{"name":"p","at":1},{"name":"q","at":4}]}],"final":true}
+  {"line":2,"text":"Our example: **`p = [7,4,9,None,5], q = [7,4,8,None,5]`**. Each step runs one highlighted line of the code.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"7","l":2,"r":3,"tone":"cur"},{"id":2,"v":"4","r":4},{"id":3,"v":"9"},{"id":4,"v":"5"},{"id":5,"v":"7","l":6,"r":7,"tone":"cur"},{"id":6,"v":"4","r":8},{"id":7,"v":"8"},{"id":8,"v":"5"}],"roots":[1,5],"ptrs":[{"name":"p","at":1},{"name":"q","at":5}]}]},
+  {"line":5,"text":"`p` holds 7 and `q` holds 7: these match. Now their left subtrees must match **and** their right subtrees must match.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"7","l":2,"r":3,"tone":"good"},{"id":2,"v":"4","r":4},{"id":3,"v":"9"},{"id":4,"v":"5"},{"id":5,"v":"7","l":6,"r":7,"tone":"good"},{"id":6,"v":"4","r":8},{"id":7,"v":"8"},{"id":8,"v":"5"}],"roots":[1,5],"ptrs":[{"name":"p","at":1},{"name":"q","at":5}]}]},
+  {"line":5,"text":"`p` holds 4 and `q` holds 4: these match. Now their left subtrees must match **and** their right subtrees must match.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"7","l":2,"r":3},{"id":2,"v":"4","r":4,"tone":"good"},{"id":3,"v":"9"},{"id":4,"v":"5"},{"id":5,"v":"7","l":6,"r":7},{"id":6,"v":"4","r":8,"tone":"good"},{"id":7,"v":"8"},{"id":8,"v":"5"}],"roots":[1,5],"ptrs":[{"name":"p","at":2},{"name":"q","at":6}]}]},
+  {"line":3,"text":"Both spots are empty, so they match: return True. (Every pair of empty spots ends this way.)","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"7","l":2,"r":3},{"id":2,"v":"4","r":4},{"id":3,"v":"9"},{"id":4,"v":"5"},{"id":5,"v":"7","l":6,"r":7},{"id":6,"v":"4","r":8},{"id":7,"v":"8"},{"id":8,"v":"5"}],"roots":[1,5]}]},
+  {"line":5,"text":"`p` holds 5 and `q` holds 5: these match. Now their left subtrees must match **and** their right subtrees must match.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"7","l":2,"r":3},{"id":2,"v":"4","r":4},{"id":3,"v":"9"},{"id":4,"v":"5","tone":"good"},{"id":5,"v":"7","l":6,"r":7},{"id":6,"v":"4","r":8},{"id":7,"v":"8"},{"id":8,"v":"5","tone":"good"}],"roots":[1,5],"ptrs":[{"name":"p","at":4},{"name":"q","at":8}]}]},
+  {"line":7,"text":"Below the pair of 5s: both sides matched, so return **True**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"7","l":2,"r":3},{"id":2,"v":"4","r":4},{"id":3,"v":"9"},{"id":4,"v":"5","tone":"cur"},{"id":5,"v":"7","l":6,"r":7},{"id":6,"v":"4","r":8},{"id":7,"v":"8"},{"id":8,"v":"5","tone":"cur"}],"roots":[1,5],"ptrs":[{"name":"p","at":4},{"name":"q","at":8}]}]},
+  {"line":7,"text":"Below the pair of 4s: both sides matched, so return **True**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"7","l":2,"r":3},{"id":2,"v":"4","r":4,"tone":"cur"},{"id":3,"v":"9"},{"id":4,"v":"5"},{"id":5,"v":"7","l":6,"r":7},{"id":6,"v":"4","r":8,"tone":"cur"},{"id":7,"v":"8"},{"id":8,"v":"5"}],"roots":[1,5],"ptrs":[{"name":"p","at":2},{"name":"q","at":6}]}]},
+  {"line":5,"text":"`p` holds 9 but `q` holds 8. The values differ → **different**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"7","l":2,"r":3},{"id":2,"v":"4","r":4},{"id":3,"v":"9","tone":"bad"},{"id":4,"v":"5"},{"id":5,"v":"7","l":6,"r":7},{"id":6,"v":"4","r":8},{"id":7,"v":"8","tone":"bad"},{"id":8,"v":"5"}],"roots":[1,5],"ptrs":[{"name":"p","at":3},{"name":"q","at":7}]}]},
+  {"line":7,"text":"Below the pair of 7s: not everything matched, so return **False**.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"7","l":2,"r":3,"tone":"cur"},{"id":2,"v":"4","r":4},{"id":3,"v":"9"},{"id":4,"v":"5"},{"id":5,"v":"7","l":6,"r":7,"tone":"cur"},{"id":6,"v":"4","r":8},{"id":7,"v":"8"},{"id":8,"v":"5"}],"roots":[1,5],"ptrs":[{"name":"p","at":1},{"name":"q","at":5}]}]},
+  {"line":7,"text":"Done — the answer is **`False`**. Both trees have the same shape and matching nodes on the left, but the right child holds 9 in p and 8 in q.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"7","l":2,"r":3,"tone":"cur"},{"id":2,"v":"4","r":4},{"id":3,"v":"9"},{"id":4,"v":"5"},{"id":5,"v":"7","l":6,"r":7,"tone":"cur"},{"id":6,"v":"4","r":8},{"id":7,"v":"8"},{"id":8,"v":"5"}],"roots":[1,5],"ptrs":[{"name":"p","at":1},{"name":"q","at":5}]}],"final":true}
  ]
 }

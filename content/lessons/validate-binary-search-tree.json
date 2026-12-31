@@ -7,28 +7,24 @@
  "difficulty": "Medium",
  "url": "https://leetcode.com/problems/validate-binary-search-tree/",
  "pattern": "In-order traversal must be increasing",
- "statement": "Return `True` if a binary tree is a valid **binary search tree**: for every node, all values in its left subtree are smaller and all values in its right subtree are larger.",
+ "statement": "Verify whether a binary tree obeys **binary search tree** ordering: each node must strictly exceed every value in its left branch and stay strictly below every value in its right branch.",
  "example": {
-  "input": "root = [5,3,8,1,6]",
+  "input": "root = [10,6,15,2,11]",
   "output": "False",
-  "why": "6 sits in the left subtree of 5 but is larger than 5 — even though it is correctly to the right of 3."
+  "why": "Node 11 sits on 6's right link, yet stays inside 10's left branch despite being greater than 10."
  },
  "more": [
   {
-   "input": "root = [2,1,3]",
+   "input": "root = [-9]",
    "output": "True"
   },
   {
-   "input": "root = [5,1,4,None,None,3,6]",
-   "output": "False"
-  },
-  {
-   "input": "root = [1,1]",
-   "output": "False"
-  },
-  {
-   "input": "root = [5,3,8,1,4]",
+   "input": "root = [0,-5,7,-8,-1,3,12]",
    "output": "True"
+  },
+  {
+   "input": "root = [4,None,4]",
+   "output": "False"
   }
  ],
  "picture": "Picture reading a sorted bookshelf from left to right: every book must come after the one before it. A binary search tree read in order (left side, then the node, then the right side) is exactly such a shelf. So read the tree in that order, remembering the last value read. If a value is ever not bigger than the one before it, the tree is not a valid search tree.",
@@ -60,16 +56,16 @@
   "spaceWhy": "The recursion stack is as deep as the tree's height h."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`root = [5,3,8,1,6]`**. Each step runs one highlighted line of the code.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"5","l":2,"r":3},{"id":2,"v":"3","l":4,"r":5},{"id":3,"v":"8"},{"id":4,"v":"1"},{"id":5,"v":"6"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[]}]},
-  {"line":16,"text":"Reading a BST **in order** (left subtree, node, right subtree) must give increasing values. `prev` remembers the last value read.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"5","l":2,"r":3},{"id":2,"v":"3","l":4,"r":5},{"id":3,"v":"8"},{"id":4,"v":"1"},{"id":5,"v":"6"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[]}]},
-  {"line":7,"text":"Before node 5 itself is read, everything in its **left** subtree comes first.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"5","l":2,"r":3,"tone":"cur"},{"id":2,"v":"3","l":4,"r":5},{"id":3,"v":"8"},{"id":4,"v":"1"},{"id":5,"v":"6"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[]}]},
-  {"line":7,"text":"Before node 3 itself is read, everything in its **left** subtree comes first.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"5","l":2,"r":3,"tone":"win"},{"id":2,"v":"3","l":4,"r":5,"tone":"cur"},{"id":3,"v":"8"},{"id":4,"v":"1"},{"id":5,"v":"6"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[]}]},
-  {"line":10,"text":"Read node 1: the very first value, so the smallest.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"5","l":2,"r":3,"tone":"win"},{"id":2,"v":"3","l":4,"r":5,"tone":"win"},{"id":3,"v":"8"},{"id":4,"v":"1","tone":"good"},{"id":5,"v":"6"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[]}]},
-  {"line":10,"text":"Read node 3. The value before it was 1 and 3 is larger — still in order.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"5","l":2,"r":3,"tone":"win"},{"id":2,"v":"3","l":4,"r":5,"tone":"good"},{"id":3,"v":"8"},{"id":4,"v":"1"},{"id":5,"v":"6"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[{"v":"1"}]}]},
-  {"line":14,"text":"Node 3 is read. Continue with its **right** subtree.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"5","l":2,"r":3,"tone":"win"},{"id":2,"v":"3","l":4,"r":5,"tone":"cur"},{"id":3,"v":"8"},{"id":4,"v":"1"},{"id":5,"v":"6"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[{"v":"1"},{"v":"3"}]}]},
-  {"line":10,"text":"Read node 6. The value before it was 3 and 6 is larger — still in order.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"5","l":2,"r":3,"tone":"win"},{"id":2,"v":"3","l":4,"r":5,"tone":"win"},{"id":3,"v":"8"},{"id":4,"v":"1"},{"id":5,"v":"6","tone":"good"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[{"v":"1"},{"v":"3"}]}]},
-  {"line":10,"text":"Read node 5. The value before it was 6, and 5 is **not larger**. The order is broken, so this is not a BST.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"5","l":2,"r":3,"tone":"bad"},{"id":2,"v":"3","l":4,"r":5},{"id":3,"v":"8"},{"id":4,"v":"1"},{"id":5,"v":"6"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[{"v":"1"},{"v":"3"},{"v":"6"}]}]},
-  {"line":11,"text":"Return **False** — every caller above passes it straight on.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"5","l":2,"r":3,"tone":"bad"},{"id":2,"v":"3","l":4,"r":5},{"id":3,"v":"8"},{"id":4,"v":"1"},{"id":5,"v":"6"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[{"v":"1"},{"v":"3"},{"v":"6"}]}]},
-  {"line":17,"text":"Done — the answer is **`False`**. 6 sits in the left subtree of 5 but is larger than 5 — even though it is correctly to the right of 3.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"5","l":2,"r":3},{"id":2,"v":"3","l":4,"r":5},{"id":3,"v":"8"},{"id":4,"v":"1"},{"id":5,"v":"6"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[{"v":"1"},{"v":"3"},{"v":"6"}]}],"final":true}
+  {"line":2,"text":"Our example: **`root = [10,6,15,2,11]`**. Each step runs one highlighted line of the code.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"10","l":2,"r":3},{"id":2,"v":"6","l":4,"r":5},{"id":3,"v":"15"},{"id":4,"v":"2"},{"id":5,"v":"11"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[]}]},
+  {"line":16,"text":"Reading a BST **in order** (left subtree, node, right subtree) must give increasing values. `prev` remembers the last value read.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"10","l":2,"r":3},{"id":2,"v":"6","l":4,"r":5},{"id":3,"v":"15"},{"id":4,"v":"2"},{"id":5,"v":"11"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[]}]},
+  {"line":7,"text":"Before node 10 itself is read, everything in its **left** subtree comes first.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"10","l":2,"r":3,"tone":"cur"},{"id":2,"v":"6","l":4,"r":5},{"id":3,"v":"15"},{"id":4,"v":"2"},{"id":5,"v":"11"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[]}]},
+  {"line":7,"text":"Before node 6 itself is read, everything in its **left** subtree comes first.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"10","l":2,"r":3,"tone":"win"},{"id":2,"v":"6","l":4,"r":5,"tone":"cur"},{"id":3,"v":"15"},{"id":4,"v":"2"},{"id":5,"v":"11"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[]}]},
+  {"line":10,"text":"Read node 2: the very first value, so the smallest.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"10","l":2,"r":3,"tone":"win"},{"id":2,"v":"6","l":4,"r":5,"tone":"win"},{"id":3,"v":"15"},{"id":4,"v":"2","tone":"good"},{"id":5,"v":"11"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[]}]},
+  {"line":10,"text":"Read node 6. The value before it was 2 and 6 is larger — still in order.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"10","l":2,"r":3,"tone":"win"},{"id":2,"v":"6","l":4,"r":5,"tone":"good"},{"id":3,"v":"15"},{"id":4,"v":"2"},{"id":5,"v":"11"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[{"v":"2"}]}]},
+  {"line":14,"text":"Node 6 is read. Continue with its **right** subtree.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"10","l":2,"r":3,"tone":"win"},{"id":2,"v":"6","l":4,"r":5,"tone":"cur"},{"id":3,"v":"15"},{"id":4,"v":"2"},{"id":5,"v":"11"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[{"v":"2"},{"v":"6"}]}]},
+  {"line":10,"text":"Read node 11. The value before it was 6 and 11 is larger — still in order.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"10","l":2,"r":3,"tone":"win"},{"id":2,"v":"6","l":4,"r":5,"tone":"win"},{"id":3,"v":"15"},{"id":4,"v":"2"},{"id":5,"v":"11","tone":"good"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[{"v":"2"},{"v":"6"}]}]},
+  {"line":10,"text":"Read node 10. The value before it was 11, and 10 is **not larger**. The order is broken, so this is not a BST.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"10","l":2,"r":3,"tone":"bad"},{"id":2,"v":"6","l":4,"r":5},{"id":3,"v":"15"},{"id":4,"v":"2"},{"id":5,"v":"11"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[{"v":"2"},{"v":"6"},{"v":"11"}]}]},
+  {"line":11,"text":"Return **False** — every caller above passes it straight on.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"10","l":2,"r":3,"tone":"bad"},{"id":2,"v":"6","l":4,"r":5},{"id":3,"v":"15"},{"id":4,"v":"2"},{"id":5,"v":"11"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[{"v":"2"},{"v":"6"},{"v":"11"}]}]},
+  {"line":17,"text":"Done — the answer is **`False`**. Node 11 sits on 6's right link, yet stays inside 10's left branch despite being greater than 10.","views":[{"t":"tree","id":"tree","nodes":[{"id":1,"v":"10","l":2,"r":3},{"id":2,"v":"6","l":4,"r":5},{"id":3,"v":"15"},{"id":4,"v":"2"},{"id":5,"v":"11"}],"roots":[1]},{"t":"items","id":"seq","title":"values read so far, in order","items":[{"v":"2"},{"v":"6"},{"v":"11"}]}],"final":true}
  ]
 }
