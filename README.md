@@ -1,6 +1,6 @@
-# NeetCode 150, step by step
+# Code Realm 150
 
-A study site for **understanding** the NeetCode 150. It has no practice editor and no quizzes. Each
+A study site for **understanding** Code Realm 150. Based on the NeetCode 150 problem list. Not affiliated with NeetCode or LeetCode. It has no practice editor and no quizzes. Each
 problem gets one page with four parts:
 
 1. **The question** in plain words, with a worked example.

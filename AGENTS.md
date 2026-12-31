@@ -4,7 +4,7 @@ Read this before changing anything. It applies to people and to AI coding assist
 
 ## What this is, and for whom
 
-A study site for **understanding** the NeetCode 150 (Google interview preparation). Each problem
+A study site for **understanding** Code Realm 150 (based on the NeetCode 150 problem list; Google interview preparation). Each problem
 page shows the question in plain words, the idea, a 3D walkthrough of the real solution running
 line by line, and the time and space cost with reasons. Readers may be beginners.
 

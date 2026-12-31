@@ -19,15 +19,15 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "NeetCode 150, step by step",
-    template: "%s · NeetCode 150, step by step",
+    default: "Code Realm 150",
+    template: "%s · Code Realm 150",
   },
   description:
-    "Understand every NeetCode 150 problem: the question in plain words, the key idea, and a 3D walkthrough of the real solution running line by line.",
+    "Understand every Code Realm 150 problem: the question in plain words, the key idea, and a 3D walkthrough of the real solution running line by line.",
   manifest: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/manifest.webmanifest`,
   // installed on an iPhone the page runs under a see-through status bar; the site header leaves
   // room for it (env(safe-area-inset-top) in lesson.css)
-  appleWebApp: { capable: true, title: "NeetCode 150", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "Code Realm 150", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {
@@ -50,10 +50,10 @@ export default function RootLayout({
       <body>
         <ServiceWorkerRegister />
         <header className="site-head">
-          {/* one inner span: a flex item trims the spaces at its edges, which ate the one after "NeetCode" */}
+          {/* one inner span: a flex item trims the spaces at its edges, which ate the one after "Code Realm" */}
           <Link href="/" className="site-name">
             <span>
-              NeetCode <span className="site-accent">150</span>, step by step
+              Code Realm <span className="site-accent">150</span>
             </span>
           </Link>
           <Link href="/" className="site-link">
@@ -62,7 +62,7 @@ export default function RootLayout({
         </header>
         <main>{children}</main>
         <footer className="site-foot">
-          A study aid for the NeetCode 150 list. Not affiliated with NeetCode or LeetCode.
+          Based on the NeetCode 150 problem list. Not affiliated with NeetCode or LeetCode.
         </footer>
       </body>
     </html>

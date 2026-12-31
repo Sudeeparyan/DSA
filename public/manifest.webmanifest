@@ -1,7 +1,7 @@
 {
-  "name": "NeetCode 150, step by step",
-  "short_name": "NeetCode 150",
-  "description": "Understand every NeetCode 150 problem: the question in plain words, the key idea, and a 3D walkthrough of the real solution.",
+  "name": "Code Realm 150",
+  "short_name": "Code Realm 150",
+  "description": "Understand every Code Realm 150 problem: the question in plain words, the key idea, and a 3D walkthrough of the real solution.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b1018",
