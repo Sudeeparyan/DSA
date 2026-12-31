@@ -1,7 +1,7 @@
 > **Note for this project:** this is the README of the repository these Python solutions were
 > copied from, kept for credit. Only the Python files were copied, so its C++ and Rust links lead
 > nowhere here. 18 lessons run their own version of the code instead of the one in this folder
-> (see `docs/LESSONS.md`), and every solution that is shown is tested by `npm run lessons:verify`.
+> (see `docs/LESSONS.md`), and every solution that is shown is tested by `npm run lessons:verify`. The Python solutions are copied from neetcode-gh/leetcode under its MIT License: see LICENSE in this folder.
 
 ## What is NeetCode 150?
 
