@@ -7,31 +7,31 @@
  "difficulty": "Easy",
  "url": "https://leetcode.com/problems/meeting-rooms/",
  "pattern": "Sort by start, compare neighbours",
- "statement": "Given the `[start, end]` times of meetings, return `True` if one person could attend **all** of them, that is, if no two meetings overlap. A meeting may start exactly when another one ends.",
+ "statement": "Each item in `intervals` is a meeting's `[start, end]` span. Decide whether a single person can join **every** meeting without conflict, allowing back-to-back times where one begins right as another finishes.",
  "example": {
-  "input": "intervals = [[7,10],[0,5],[9,12]]",
+  "input": "intervals = [[8,12],[1,4],[10,14]]",
   "output": "False",
-  "why": "The meeting [7, 10] is still running when [9, 12] starts."
+  "why": "Session [8, 12] is still active when [10, 14] begins."
  },
  "more": [
   {
-   "input": "intervals = [[7,10],[2,4]]",
+   "input": "intervals = [[6,9],[1,3]]",
    "output": "True"
   },
   {
-   "input": "intervals = []",
+   "input": "intervals = [[4,8]]",
    "output": "True"
   },
   {
-   "input": "intervals = [[1,5],[5,8]]",
+   "input": "intervals = [[2,6],[6,10]]",
    "output": "True"
   },
   {
-   "input": "intervals = [[1,5],[4,8]]",
+   "input": "intervals = [[2,6],[5,10]]",
    "output": "False"
   },
   {
-   "input": "intervals = [[0,30],[5,10],[15,20]]",
+   "input": "intervals = [[0,20],[3,7],[12,16]]",
    "output": "False"
   }
  ],
@@ -66,11 +66,11 @@
   "spaceWhy": "Nothing besides the sort."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`intervals = [[7,10],[0,5],[9,12]]`**. Each step runs one highlighted line of the code.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":7,"b":10},{"a":0,"b":5},{"a":9,"b":12}]}],"min":0,"max":12}]},
-  {"line":6,"text":"Sort the meetings by start time. Now each meeting only needs to be compared with the one right before it.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":0,"b":5},{"a":7,"b":10},{"a":9,"b":12}]}],"min":0,"max":12}]},
-  {"line":9,"text":"[7, 10] starts at 7, when [0, 5] has already ended (5). No clash.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":0,"b":5,"tone":"alt"},{"a":7,"b":10,"tone":"cur"},{"a":9,"b":12}]}],"min":0,"max":12}]},
-  {"line":9,"text":"[9, 12] starts at 9, but the meeting before it, [7, 10], runs until 10. They **overlap**.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":0,"b":5},{"a":7,"b":10,"tone":"bad"},{"a":9,"b":12,"tone":"bad"}]}],"min":0,"max":12}]},
-  {"line":10,"text":"Two meetings overlap, so one person cannot attend them all → **False**.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":0,"b":5},{"a":7,"b":10,"tone":"alt"},{"a":9,"b":12,"tone":"cur"}]}],"min":0,"max":12}]},
-  {"line":10,"text":"Done — the answer is **`False`**. The meeting [7, 10] is still running when [9, 12] starts.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":0,"b":5},{"a":7,"b":10,"tone":"alt"},{"a":9,"b":12,"tone":"cur"}]}],"min":0,"max":12}],"final":true}
+  {"line":2,"text":"Our example: **`intervals = [[8,12],[1,4],[10,14]]`**. Each step runs one highlighted line of the code.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":8,"b":12},{"a":1,"b":4},{"a":10,"b":14}]}],"min":1,"max":14}]},
+  {"line":6,"text":"Sort the meetings by start time. Now each meeting only needs to be compared with the one right before it.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":4},{"a":8,"b":12},{"a":10,"b":14}]}],"min":1,"max":14}]},
+  {"line":9,"text":"[8, 12] starts at 8, when [1, 4] has already ended (4). No clash.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":4,"tone":"alt"},{"a":8,"b":12,"tone":"cur"},{"a":10,"b":14}]}],"min":1,"max":14}]},
+  {"line":9,"text":"[10, 14] starts at 10, but the meeting before it, [8, 12], runs until 12. They **overlap**.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":4},{"a":8,"b":12,"tone":"bad"},{"a":10,"b":14,"tone":"bad"}]}],"min":1,"max":14}]},
+  {"line":10,"text":"Two meetings overlap, so one person cannot attend them all → **False**.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":4},{"a":8,"b":12,"tone":"alt"},{"a":10,"b":14,"tone":"cur"}]}],"min":1,"max":14}]},
+  {"line":10,"text":"Done — the answer is **`False`**. Session [8, 12] is still active when [10, 14] begins.","views":[{"t":"intervals","id":"intervals","rows":[{"label":"intervals","items":[{"a":1,"b":4},{"a":8,"b":12,"tone":"alt"},{"a":10,"b":14,"tone":"cur"}]}],"min":1,"max":14}],"final":true}
  ]
 }

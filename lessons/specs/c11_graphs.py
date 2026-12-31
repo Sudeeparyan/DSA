@@ -8,11 +8,11 @@ WATER = "#1c3d5e"
 lesson(
     "number-of-islands",
     pattern="Grid flood-fill (DFS)",
-    statement="""You are given a grid of `"1"` (land) and `"0"` (water). An **island** is a group
-    of land cells connected horizontally or vertically. Count the islands.""",
-    args='grid=[["1","1","0","0","0"],["1","1","0","0","0"],["0","0","1","0","0"],["0","0","0","1","1"]]',
-    expected=3,
-    why="Top-left block of four cells, the single cell in the middle, and the pair at the bottom right.",
+    statement="""A 2D matrix contains `"1"` (ground) and `"0"` (sea). Each connected cluster of ground
+    cells joined up, down, left, or right forms one **island**. Return the total island count.""",
+    args='grid=[["1","1","0","0","1"],["1","0","0","1","1"],["0","0","1","0","0"],["0","0","0","0","1"]]',
+    expected=4,
+    why="Top-left three cells, top-right three cells, single center cell, and bottom-right cell make 4 islands.",
     picture="""Picture a map with patches of land in the sea. Scan the map cell by cell. Each time you step on
     land that nobody has visited yet, you have found a new island: count it, then flood the whole
     island (every land cell joined to it up, down, left or right), so that none of its cells is
@@ -85,21 +85,22 @@ lesson(
     time=("O(rows × cols)", "Each cell is scanned once, and each land cell is sunk at most once."),
     space=("O(rows × cols)", "If the whole grid is land, the recursion can go as deep as the number of cells."),
     tests=[
-        ('grid=[["1","1","1"],["0","1","0"],["1","1","1"]]', 1),
-        ('grid=[["0"]]', 0),
-        ('grid=[["1","0","1","0","1"]]', 3),
+        ('grid=[["1","0","1"],["1","1","1"],["0","0","0"]]', 1),
+        ('grid=[["0","0"],["0","0"]]', 0),
+        ('grid=[["1"]]', 1),
+        ('grid=[["1","0","1","0"],["0","1","0","1"]]', 4),
     ],
 )
 
 lesson(
     "course-schedule",
     pattern="Topological sort (Kahn's algorithm)",
-    statement="""There are `numCourses` courses labelled `0 … numCourses − 1`. Each pair `[a, b]`
-    in `prerequisites` means you must take course `b` **before** course `a`. Return `True` if it
-    is possible to finish every course.""",
-    args="numCourses=4, prerequisites=[[1, 0], [2, 0], [3, 1], [3, 2]]",
+    statement="""You have `numCourses` classes numbered `0 … numCourses − 1`. Every `[a, b]` rule inside
+    `prerequisites` requires finishing class `b` **prior to** class `a`. Check whether all classes
+    can be completed.""",
+    args="numCourses=4, prerequisites=[[1, 0], [3, 0], [2, 1], [2, 3]]",
     expected=True,
-    why="One valid order is 0 → 1 → 2 → 3.",
+    why="One legal sequence is 0 → 1 → 3 → 2.",
     picture="""Picture a list of courses where some must be taken before others. Start with every course that
     needs nothing first, and take those. Finishing a course crosses one item off the waiting list of
     every course that depends on it; when a course's list is empty, it can be taken next. If some
@@ -177,18 +178,19 @@ lesson(
     time=("O(V + E)", "Every course (V) is queued once and every prerequisite arrow (E) is followed once."),
     space=("O(V + E)", "The adjacency list stores all arrows; the in-degree list and queue store up to V courses."),
     tests=[
-        ("numCourses=2, prerequisites=[[1, 0], [0, 1]]", False),
-        ("numCourses=2, prerequisites=[[1, 0]]", True),
-        ("numCourses=3, prerequisites=[]", True),
+        ("numCourses=3, prerequisites=[[1, 0], [0, 1], [2, 1]]", False),
+        ("numCourses=3, prerequisites=[[2, 1], [1, 0]]", True),
+        ("numCourses=1, prerequisites=[]", True),
+        ("numCourses=4, prerequisites=[]", True),
     ],
 )
 
 lesson(
     "clone-graph",
     pattern="DFS + hash map (original → copy)",
-    statement="""You are given one node of a connected undirected graph. Every node has a value and
-    a list of its neighbours. Return a **deep copy** of the whole graph: brand-new nodes with the
-    same values and the same connections.""",
+    statement="""Starting from a single node of an undirected connected graph, where every vertex holds
+    an integer value and neighbor references, construct an independent **deep copy** containing
+    fresh vertices with identical links.""",
     pre="""
     Node = GraphNode
 
@@ -213,12 +215,12 @@ lesson(
             return "the copy shares nodes with the original"
         return [[nb.val for nb in x.neighbors] for x in _all(copy)]
     """,
-    args="node=G([[2, 4], [1, 3], [2, 4], [1, 3]])",
-    show_input="adjList = [[2,4],[1,3],[2,4],[1,3]]   (node 1 is linked to 2 and 4, node 2 to 1 and 3, …)",
+    args="node=G([[2, 3], [1, 4], [1, 4], [2, 3]])",
+    show_input="adjList = [[2,3],[1,4],[1,4],[2,3]]   (node 1 is linked to 2 and 3, node 2 to 1 and 4, …)",
     result="_checked(_ret, node)",
-    expected=[[2, 4], [1, 3], [2, 4], [1, 3]],
-    show_output="a new graph with the same shape: [[2,4],[1,3],[2,4],[1,3]]",
-    why="The copy has four new nodes wired exactly like the original, and shares no node with it.",
+    expected=[[2, 3], [1, 4], [1, 4], [2, 3]],
+    show_output="a new graph with the same shape: [[2,3],[1,4],[1,4],[2,3]]",
+    why="The duplicate creates four fresh nodes wired identically to the original without sharing any node.",
     picture="""Picture copying a network of friends, where each person keeps a list of their friends. Visit the
     people one by one, making a new copy of each person the first time you meet them. Keep a
     register of *original → copy*: when you meet someone again you reuse their copy instead of
@@ -293,22 +295,20 @@ lesson(
     time=("O(V + E)", "Every node is copied once and every edge is followed once from each side."),
     space=("O(V)", "The map holds one entry per node, and the recursion can be V deep."),
     tests=[
-        ("node=G([[]])", [[]]),
-        ("node=G([])", []),
-        ("node=G([[2], [1]])", [[2], [1]]),
-        ("node=G([[2, 3], [1, 3], [1, 2]])", [[2, 3], [1, 3], [1, 2]]),
+        ("node=G([[2, 3, 4], [1], [1], [1]])", [[2, 3, 4], [1], [1], [1]]),
+        ("node=G([[2], [1, 3], [2]])", [[2], [1, 3], [2]]),
+        ("node=G([[2, 3, 4], [1, 3], [1, 2, 4], [1, 3]])", [[2, 3, 4], [1, 3], [1, 2, 4], [1, 3]]),
     ],
 )
 
 lesson(
     "max-area-of-island",
     pattern="Grid flood-fill (DFS) that returns a size",
-    statement="""You are given a grid of `1` (land) and `0` (water). An island is a group of land
-    cells connected horizontally or vertically. Return the **area** (number of cells) of the largest
-    island, or 0 if there is no land.""",
-    args="grid=[[1, 1, 0, 0, 0], [1, 0, 0, 1, 1], [0, 0, 1, 1, 0], [1, 0, 0, 0, 0]]",
-    expected=4,
-    why="The islands have 3, 4 and 1 cells; the largest covers 4.",
+    statement="""Inside a binary matrix of `1` (earth) and `0` (sea), orthogonal neighbors of `1` merge
+    into one landmass. Find the **cell count** of the biggest landmass, or `0` if none exists.""",
+    args="grid=[[1, 1, 0, 0, 1], [1, 0, 0, 1, 1], [0, 0, 1, 1, 1], [0, 1, 0, 0, 0]]",
+    expected=6,
+    why="The landmasses cover 3, 6 and 1 cells; the largest spans 6.",
     picture="""Picture the same map of land and sea, but now you want the biggest island. Each time you step
     onto land not visited yet, walk over its whole island, marking every cell as visited and
     counting it. A cell counts 1, plus whatever its four neighbours add. Keep the biggest count.""",
@@ -379,11 +379,9 @@ lesson(
     time=("O(rows × cols)", "Each cell is scanned once and each land cell is sunk exactly once."),
     space=("O(rows × cols)", "In the worst case (all land) the recursion is as deep as the number of cells."),
     tests=[
-        ("grid=[[0, 0, 0, 0]]", 0),
-        ("grid=[[1]]", 1),
-        ("grid=[[0,0,1,0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,1,1,1,0,0,0],[0,1,1,0,1,0,0,0,0,0,0,0,0],"
-         "[0,1,0,0,1,1,0,0,1,0,1,0,0],[0,1,0,0,1,1,0,0,1,1,1,0,0],[0,0,0,0,0,0,0,0,0,0,1,0,0],"
-         "[0,0,0,0,0,0,0,1,1,1,0,0,0],[0,0,0,0,0,0,0,1,1,0,0,0,0]]", 6),
+        ("grid=[[0, 0]]", 0),
+        ("grid=[[1, 1], [1, 1]]", 4),
+        ("grid=[[1, 0, 1, 1], [0, 0, 1, 0], [1, 1, 1, 0]]", 6),
     ],
 )
 
@@ -393,14 +391,13 @@ ATLANTIC = "#ff9f45"
 lesson(
     "pacific-atlantic-water-flow",
     pattern="Reverse DFS from both oceans",
-    statement="""`heights[r][c]` is the height of each cell of an island. The **Pacific** touches the
-    top and left edges, the **Atlantic** the bottom and right edges. Rain water flows from a cell
-    to a neighbour that is **equal or lower**. Return all cells from which water can reach
-    **both** oceans.""",
-    args="heights=[[4, 2, 3], [1, 5, 2], [3, 1, 1]]",
+    statement="""Matrix `heights[r][c]` stores elevation values across an island bordered above and
+    left by the **Pacific**, and below and right by the **Atlantic**. Rain runs onto adjacent
+    cells whose height is **at most equal**. List all coordinates able to drain into **both** oceans.""",
+    args="heights=[[3, 2, 4], [1, 6, 2], [5, 1, 1]]",
     expected=[[0, 2], [1, 1], [2, 0]],
     unordered=1,
-    why="The two corners touch both oceans directly, and the peak (5) drains up or left into the Pacific and down or right into the Atlantic.",
+    why="Both off-diagonal corners border two oceans directly, and the central peak (6) drains either way.",
     picture="""Picture pouring water *backwards*, uphill from each ocean. Start at every cell along the Pacific
     edges and spread to any neighbour that is at least as high: water could flow from there down to
     the Pacific. Do the same from the Atlantic edges. The cells reached from both oceans are the
@@ -480,23 +477,21 @@ lesson(
     time=("O(rows × cols)", "Each cell is visited at most once per ocean."),
     space=("O(rows × cols)", "Two sets of cells plus the recursion stack."),
     tests=[
-        ("heights=[[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],[5,1,1,2,4]]",
-         [[0, 4], [1, 3], [1, 4], [2, 2], [3, 0], [3, 1], [4, 0]]),
-        ("heights=[[1]]", [[0, 0]]),
-        ("heights=[[2, 1], [1, 2]]", [[0, 0], [0, 1], [1, 0], [1, 1]]),
+        ("heights=[[5]]", [[0, 0]]),
+        ("heights=[[3, 1], [1, 3]]", [[0, 0], [0, 1], [1, 0], [1, 1]]),
+        ("heights=[[1, 2, 3], [4, 5, 6], [7, 8, 9]]", [[0, 2], [1, 2], [2, 0], [2, 1], [2, 2]]),
     ],
 )
 
 lesson(
     "surrounded-regions",
     pattern="Flood-fill from the border, then flip the rest",
-    statement="""Given a board of `X` and `O`, **capture** every region of `O`s that is completely
-    surrounded by `X` (on all four sides) by flipping those `O`s to `X`. A region that touches the
-    border of the board can not be captured. Modify the board in place.""",
-    args='board=[["X","X","X","X"],["X","O","O","X"],["X","X","O","X"],["X","O","X","X"]]',
+    statement="""A 2D grid holds `X` and `O` markers. **Flip** every `O` cluster enclosed entirely by
+    `X` cells into `X`, sparing any cluster linked to an edge square; mutate `board` in place.""",
+    args='board=[["X","X","X","X"],["X","O","X","X"],["X","O","O","X"],["X","X","X","O"]]',
     result="board",
-    expected=[["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "O", "X", "X"]],
-    why="The three O's in the middle are enclosed and get flipped. The O in the bottom row touches the border, so it survives.",
+    expected=[["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "X", "X", "O"]],
+    why="The three interior O's are boxed in and flipped; the bottom-right O sits on the edge and remains.",
     picture="""Picture each region of `O`s as a puddle on the board. A puddle that touches the edge can drain
     away, so it is safe; a puddle with no way to the edge gets filled in with `X`. So first walk
     inward from every `O` on the edge and mark its whole safe puddle with `E`. Then sweep the board:
@@ -586,11 +581,12 @@ lesson(
     time=("O(rows × cols)", "Each cell is visited a constant number of times."),
     space=("O(rows × cols)", "Recursion depth in the worst case (a board full of connected O's)."),
     tests=[
-        ('board=[["X"]]', [["X"]]),
-        ('board=[["O","O"],["O","O"]]', [["O", "O"], ["O", "O"]]),
-        ('board=[["X","X","X"],["X","O","X"],["X","X","X"]]', [["X", "X", "X"], ["X", "X", "X"], ["X", "X", "X"]]),
-        ('board=[["X","O","X","X"],["X","O","O","X"],["X","X","X","X"],["X","O","O","X"],["X","X","X","X"]]',
-         [["X", "O", "X", "X"], ["X", "O", "O", "X"], ["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "X", "X", "X"]]),
+        ('board=[["O"]]', [["O"]]),
+        ('board=[["X","X"],["X","X"]]', [["X", "X"], ["X", "X"]]),
+        ('board=[["X","X","X","X"],["X","O","O","X"],["X","X","X","X"]]',
+         [["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "X", "X", "X"]]),
+        ('board=[["O","X","X"],["X","O","X"],["X","X","X"]]',
+         [["O", "X", "X"], ["X", "X", "X"], ["X", "X", "X"]]),
     ],
 )
 
@@ -600,12 +596,12 @@ ROTTEN = "#8a5a44"
 lesson(
     "rotting-oranges",
     pattern="Multi-source BFS, one level per minute",
-    statement="""In a grid, `0` is an empty cell, `1` a fresh orange and `2` a rotten orange. Every
-    minute, each fresh orange that is next to (up, down, left, right) a rotten one becomes rotten.
-    Return the number of minutes until no fresh orange is left, or `-1` if that never happens.""",
-    args="grid=[[2, 1, 1], [1, 1, 0], [0, 1, 1]]",
+    statement="""Cells in `grid` contain `0` (empty space), `1` (fresh fruit), or `2` (spoiled fruit).
+    Each passing minute spoils every fresh fruit orthogonally adjacent to a spoiled one. Count total
+    minutes until zero fresh fruit remains, or `-1` when unreachable fresh fruit survives.""",
+    args="grid=[[1, 1, 2], [0, 1, 1], [1, 1, 0]]",
     expected=4,
-    why="The rot spreads one step per minute; the orange in the bottom-right corner is 4 steps away from the rotten one.",
+    why="Spoilage steps outward one cell per minute, reaching the bottom-left fresh orange in 4 minutes.",
     picture="""Picture rot spreading through a crate of oranges, minute by minute. Every rotten orange spoils
     its fresh neighbours (up, down, left, right) in the next minute, and they spoil theirs the
     minute after, like ripples on a pond. A queue holds the oranges that rotted most recently, one
@@ -694,19 +690,20 @@ lesson(
     time=("O(rows × cols)", "Each cell enters the queue at most once."),
     space=("O(rows × cols)", "The queue can hold a large part of the grid."),
     tests=[
-        ("grid=[[2, 1, 1], [0, 1, 1], [1, 0, 1]]", -1),
-        ("grid=[[0, 2]]", 0),
-        ("grid=[[1]]", -1),
-        ("grid=[[2, 2], [1, 1], [0, 0], [2, 0]]", 1),
+        ("grid=[[2, 1, 0], [1, 1, 0], [0, 0, 1]]", -1),
+        ("grid=[[0, 0, 2]]", 0),
+        ("grid=[[0]]", 0),
+        ("grid=[[1, 0, 1]]", -1),
+        ("grid=[[2, 1], [1, 1]]", 2),
     ],
 )
 
 lesson(
     "walls-and-gates",
     pattern="Multi-source BFS from every gate",
-    statement="""A grid `rooms` contains `-1` (a wall), `0` (a gate) and `2147483647` (INF, an empty
-    room). Fill each empty room with the number of steps to its **nearest gate**. Rooms that cannot
-    reach a gate stay INF. Modify the grid in place.""",
+    statement="""Each square of `rooms` holds `-1` (obstacle), `0` (exit gate), or `2147483647` (INF,
+    open space). Replace every open space in place with the shortest step distance to any exit gate,
+    leaving blocked spaces at INF.""",
     code="""
     class Solution:
         def wallsAndGates(self, rooms: List[List[int]]) -> None:
@@ -727,12 +724,12 @@ lesson(
                         rooms[nr][nc] = rooms[row][col] + 1
                         queue.append((nr, nc))
     """,
-    args="rooms=[[2147483647, -1, 0, 2147483647], [2147483647, 2147483647, 2147483647, -1], "
-         "[2147483647, -1, 2147483647, -1], [0, -1, 2147483647, 2147483647]]",
-    show_input="rooms = [[INF,-1,0,INF],[INF,INF,INF,-1],[INF,-1,INF,-1],[0,-1,INF,INF]]",
+    args="rooms=[[0, -1, 2147483647, 2147483647], [2147483647, 2147483647, 2147483647, 2147483647], "
+         "[2147483647, -1, 2147483647, -1], [2147483647, 2147483647, 0, 2147483647]]",
+    show_input="rooms = [[0,-1,INF,INF],[INF,INF,INF,INF],[INF,-1,INF,-1],[INF,INF,0,INF]]",
     result="rooms",
-    expected=[[3, -1, 0, 1], [2, 2, 1, -1], [1, -1, 2, -1], [0, -1, 3, 4]],
-    why="Every room now holds its distance to the closer of the two gates.",
+    expected=[[0, -1, 3, 4], [1, 2, 2, 3], [2, -1, 1, -1], [2, 1, 0, 1]],
+    why="Every open space holds steps to the nearer of gates (0,0) and (3,2).",
     picture="""Picture every gate sending out a wave at the same moment, one room per step. Each empty room is
     reached first by the wave of its nearest gate, and that wave writes down how many steps it took.
     A queue keeps the waves in step, so rooms closer to a gate are always reached before rooms
@@ -796,22 +793,22 @@ lesson(
     time=("O(rows × cols)", "Every cell enters the queue at most once."),
     space=("O(rows × cols)", "The queue can hold a large part of the grid."),
     tests=[
-        ("rooms=[[-1]]", [[-1]]),
-        ("rooms=[[2147483647]]", [[2147483647]]),
-        ("rooms=[[0, 2147483647, -1, 2147483647]]", [[0, 1, -1, 2147483647]]),
-        ("rooms=[[0, 2147483647, 2147483647, 0]]", [[0, 1, 1, 0]]),
+        ("rooms=[[0]]", [[0]]),
+        ("rooms=[[-1, 2147483647]]", [[-1, 2147483647]]),
+        ("rooms=[[2147483647, 0, -1, 2147483647]]", [[1, 0, -1, 2147483647]]),
+        ("rooms=[[0, 2147483647, 2147483647, 2147483647, 0]]", [[0, 1, 2, 1, 0]]),
     ],
 )
 
 lesson(
     "course-schedule-ii",
     pattern="Topological sort (Kahn's algorithm)",
-    statement="""There are `numCourses` courses labelled `0 … numCourses − 1`. A pair `[a, b]` in
-    `prerequisites` means course `b` must be taken **before** course `a`. Return an order in which
-    all courses can be taken, or an empty list if that is impossible.""",
-    args="numCourses=4, prerequisites=[[1, 0], [2, 0], [3, 1], [3, 2]]",
-    expected=[0, 1, 2, 3],
-    why="Course 0 unlocks 1 and 2, and both of them are needed for 3. ([0, 2, 1, 3] would be accepted as well.)",
+    statement="""Given `numCourses` classes numbered `0 … numCourses − 1`, each pair `[a, b]` inside
+    `prerequisites` requires taking `b` **prior to** `a`. Produce a valid sequence covering every
+    class, or `[]` when cycles block completion.""",
+    args="numCourses=4, prerequisites=[[2, 0], [1, 0], [3, 2], [3, 1]]",
+    expected=[0, 2, 1, 3],
+    why="Class 0 unlocks 2 and 1, which together unlock 3.",
     picture="""Picture the same list of courses as in Course Schedule, but now you also write down the order
     you take them in. Start with every course that needs nothing first. Each course you take crosses
     one item off the waiting list of every course that depends on it, and a course whose list is
@@ -888,28 +885,28 @@ lesson(
     time=("O(V + E)", "Every course is queued once and every prerequisite arrow is followed once."),
     space=("O(V + E)", "The adjacency list stores all arrows; in-degrees, queue and order store up to V courses."),
     tests=[
-        ("numCourses=2, prerequisites=[[1, 0]]", [0, 1]),
-        ("numCourses=2, prerequisites=[[1, 0], [0, 1]]", []),
-        ("numCourses=1, prerequisites=[]", [0]),
-        ("numCourses=3, prerequisites=[[0, 1], [1, 2], [2, 0]]", []),
+        ("numCourses=3, prerequisites=[[1, 0], [2, 1]]", [0, 1, 2]),
+        ("numCourses=3, prerequisites=[[0, 1], [1, 0]]", []),
+        ("numCourses=2, prerequisites=[]", [0, 1]),
+        ("numCourses=4, prerequisites=[[1, 0], [2, 1], [3, 2], [0, 3]]", []),
     ],
 )
 
 lesson(
     "redundant-connection",
     pattern="Union-Find (disjoint sets)",
-    statement="""A tree with `n` nodes (labelled `1 … n`) had **one extra edge** added to it. You are
-    given all `n` edges. Return the edge that can be removed so that the rest is a tree again; if
-    there are several candidates, return the one that appears **last** in the input.""",
+    statement="""An undirected tree on vertices `1 … n` gained **one surplus edge**, leaving `n` total
+    `edges`. Identify the edge whose removal restores a tree, choosing the **latest** matching edge
+    from `edges` if multiple work.""",
     pre="""
     def _root(parent, x):
         while parent[x] != x:
             x = parent[x]
         return x
     """,
-    args="edges=[[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]]",
-    expected=[1, 4],
-    why="1–2, 2–3 and 3–4 already connect node 1 with node 4, so the edge 1–4 closes a cycle.",
+    args="edges=[[1, 3], [3, 4], [2, 4], [1, 2], [2, 5]]",
+    expected=[1, 2],
+    why="1–3, 3–4 and 2–4 already link vertex 1 to vertex 2, so [1, 2] creates a loop.",
     picture="""Picture joining islands with bridges, one bridge at a time, while keeping track of which islands
     are already connected. Every connected group has one leader. Before building a bridge, ask both
     of its ends who their leader is. The same leader means the two islands are already connected, so
@@ -984,21 +981,20 @@ lesson(
                         "in practice almost constant. (Adding union by rank brings the total down to O(n · α(n)).)"),
     space=("O(n)", "The parent array."),
     tests=[
-        ("edges=[[1, 2], [1, 3], [2, 3]]", [2, 3]),
-        ("edges=[[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]]", [1, 4]),
-        ("edges=[[1, 2], [2, 3], [1, 3], [3, 4]]", [1, 3]),
+        ("edges=[[2, 3], [1, 2], [1, 3]]", [1, 3]),
+        ("edges=[[1, 2], [2, 3], [3, 4], [2, 4], [1, 5]]", [2, 4]),
+        ("edges=[[1, 4], [1, 2], [2, 3], [3, 4]]", [3, 4]),
     ],
 )
 
 lesson(
     "number-of-connected-components-in-an-undirected-graph",
     pattern="DFS from every unvisited node",
-    statement="""There are `n` nodes labelled `0 … n − 1` and a list of undirected `edges`. Return
-    the number of **connected components** (groups of nodes that are linked to each other,
-    directly or through other nodes).""",
-    args="n=5, edges=[[0, 1], [1, 2], [3, 4]]",
+    statement="""Given `n` vertices `0 … n − 1` and undirected `edges`, count how many **isolated
+    clusters** (connected components of mutually reachable vertices) exist.""",
+    args="n=5, edges=[[0, 2], [2, 4], [1, 3]]",
     expected=2,
-    why="Nodes 0, 1, 2 form one group and nodes 3, 4 another.",
+    why="Vertices 0, 2, 4 share one cluster and 1, 3 share another.",
     picture="""Picture people and the friendships between them. A *component* is a group of people linked by
     friendships, directly or through others. Go through the people one by one. Whenever you meet
     someone not visited yet, they start a new group: count it, then visit everyone reachable from
@@ -1059,21 +1055,21 @@ lesson(
     time=("O(V + E)", "Every node is visited once and every edge is looked at from both ends."),
     space=("O(V + E)", "The adjacency list, the visited set and the recursion stack."),
     tests=[
-        ("n=5, edges=[[0, 1], [1, 2], [2, 3], [3, 4]]", 1),
-        ("n=4, edges=[]", 4),
-        ("n=1, edges=[]", 1),
-        ("n=6, edges=[[0, 1], [2, 3], [4, 5], [1, 2]]", 2),
+        ("n=4, edges=[[0, 1], [1, 2], [2, 3]]", 1),
+        ("n=5, edges=[]", 5),
+        ("n=2, edges=[]", 2),
+        ("n=6, edges=[[0, 1], [1, 2], [3, 4]]", 3),
     ],
 )
 
 lesson(
     "graph-valid-tree",
     pattern="Tree = connected + exactly n − 1 edges",
-    statement="""There are `n` nodes labelled `0 … n − 1` and a list of undirected `edges`. Return
-    `True` if these edges form a valid **tree**: all nodes connected, and no cycle.""",
-    args="n=5, edges=[[0, 1], [0, 2], [0, 3], [1, 4]]",
+    statement="""With `n` vertices `0 … n − 1` and undirected `edges`, verify whether they form a single
+    **tree** (every vertex connected and zero cycles).""",
+    args="n=5, edges=[[0, 1], [1, 2], [1, 3], [3, 4]]",
     expected=True,
-    why="4 edges for 5 nodes, every node can be reached from node 0, and there is no cycle.",
+    why="4 edges join all 5 vertices from 0 without any cycle.",
     picture="""Picture towns joined by roads. They form a *tree* when every town can be reached and there is no
     loop. Two facts decide it. A tree with `n` towns has exactly `n − 1` roads, so any other count
     fails at once. With exactly `n − 1` roads, the towns form a tree as long as a walk from town 0
@@ -1154,20 +1150,20 @@ lesson(
     time=("O(V + E)", "Every node and edge is handled a constant number of times."),
     space=("O(V + E)", "Adjacency list, visited set and recursion stack."),
     tests=[
-        ("n=5, edges=[[0, 1], [1, 2], [2, 3], [1, 3], [1, 4]]", False),
-        ("n=4, edges=[[0, 1], [2, 3]]", False),
-        ("n=1, edges=[]", True),
-        ("n=4, edges=[[0, 1], [2, 3], [1, 2]]", True),
-        ("n=5, edges=[[0, 1], [1, 2], [2, 0], [3, 4]]", False),
+        ("n=5, edges=[[0, 2], [2, 3], [3, 4], [2, 4], [0, 1]]", False),
+        ("n=5, edges=[[0, 1], [2, 3]]", False),
+        ("n=2, edges=[[0, 1]]", True),
+        ("n=3, edges=[[0, 1], [1, 2]]", True),
+        ("n=4, edges=[[0, 1], [1, 2], [2, 0], [3, 3]]", False),
     ],
 )
 
 lesson(
     "word-ladder",
     pattern="BFS over words that differ by one letter",
-    statement="""A *ladder* from `beginWord` to `endWord` changes **one letter at a time**, and every
-    intermediate word must be in `wordList`. Return the number of words in the **shortest** ladder
-    (counting both ends), or 0 if no ladder exists.""",
+    statement="""Transform `beginWord` into `endWord` by swapping **a single letter per step**, picking
+    every step word from `wordList`. Compute the word count of a **minimum-length** sequence
+    (including start and end), or `0` if unreachable.""",
     pre="""
     def _links(words):
         out = []
@@ -1177,9 +1173,9 @@ lesson(
                     out.append((a, b))
         return out
     """,
-    args='beginWord="hit", endWord="cog", wordList=["hot", "dot", "dog", "lot", "log", "cog"]',
-    expected=5,
-    why="hit → hot → dot → dog → cog is a shortest ladder: 5 words.",
+    args='beginWord="cat", endWord="dog", wordList=["cot", "dat", "dot", "cog", "cag", "dog"]',
+    expected=4,
+    why="cat → cot → dot → dog reaches the target in 4 words.",
     picture="""Picture a word game in which you change one letter at a time and every step must be a real word,
     for example `hit` → `hot` → `dot` → `dog` → `cog`. Explore like ripples on a pond: first every
     word one change away, then every word two changes away, and so on. The first time a ripple
@@ -1194,8 +1190,8 @@ lesson(
         Graph("[beginWord] + [w for w in wordList if w != beginWord]",
               edges="_links([beginWord] + [w for w in wordList if w != beginWord])",
               title="words  (a line joins words that differ by one letter; the number is the ladder length)",
-              pos={"hit": (-4.5, 0), "hot": (-2.25, 0), "dot": (0, 1.3), "lot": (0, -1.3),
-                   "dog": (2.25, 1.3), "log": (2.25, -1.3), "cog": (4.5, 0)},
+              pos={"cat": (-4.5, 0), "cot": (-2.25, 1.3), "dat": (-2.25, -1.3), "cag": (0, -1.3),
+                   "dot": (0, 1.3), "cog": (2.25, 0), "dog": (4.5, 0)},
               badges="lvl",
               tones={"seen": "list(visited) + [beginWord]", "mark": "[w for w, _ in queue]", "cur": "word"}),
         Queue("queue", title="queue  (word, ladder length)"),
@@ -1267,10 +1263,10 @@ lesson(
                        "each candidate word costs O(L)."),
     space=("O(N · L)", "The word set, the visited set and the queue."),
     tests=[
-        ('beginWord="hit", endWord="cog", wordList=["hot", "dot", "dog", "lot", "log"]', 0),
-        ('beginWord="a", endWord="c", wordList=["a", "b", "c"]', 2),
-        ('beginWord="hot", endWord="dog", wordList=["hot", "dog"]', 0),
-        ('beginWord="lost", endWord="cost", wordList=["most", "fist", "lost", "cost", "fish"]', 2),
+        ('beginWord="cat", endWord="dog", wordList=["cot", "dat", "dot", "cog"]', 0),
+        ('beginWord="m", endWord="n", wordList=["m", "n"]', 2),
+        ('beginWord="pen", endWord="ink", wordList=["pen", "ink"]', 0),
+        ('beginWord="cold", endWord="cord", wordList=["warm", "card", "cord", "cold"]', 2),
     ],
 )
 
