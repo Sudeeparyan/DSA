@@ -5,12 +5,11 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "valid-parentheses",
     pattern="Stack of unclosed brackets",
-    statement="""Given a string made only of the characters `( ) [ ] { }`, decide whether it is
-    valid: every opening bracket must be closed by the **same type** of bracket, and brackets
-    must be closed in the correct order.""",
-    args="s='([]{})'",
+    statement="""A string contains only bracket symbols `( ) [ ] { }`. Check if it balances cleanly:
+    each opening symbol requires a matching closing symbol in proper nested order.""",
+    args="s='{[()]}'",
     expected=True,
-    why="Every bracket is closed by its own kind, innermost first.",
+    why="Innermost () closes first, then [], then outer {}.",
     picture="""Picture stacking plates. Each opening bracket is a plate put on top of the pile. A closing
     bracket may only take the **top** plate, and only if it is its partner: `)` takes `(`, `]` takes
     `[`. If the top plate is the wrong kind, or there is no plate at all, the string is broken. At
@@ -78,17 +77,18 @@ lesson(
     },
     time=("O(n)", "Each character is pushed and popped at most once."),
     space=("O(n)", "A string of only opening brackets puts every character on the stack."),
-    tests=[("s='()[]{}'", True), ("s='(]'", False), ("s='(['", False), ("s=']'", False)],
+    tests=[("s='{}()[]'", True), ("s='[}'", False), ("s='(('", False), ("s='}'", False), ("s='(([]))'", True),
+           ("s=''", True)],
 )
 
 lesson(
     "min-stack",
     pattern="Second stack that tracks the minimum",
-    statement="""Design a stack that supports `push`, `pop`, `top`, and `getMin` — where `getMin`
-    returns the smallest value currently in the stack — with **every operation in O(1) time**.""",
-    ops=["MinStack()", "push(5)", "push(3)", "push(7)", "getMin()", "pop()", "pop()", "getMin()", "top()"],
-    expected=[None, None, None, None, 3, None, None, 5, 5],
-    why="After popping 7 and 3 only 5 is left, so it is both the top and the minimum.",
+    statement="""Build a stack structure offering `push`, `pop`, `top`, and `getMin` (returning the
+    lowest stored element right now), with **O(1) time per call**.""",
+    ops=["MinStack()", "push(6)", "push(2)", "push(8)", "getMin()", "pop()", "pop()", "getMin()", "top()"],
+    expected=[None, None, None, None, 2, None, None, 6, 6],
+    why="After removing 8 and 2 only 6 remains, so 6 is both the top element and minimum.",
     picture="""Picture a stack of plates with a second, smaller pile of sticky notes beside it. The top note
     always says *the smallest value on the plates right now*. When a plate goes on that is as small
     as the current minimum or smaller, a new note goes on top of the notes. When the plate holding
@@ -170,20 +170,22 @@ lesson(
     time=("O(1)", "Every operation only touches the tops of the two stacks."),
     space=("O(n)", "In the worst case (values pushed in decreasing order) both stacks hold n values."),
     tests=[
-        (["MinStack()", "push(-2)", "push(0)", "push(-3)", "getMin()", "pop()", "top()", "getMin()"],
-         [None, None, None, None, -3, None, 0, -2]),
+        (["MinStack()", "push(-4)", "push(1)", "push(-6)", "getMin()", "pop()", "top()", "getMin()"],
+         [None, None, None, None, -6, None, 1, -4]),
+        (["MinStack()", "push(3)", "push(3)", "getMin()", "pop()", "getMin()", "push(-5)", "getMin()"],
+         [None, None, None, 3, None, 3, None, -5]),
     ],
 )
 
 lesson(
     "evaluate-reverse-polish-notation",
     pattern="Stack of operands",
-    statement="""Evaluate an arithmetic expression written in **Reverse Polish Notation**, where
-    each operator comes *after* its two operands (`3 4 +` means 3 + 4). The operators are
-    `+ - * /`, and division truncates toward zero.""",
-    args="tokens=['4', '13', '5', '/', '+']",
-    expected=6,
-    why="13 / 5 = 2 (truncated), then 4 + 2 = 6.",
+    statement="""Compute the value of a postfix **Reverse Polish Notation** token sequence, where
+    every operator follows its pair of numbers (`5 2 +` gives 5 + 2). Supported operations are
+    `+ - * /`, with division rounding toward zero.""",
+    args="tokens=['5', '14', '3', '/', '+']",
+    expected=9,
+    why="14 / 3 = 4 (truncated toward zero), then 5 + 4 = 9.",
     picture="""Picture a pile of number cards. Read the tokens from left to right. A number goes on top of the
     pile. An operator such as `+` takes the top two cards, combines them, and puts the result back
     on top as a new card. Because an operator always comes right after its two numbers, the cards it
@@ -250,19 +252,23 @@ lesson(
     },
     time=("O(n)", "Each token is handled once with O(1) stack work."),
     space=("O(n)", "The stack can hold up to about half of the tokens."),
-    tests=[("tokens=['2', '1', '+', '3', '*']", 9),
-           ("tokens=['10','6','9','3','+','-11','*','/','*','17','+','5','+']", 22),
-           ("tokens=['3', '-4', '-']", 7)],
+    tests=[("tokens=['6', '2', '-', '4', '*']", 16),
+           ("tokens=['8', '-3', '/', '5', '+']", 3),
+           ("tokens=['7']", 7),
+           ("tokens=['9', '2', '3', '*', '-', '-5', '+']", -2)],
 )
 
 lesson(
     "generate-parentheses",
     pattern="Backtracking with open / close counts",
-    statement="""Given `n` pairs of parentheses, generate **every** well-formed combination. For
-    n = 3 there are five, such as `((()))` and `()(())`.""",
-    args="n=3",
-    expected=["((()))", "(()())", "(())()", "()(())", "()()()"],
-    why="These are the only 5 ways to arrange three ( and three ) so that every ) closes an earlier (.",
+    statement="""For a count `n` of bracket pairs, produce **all** balanced strings containing `n`
+    openings and `n` closings, like `(())` and `()()` for n = 2.""",
+    args="n=4",
+    expected=[
+        "(((())))", "((()()))", "((())())", "((()))()", "(()(()))", "(()()())", "(()())()",
+        "(())(())", "(())()()", "()((()))", "()(()())", "()(())()", "()()(())", "()()()()",
+    ],
+    why="These are all 14 legal strings of four ( and four ) where every ) matches an earlier (.",
     picture="""Picture writing the string one bracket at a time, following two rules: you may write `(` while
     you have used fewer than `n` of them, and you may write `)` only while some `(` is still waiting
     to be closed. Wherever both moves are allowed, try one, finish that string, then come back and
@@ -318,18 +324,18 @@ lesson(
     },
     time=("O(4ⁿ / √n)", "There are about 4ⁿ / (n · √n) valid strings (the Catalan numbers), and each one takes O(n) to build."),
     space=("O(n)", "The recursion is 2n deep (not counting the output list)."),
-    tests=[("n=1", ["()"]), ("n=2", ["(())", "()()"])],
+    tests=[("n=0", [""])],
 )
 
 lesson(
     "daily-temperatures",
     pattern="Monotonic stack",
-    statement="""Given the daily `temperatures`, return a list where `answer[i]` is the number of
-    days you have to wait after day `i` for a **warmer** temperature. Use 0 if no warmer day
-    ever comes.""",
-    args="temperatures=[73, 74, 75, 71, 69, 72, 76, 73]",
-    expected=[1, 1, 4, 2, 1, 1, 0, 0],
-    why="For example day 2 (75°) waits 4 days for day 6 (76°); days 6 and 7 never see a warmer day.",
+    statement="""From an array of daily `temperatures`, build an output list counting for each day
+    `i` how many days follow until a **strictly higher** temperature appears, or 0 when none
+    follows.""",
+    args="temperatures=[68, 71, 70, 66, 67, 72, 65]",
+    expected=[1, 4, 3, 1, 1, 0, 0],
+    why="Day 1 (71°) waits 4 days for day 5 (72°); days 5 and 6 never see a warmer reading.",
     picture="""Picture walking backwards through the calendar, from the last day to the first, carrying a stack
     of later days that might be someone's next warmer day. Before answering for today, throw away
     every day on the stack that is not warmer than today: today is closer *and* at least as warm, so
@@ -396,19 +402,19 @@ lesson(
     },
     time=("O(n)", "Each day is pushed once and popped at most once."),
     space=("O(n)", "When every day is colder than the next one (temperatures rising from left to right), nothing is ever popped and the stack ends up holding every day."),
-    tests=[("temperatures=[30, 40, 50, 60]", [1, 1, 1, 0]), ("temperatures=[30, 60, 90]", [1, 1, 0]),
-           ("temperatures=[90, 80, 70]", [0, 0, 0])],
+    tests=[("temperatures=[50, 55, 62, 70]", [1, 1, 1, 0]), ("temperatures=[80, 75, 75, 70]", [0, 0, 0, 0]),
+           ("temperatures=[60]", [0]), ("temperatures=[40, 35, 45, 30, 50]", [2, 1, 2, 1, 0])],
 )
 
 lesson(
     "car-fleet",
     pattern="Sort by position, compare arrival times",
-    statement="""Cars drive along a one-lane road toward `target`. Car `i` starts at `position[i]`
-    with `speed[i]`. A car cannot overtake: when it catches a slower car it slows down and they
-    continue together as one **fleet**. Return how many fleets arrive at the target.""",
-    args="target=12, position=[10, 8, 0, 5, 3], speed=[2, 4, 1, 1, 3]",
+    statement="""Vehicles travel down a single-lane highway ending at `target`, each beginning at
+    `position[i]` moving at `speed[i]`. No passing is allowed: catching a slower vehicle merges
+    them into one shared **fleet** at the slower pace. Count how many distinct fleets finish at target.""",
+    args="target=15, position=[12, 9, 2, 6, 4], speed=[3, 6, 1, 3, 4]",
     expected=3,
-    why="The cars at 10 and 8 arrive together, the cars at 5 and 3 merge, and the car at 0 arrives alone.",
+    why="Cars at 12 and 9 merge at 1.0, cars at 6 and 4 merge by 3.0, and the car at 2 finishes alone.",
     picture="""Picture cars on a one-lane road where nobody can overtake. Look at them starting with the car
     closest to the finish, and work out when each would arrive if the road were empty. A car that
     would arrive no later than the group in front catches up and gets stuck behind it, joining that
@@ -481,18 +487,18 @@ lesson(
     },
     time=("O(n log n)", "Sorting the cars dominates; the scan afterwards is O(n)."),
     space=("O(n)", "The sorted list of cars."),
-    tests=[("target=10, position=[3], speed=[3]", 1), ("target=100, position=[0, 2, 4], speed=[4, 2, 1]", 1),
-           ("target=10, position=[6, 8], speed=[3, 2]", 2)],
+    tests=[("target=20, position=[5], speed=[2]", 1), ("target=50, position=[10, 20, 30], speed=[5, 3, 2]", 1),
+           ("target=20, position=[4, 10, 14], speed=[2, 5, 3]", 2), ("target=12, position=[], speed=[]", 0)],
 )
 
 lesson(
     "largest-rectangle-in-histogram",
     pattern="Monotonic increasing stack",
-    statement="""`heights[i]` is the height of a bar of width 1 in a histogram. Return the area of
-    the largest rectangle that fits entirely inside the bars.""",
-    args="heights=[2, 1, 5, 6, 2, 3]",
-    expected=10,
-    why="The bars of height 5 and 6 share a rectangle of height 5 and width 2: area 10.",
+    statement="""Each entry in `heights` gives the height of a unit-width column inside a bar chart.
+    Find the maximum area of any axis-aligned rectangle contained completely within the bars.""",
+    args="heights=[4, 1, 6, 7, 2, 3]",
+    expected=12,
+    why="Columns of height 6 and 7 hold a rectangle of height 6 and width 2, giving area 12.",
     picture="""Picture each bar trying to be the height of a rectangle that stretches sideways until it bumps
     into a shorter bar. Walk from left to right with a stack of bars that are still stretching to
     the right. When a shorter bar arrives, every taller bar on the stack is blocked: its rectangle
@@ -590,7 +596,8 @@ lesson(
     },
     time=("O(n)", "Each bar is pushed once and popped once."),
     space=("O(n)", "The stack holds every bar when the heights keep increasing."),
-    tests=[("heights=[2, 4]", 4), ("heights=[1]", 1), ("heights=[2, 1, 2]", 3), ("heights=[6, 5, 4, 3]", 12)],
+    tests=[("heights=[3, 5]", 6), ("heights=[4]", 4), ("heights=[3, 1, 3]", 3),
+           ("heights=[7, 6, 5, 4]", 16), ("heights=[0, 5, 0]", 5)],
 )
 
 # end of c04_stack

@@ -5,13 +5,13 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "implement-trie-prefix-tree",
     pattern="Tree of letters with end-of-word marks",
-    statement="""Implement a **trie** (prefix tree) with three operations: `insert(word)` stores a
-    word, `search(word)` says whether that exact word was stored, and `startsWith(prefix)` says
-    whether any stored word begins with the prefix.""",
-    ops=["Trie()", "insert('cat')", "insert('car')", "search('car')", "search('ca')", "search('cab')",
-         "startsWith('ca')"],
+    statement="""Build a **trie** (prefix tree) supporting three methods: `insert(word)` saves a word,
+    `search(word)` checks if that full word was saved, and `startsWith(prefix)` checks if any
+    saved word opens with those letters.""",
+    ops=["Trie()", "insert('pen')", "insert('pet')", "search('pet')", "search('pe')", "search('peg')",
+         "startsWith('pe')"],
     expected=[None, None, None, True, False, False, True],
-    why="'car' was inserted. 'ca' is only the beginning of stored words, and 'cab' leaves the tree at b.",
+    why="'pet' was stored. 'pe' is only a shared beginning of stored words, and 'peg' has no g branch.",
     picture="""Picture a tree of letters that branches one letter at a time: from the start you can go to `a`,
     from `a` to `ap`, from `ap` to `app`. Words that begin the same way share their first branches.
     Storing a word walks down its letters, adds any branch that is missing, and puts a flag on the
@@ -86,17 +86,22 @@ lesson(
     time=("O(L) per operation", "Each operation follows one node per letter of the word (length L)."),
     space=("O(total letters)", "In the worst case every letter of every inserted word gets its own node."),
     tests=[
-        (["Trie()", "insert('apple')", "search('apple')", "search('app')", "startsWith('app')", "insert('app')",
-          "search('app')", "startsWith('b')"],
+        (["Trie()", "insert('dog')", "search('dog')", "search('do')", "startsWith('do')", "insert('do')",
+          "search('do')", "startsWith('c')"],
          [None, None, True, False, True, None, True, False]),
+        (["Trie()", "insert('a')", "insert('a')", "search('a')", "startsWith('a')", "search('ab')"],
+         [None, None, None, True, True, False]),
+        (["Trie()", "insert('star')", "insert('stay')", "search('star')", "search('sta')", "startsWith('sta')",
+          "search('stop')"],
+         [None, None, None, True, False, True, False]),
     ],
 )
 
 lesson(
     "design-add-and-search-words-data-structure",
     pattern="Trie + DFS for wildcards",
-    statement="""Design a dictionary with `addWord(word)` and `search(word)`. In `search` the pattern
-    may contain dots: each `.` matches **any single letter**.""",
+    statement="""Build a word store supporting `addWord(word)` and `search(word)`. Queries passed to
+    `search` may hold dots, where each `.` stands for **one arbitrary letter**.""",
     code="""
     class TrieNode:
         def __init__(self):
@@ -132,9 +137,9 @@ lesson(
 
             return dfs(0, self.root)
     """,
-    ops=["WordDictionary()", "addWord('bad')", "addWord('dad')", "search('pad')", "search('.ad')", "search('b..')"],
+    ops=["WordDictionary()", "addWord('hat')", "addWord('cat')", "search('mat')", "search('.at')", "search('h..')"],
     expected=[None, None, None, False, True, True],
-    why="'.ad' matches bad (and dad); 'b..' matches bad; nothing stored starts with p.",
+    why="'.at' fits hat (and cat); 'h..' fits hat; no saved word begins with m.",
     picture="""Picture the same letter tree as a plain trie, except that a search pattern may now contain a
     dot, meaning *any letter*. For an ordinary letter there is just one branch to follow. At a dot
     you have to try every branch in turn, and the search succeeds if any one of them leads to a
@@ -211,18 +216,20 @@ lesson(
     time=("O(L) to add, up to O(26ᴸ) to search", "Adding follows one branch per letter. Each dot in a search can fan out to every child, though real dictionaries cut that down quickly."),
     space=("O(total letters)", "The trie stores each distinct prefix once; the search recursion is at most L deep."),
     tests=[
-        (["WordDictionary()", "addWord('bad')", "addWord('dad')", "addWord('mad')", "search('pad')", "search('bad')",
-          "search('.ad')", "search('b..')", "search('b.')", "search('...')", "search('....')"],
+        (["WordDictionary()", "addWord('fox')", "addWord('box')", "addWord('fog')", "search('dog')", "search('fox')",
+          "search('.ox')", "search('f..')", "search('f.')", "search('...')", "search('....')"],
          [None, None, None, None, False, True, True, True, False, True, False]),
+        (["WordDictionary()", "addWord('x')", "addWord('x')", "search('.')", "search('x')", "search('y')",
+          "search('..')"],
+         [None, None, None, True, True, False, False]),
     ],
 )
 
 lesson(
     "word-search-ii",
     pattern="Trie + backtracking on a grid",
-    statement="""Given a grid of letters and a list of `words`, return every word that can be traced
-    on the grid by moving between horizontally or vertically neighbouring cells, using each cell
-    **at most once** per word.""",
+    statement="""You receive a 2D letter board and a target `words` list. Return all target words
+    formed along orthogonal step paths without visiting any board square **more than once** per word.""",
     code="""
     class TrieNode:
         def __init__(self):
@@ -262,10 +269,10 @@ lesson(
                     dfs(r, c, root)
             return found
     """,
-    args='board=[["o", "a", "n"], ["e", "t", "a"]], words=["oat", "eat", "tan"]',
-    expected=["oat", "tan"],
+    args='board=[["d", "o", "g"], ["r", "a", "t"]], words=["dog", "oar", "dot"]',
+    expected=["dog", "oar"],
     unordered=1,
-    why="o→a→t and t→a→n can be traced through neighbouring cells. For eat, no a is next to the e.",
+    why="d→o→g and o→a→r can be followed across adjacent squares. For dot, no t touches o.",
     picture="""Picture putting all the words into one letter tree first, so that words with the same beginning
     share branches. Then start a walk from every cell of the grid. Each step onto a neighbouring
     cell must also be a step down the letter tree. The moment the tree has no branch for the next
@@ -358,10 +365,11 @@ lesson(
     time=("O(m · n · 4ᴸ)", "A walk starts at each of the m · n cells and branches up to 4 ways for up to L letters; the trie cuts most branches early."),
     space=("O(total letters)", "The trie, plus a recursion depth of at most L."),
     tests=[
-        ('board=[["o","a","a","n"],["e","t","a","e"],["i","h","k","r"],["i","f","l","v"]], '
-         'words=["oath","pea","eat","rain"]', ["eat", "oath"]),
-        ('board=[["a","b"],["c","d"]], words=["abcb"]', []),
-        ('board=[["a"]], words=["a"]', ["a"]),
+        ('board=[["m","a","p","s"],["r","i","n","e"],["c","o","l","d"],["w","a","r","m"]], '
+         'words=["main","same","cold","warm"]', ["main", "cold", "warm"]),
+        ('board=[["x","y"],["z","w"]], words=["xyx"]', []),
+        ('board=[["z"]], words=["z"]', ["z"]),
+        ('board=[["k"]], words=["m"]', []),
     ],
 )
 

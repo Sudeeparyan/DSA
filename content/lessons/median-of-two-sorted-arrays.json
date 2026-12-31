@@ -7,32 +7,36 @@
  "difficulty": "Hard",
  "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
  "pattern": "Binary search on the partition",
- "statement": "Given two **sorted** arrays `nums1` and `nums2`, return the median of all their numbers together. The required running time is O(log(m + n)), so the arrays cannot simply be merged.",
+ "statement": "You receive two **ascending** lists `nums1` and `nums2`. Compute the overall median across their combined elements in O(log(m + n)) time without performing a full merge.",
  "example": {
-  "input": "nums1 = [1,3,8], nums2 = [2,5,9]",
-  "output": "4.0",
-  "why": "Together the numbers are 1, 2, 3, 5, 8, 9. The two middle ones are 3 and 5, and their average is 4."
+  "input": "nums1 = [2,4,10], nums2 = [3,6,12]",
+  "output": "5.0",
+  "why": "Combined the numbers are 2, 3, 4, 6, 10, 12. The middle pair is 4 and 6, averaging to 5."
  },
  "more": [
   {
-   "input": "nums1 = [1,3], nums2 = [2]",
-   "output": "2.0"
-  },
-  {
-   "input": "nums1 = [1,2], nums2 = [3,4]",
-   "output": "2.5"
-  },
-  {
-   "input": "nums1 = [], nums2 = [1]",
-   "output": "1.0"
-  },
-  {
-   "input": "nums1 = [2,5,9], nums2 = [1,3,8]",
+   "input": "nums1 = [2,5], nums2 = [4]",
    "output": "4.0"
   },
   {
-   "input": "nums1 = [4,5,6,7], nums2 = [1,2]",
-   "output": "4.5"
+   "input": "nums1 = [-5,-1], nums2 = [2,6]",
+   "output": "0.5"
+  },
+  {
+   "input": "nums1 = [], nums2 = [7]",
+   "output": "7.0"
+  },
+  {
+   "input": "nums1 = [3,7,11], nums2 = [1,5,9]",
+   "output": "6.0"
+  },
+  {
+   "input": "nums1 = [8,9,10,11], nums2 = [2,4]",
+   "output": "8.5"
+  },
+  {
+   "input": "nums1 = [5,5], nums2 = [5,5]",
+   "output": "5.0"
   }
  ],
  "picture": "Picture two sorted rows of numbers, and you want the middle of all of them together. Draw a cut across each row so that the numbers left of the two cuts make up exactly half of all the numbers. The cuts are right when every number left of either cut is no bigger than every number right of the other cut. Once the cut in the first row is chosen, the cut in the second is forced, so only one cut has to be found, by halving.",
@@ -72,16 +76,16 @@
   "spaceWhy": "A handful of numbers."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`nums1 = [1,3,8], nums2 = [2,5,9]`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"1"},{"v":"3"},{"v":"8"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"2"},{"v":"5"},{"v":"9"}]}]},
-  {"line":6,"text":"We cut **both** arrays so that the two left parts together hold half of all 6 numbers. If every left number is ≤ every right number, the median sits exactly at the cut.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"1"},{"v":"3"},{"v":"8"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"2"},{"v":"5"},{"v":"9"}]}]},
-  {"line":11,"text":"Try cutting `nums1` after 1 number. The left side needs 3 numbers in total, so `nums2` must be cut after 2.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"1","tone":"win"},{"v":"3"},{"v":"8"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"2","tone":"win"},{"v":"5","tone":"win"},{"v":"9"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"1"},{"k":"partition2","v":"2"}]}]},
-  {"line":17,"text":"Next to the cuts: `nums1` is split 1 | 3, and `nums2` is split 5 | 9.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"1","tone":"win"},{"v":"3"},{"v":"8"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"2","tone":"win"},{"v":"5","tone":"win"},{"v":"9"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"1"},{"k":"partition2","v":"2"},{"k":"maxLeft1","v":"1"},{"k":"minRight1","v":"3"},{"k":"maxLeft2","v":"5"},{"k":"minRight2","v":"9"}]}]},
-  {"line":19,"text":"5 > 3: `nums2`'s left part holds a number bigger than one on the right of `nums1`. The cut in `nums1` is too far **left**.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"1","tone":"win"},{"v":"3"},{"v":"8"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"2","tone":"win"},{"v":"5","tone":"win"},{"v":"9"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"1"},{"k":"partition2","v":"2"},{"k":"maxLeft1","v":"1"},{"k":"minRight1","v":"3"},{"k":"maxLeft2","v":"5"},{"k":"minRight2","v":"9"}]}]},
-  {"line":27,"text":"Move the cut in `nums1` to the right: `low` = 2.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"1","tone":"win"},{"v":"3"},{"v":"8"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"2","tone":"win"},{"v":"5","tone":"win"},{"v":"9"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"1"},{"k":"partition2","v":"2"},{"k":"maxLeft1","v":"1"},{"k":"minRight1","v":"3"},{"k":"maxLeft2","v":"5"},{"k":"minRight2","v":"9"}]}]},
-  {"line":11,"text":"Try cutting `nums1` after 2 numbers. The left side needs 3 numbers in total, so `nums2` must be cut after 1.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"1","tone":"win"},{"v":"3","tone":"win"},{"v":"8"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"2","tone":"win"},{"v":"5"},{"v":"9"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"2","changed":true},{"k":"partition2","v":"1","changed":true},{"k":"maxLeft1","v":"1"},{"k":"minRight1","v":"3"},{"k":"maxLeft2","v":"5"},{"k":"minRight2","v":"9"}]}]},
-  {"line":17,"text":"Next to the cuts: `nums1` is split 3 | 8, and `nums2` is split 2 | 5.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"1","tone":"win"},{"v":"3","tone":"win"},{"v":"8"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"2","tone":"win"},{"v":"5"},{"v":"9"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"2"},{"k":"partition2","v":"1"},{"k":"maxLeft1","v":"3","changed":true},{"k":"minRight1","v":"8","changed":true},{"k":"maxLeft2","v":"2","changed":true},{"k":"minRight2","v":"5","changed":true}]}]},
-  {"line":19,"text":"3 ≤ 5 and 2 ≤ 8: every left number is ≤ every right number. The cut is **correct**.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"1","tone":"win"},{"v":"3","tone":"win"},{"v":"8"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"2","tone":"win"},{"v":"5"},{"v":"9"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"2"},{"k":"partition2","v":"1"},{"k":"maxLeft1","v":"3"},{"k":"minRight1","v":"8"},{"k":"maxLeft2","v":"2"},{"k":"minRight2","v":"5"}]}]},
-  {"line":21,"text":"There are 6 numbers (even), so the median is the average of the two middle ones: the largest on the left, max(3, 2) = 3, and the smallest on the right, min(8, 5) = 5 → **4.0**.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"1","tone":"win"},{"v":"3","tone":"win"},{"v":"8"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"2","tone":"win"},{"v":"5"},{"v":"9"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"2"},{"k":"partition2","v":"1"},{"k":"maxLeft1","v":"3"},{"k":"minRight1","v":"8"},{"k":"maxLeft2","v":"2"},{"k":"minRight2","v":"5"}]}]},
-  {"line":21,"text":"Done — the answer is **`4.0`**. Together the numbers are 1, 2, 3, 5, 8, 9. The two middle ones are 3 and 5, and their average is 4.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"1","tone":"win"},{"v":"3","tone":"win"},{"v":"8"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"2","tone":"win"},{"v":"5"},{"v":"9"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"2"},{"k":"partition2","v":"1"},{"k":"maxLeft1","v":"3"},{"k":"minRight1","v":"8"},{"k":"maxLeft2","v":"2"},{"k":"minRight2","v":"5"}]}],"final":true}
+  {"line":2,"text":"Our example: **`nums1 = [2,4,10], nums2 = [3,6,12]`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"2"},{"v":"4"},{"v":"10"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"3"},{"v":"6"},{"v":"12"}]}]},
+  {"line":6,"text":"We cut **both** arrays so that the two left parts together hold half of all 6 numbers. If every left number is ≤ every right number, the median sits exactly at the cut.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"2"},{"v":"4"},{"v":"10"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"3"},{"v":"6"},{"v":"12"}]}]},
+  {"line":11,"text":"Try cutting `nums1` after 1 number. The left side needs 3 numbers in total, so `nums2` must be cut after 2.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"2","tone":"win"},{"v":"4"},{"v":"10"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"3","tone":"win"},{"v":"6","tone":"win"},{"v":"12"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"1"},{"k":"partition2","v":"2"}]}]},
+  {"line":17,"text":"Next to the cuts: `nums1` is split 2 | 4, and `nums2` is split 6 | 12.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"2","tone":"win"},{"v":"4"},{"v":"10"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"3","tone":"win"},{"v":"6","tone":"win"},{"v":"12"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"1"},{"k":"partition2","v":"2"},{"k":"maxLeft1","v":"2"},{"k":"minRight1","v":"4"},{"k":"maxLeft2","v":"6"},{"k":"minRight2","v":"12"}]}]},
+  {"line":19,"text":"6 > 4: `nums2`'s left part holds a number bigger than one on the right of `nums1`. The cut in `nums1` is too far **left**.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"2","tone":"win"},{"v":"4"},{"v":"10"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"3","tone":"win"},{"v":"6","tone":"win"},{"v":"12"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"1"},{"k":"partition2","v":"2"},{"k":"maxLeft1","v":"2"},{"k":"minRight1","v":"4"},{"k":"maxLeft2","v":"6"},{"k":"minRight2","v":"12"}]}]},
+  {"line":27,"text":"Move the cut in `nums1` to the right: `low` = 2.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"2","tone":"win"},{"v":"4"},{"v":"10"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"3","tone":"win"},{"v":"6","tone":"win"},{"v":"12"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"1"},{"k":"partition2","v":"2"},{"k":"maxLeft1","v":"2"},{"k":"minRight1","v":"4"},{"k":"maxLeft2","v":"6"},{"k":"minRight2","v":"12"}]}]},
+  {"line":11,"text":"Try cutting `nums1` after 2 numbers. The left side needs 3 numbers in total, so `nums2` must be cut after 1.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"2","tone":"win"},{"v":"4","tone":"win"},{"v":"10"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"3","tone":"win"},{"v":"6"},{"v":"12"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"2","changed":true},{"k":"partition2","v":"1","changed":true},{"k":"maxLeft1","v":"2"},{"k":"minRight1","v":"4"},{"k":"maxLeft2","v":"6"},{"k":"minRight2","v":"12"}]}]},
+  {"line":17,"text":"Next to the cuts: `nums1` is split 4 | 10, and `nums2` is split 3 | 6.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"2","tone":"win"},{"v":"4","tone":"win"},{"v":"10"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"3","tone":"win"},{"v":"6"},{"v":"12"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"2"},{"k":"partition2","v":"1"},{"k":"maxLeft1","v":"4","changed":true},{"k":"minRight1","v":"10","changed":true},{"k":"maxLeft2","v":"3","changed":true},{"k":"minRight2","v":"6","changed":true}]}]},
+  {"line":19,"text":"4 ≤ 6 and 3 ≤ 10: every left number is ≤ every right number. The cut is **correct**.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"2","tone":"win"},{"v":"4","tone":"win"},{"v":"10"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"3","tone":"win"},{"v":"6"},{"v":"12"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"2"},{"k":"partition2","v":"1"},{"k":"maxLeft1","v":"4"},{"k":"minRight1","v":"10"},{"k":"maxLeft2","v":"3"},{"k":"minRight2","v":"6"}]}]},
+  {"line":21,"text":"There are 6 numbers (even), so the median is the average of the two middle ones: the largest on the left, max(4, 3) = 4, and the smallest on the right, min(10, 6) = 6 → **5.0**.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"2","tone":"win"},{"v":"4","tone":"win"},{"v":"10"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"3","tone":"win"},{"v":"6"},{"v":"12"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"2"},{"k":"partition2","v":"1"},{"k":"maxLeft1","v":"4"},{"k":"minRight1","v":"10"},{"k":"maxLeft2","v":"3"},{"k":"minRight2","v":"6"}]}]},
+  {"line":21,"text":"Done — the answer is **`5.0`**. Combined the numbers are 2, 3, 4, 6, 10, 12. The middle pair is 4 and 6, averaging to 5.","views":[{"t":"array","id":"nums1","title":"nums1","cells":[{"v":"2","tone":"win"},{"v":"4","tone":"win"},{"v":"10"}],"ranges":[{"from":0,"to":1,"label":"left part"}]},{"t":"array","id":"nums2","title":"nums2","cells":[{"v":"3","tone":"win"},{"v":"6"},{"v":"12"}],"ranges":[{"from":0,"to":0,"label":"left part"}]},{"t":"vars","id":"vars","items":[{"k":"partition1","v":"2"},{"k":"partition2","v":"1"},{"k":"maxLeft1","v":"4"},{"k":"minRight1","v":"10"},{"k":"maxLeft2","v":"3"},{"k":"minRight2","v":"6"}]}],"final":true}
  ]
 }
