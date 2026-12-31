@@ -7,24 +7,24 @@
  "difficulty": "Easy",
  "url": "https://leetcode.com/problems/number-of-1-bits/",
  "pattern": "Read the lowest bit, then shift",
- "statement": "Given a positive integer `n`, return how many `1` bits its binary representation contains (its *Hamming weight*).",
+ "statement": "Take positive whole number `n` and count how many bits are set to `1` in its binary digits (its Hamming weight).",
  "example": {
-  "input": "n = 11",
+  "input": "n = 13",
   "output": "3",
-  "why": "11 in binary is 1011, which contains three 1s."
+  "why": "13 in binary is 1101, which contains three 1s."
  },
  "more": [
   {
-   "input": "n = 128",
+   "input": "n = 64",
    "output": "1"
   },
   {
-   "input": "n = 2147483645",
-   "output": "30"
+   "input": "n = 255",
+   "output": "8"
   },
   {
-   "input": "n = 1",
-   "output": "1"
+   "input": "n = 4294967293",
+   "output": "31"
   }
  ],
  "picture": "Picture the number written in binary as a row of light switches, each on (1) or off (0): 11 is `1011`. To count the switches that are on, look only at the last one and note whether it is on. Then slide the whole row one place to the right, so the last switch drops off and the next one takes its place. Repeat until every switch has dropped off.",
@@ -50,18 +50,18 @@
   "spaceWhy": "Only a counter is stored."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`n = 11`**. Each step runs one highlighted line of the code.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00001011","v":"11"},{"label":"n & 1","bits":"00000001","v":"1","tone":"cur"}],"hi":[7]}]},
-  {"line":3,"text":"`count` will hold the number of 1 bits. In binary, 11 is `00001011`.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00001011","v":"11"},{"label":"n & 1","bits":"00000001","v":"1","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"0"}]}]},
-  {"line":5,"text":"`n & 1` reads the **lowest bit** of n, which is 1. Add it: `count` = **1**.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00001011","v":"11"},{"label":"n & 1","bits":"00000001","v":"1","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"1","changed":true}]}]},
-  {"line":6,"text":"Shift right by one. The bit we just counted falls off and the next bit moves into the lowest place. n is now 5 (`00000101`).","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000101","v":"5"},{"label":"n & 1","bits":"00000001","v":"1","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"1"}]}]},
-  {"line":5,"text":"`n & 1` reads the **lowest bit** of n, which is 1. Add it: `count` = **2**.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000101","v":"5"},{"label":"n & 1","bits":"00000001","v":"1","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"2","changed":true}]}]},
-  {"line":6,"text":"Shift right by one. The bit we just counted falls off and the next bit moves into the lowest place. n is now 2 (`00000010`).","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000010","v":"2"},{"label":"n & 1","bits":"00000000","v":"0","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"2"}]}]},
-  {"line":5,"text":"`n & 1` reads the **lowest bit** of n, which is 0. Add it: `count` = **2**.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000010","v":"2"},{"label":"n & 1","bits":"00000000","v":"0","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"2"}]}]},
+  {"line":2,"text":"Our example: **`n = 13`**. Each step runs one highlighted line of the code.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00001101","v":"13"},{"label":"n & 1","bits":"00000001","v":"1","tone":"cur"}],"hi":[7]}]},
+  {"line":3,"text":"`count` will hold the number of 1 bits. In binary, 13 is `00001101`.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00001101","v":"13"},{"label":"n & 1","bits":"00000001","v":"1","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"0"}]}]},
+  {"line":5,"text":"`n & 1` reads the **lowest bit** of n, which is 1. Add it: `count` = **1**.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00001101","v":"13"},{"label":"n & 1","bits":"00000001","v":"1","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"1","changed":true}]}]},
+  {"line":6,"text":"Shift right by one. The bit we just counted falls off and the next bit moves into the lowest place. n is now 6 (`00000110`).","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000110","v":"6"},{"label":"n & 1","bits":"00000000","v":"0","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"1"}]}]},
+  {"line":5,"text":"`n & 1` reads the **lowest bit** of n, which is 0. Add it: `count` = **1**.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000110","v":"6"},{"label":"n & 1","bits":"00000000","v":"0","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"1"}]}]},
+  {"line":6,"text":"Shift right by one. The bit we just counted falls off and the next bit moves into the lowest place. n is now 3 (`00000011`).","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000011","v":"3"},{"label":"n & 1","bits":"00000001","v":"1","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"1"}]}]},
+  {"line":5,"text":"`n & 1` reads the **lowest bit** of n, which is 1. Add it: `count` = **2**.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000011","v":"3"},{"label":"n & 1","bits":"00000001","v":"1","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"2","changed":true}]}]},
   {"line":6,"text":"Shift right by one. The bit we just counted falls off and the next bit moves into the lowest place. n is now 1 (`00000001`).","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000001","v":"1"},{"label":"n & 1","bits":"00000001","v":"1","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"2"}]}]},
   {"line":5,"text":"`n & 1` reads the **lowest bit** of n, which is 1. Add it: `count` = **3**.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000001","v":"1"},{"label":"n & 1","bits":"00000001","v":"1","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"3","changed":true}]}]},
   {"line":6,"text":"Shift right by one. The bit we just counted falls off and the next bit moves into the lowest place. n is now 0 (`00000000`).","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000000","v":"0"},{"label":"n & 1","bits":"00000000","v":"0","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"3"}]}]},
   {"line":4,"text":"n is 0 — there are no bits left to read.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000000","v":"0"},{"label":"n & 1","bits":"00000000","v":"0","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"3"}]}]},
   {"line":7,"text":"We counted **3** one-bits.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000000","v":"0"},{"label":"n & 1","bits":"00000000","v":"0","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"3"}]}]},
-  {"line":7,"text":"Done — the answer is **`3`**. 11 in binary is 1011, which contains three 1s.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000000","v":"0"},{"label":"n & 1","bits":"00000000","v":"0","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"3"}]}],"final":true}
+  {"line":7,"text":"Done — the answer is **`3`**. 13 in binary is 1101, which contains three 1s.","views":[{"t":"bits","id":"bits","rows":[{"label":"n","bits":"00000000","v":"0"},{"label":"n & 1","bits":"00000000","v":"0","tone":"cur"}],"hi":[7]},{"t":"vars","id":"vars","items":[{"k":"count","v":"3"}]}],"final":true}
  ]
 }

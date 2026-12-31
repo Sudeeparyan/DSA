@@ -7,24 +7,24 @@
  "difficulty": "Easy",
  "url": "https://leetcode.com/problems/counting-bits/",
  "pattern": "DP on bits: drop the last bit",
- "statement": "Given an integer `num`, return an array where entry `i` (for every `i` from 0 to `num`) is the **number of 1 bits** in the binary form of `i`.",
+ "statement": "For whole number `num`, build an array of length `num + 1` where index `i` holds the count of set `1` bits in `i`'s binary representation.",
  "example": {
-  "input": "num = 5",
-  "output": "[0,1,1,2,1,2]",
-  "why": "0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101 in binary."
+  "input": "num = 6",
+  "output": "[0,1,1,2,1,2,2]",
+  "why": "0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101, 6 = 110 in binary."
  },
  "more": [
   {
-   "input": "num = 2",
-   "output": "[0,1,1]"
+   "input": "num = 3",
+   "output": "[0,1,1,2]"
   },
   {
-   "input": "num = 0",
-   "output": "[0]"
+   "input": "num = 1",
+   "output": "[0,1]"
   },
   {
-   "input": "num = 8",
-   "output": "[0,1,1,2,1,2,2,3,1]"
+   "input": "num = 7",
+   "output": "[0,1,1,2,1,2,2,3]"
   }
  ],
  "picture": "Picture the numbers written in binary. Dropping the last digit of a number is the same as halving it and rounding down: 5 is `101`, and without its last digit it is `10`, which is 2. So the 1s in 5 are the 1s in 2, which we already counted, plus 1 if the dropped digit was a 1. Filling the table from small to large, every answer is one look-up and one addition.",
@@ -59,14 +59,15 @@
   "spaceWhy": "Nothing besides the output array."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`num = 5`**. Each step runs one highlighted line of the code.","views":[]},
-  {"line":3,"text":"`bits_count[i]` will be the number of 1 bits in i. The number 0 has none, so `bits_count[0]` = 0 is already right.","views":[{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"0"},{"v":"0"},{"v":"0"},{"v":"0"},{"v":"0"}]}]},
-  {"line":6,"text":"1 is `0001`. Without its last bit it is `0000` = 0, which has 0 one-bits (already computed). The last bit is 1. So `bits_count[1]` = 0 + 1 = **1**.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0001","v":"1"},{"label":"i // 2","bits":"0000","v":"0","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0","tone":"alt"},{"v":"1","tone":"good"},{"v":"0"},{"v":"0"},{"v":"0"},{"v":"0"}],"ptrs":[{"name":"i","at":1}]}]},
-  {"line":6,"text":"2 is `0010`. Without its last bit it is `0001` = 1, which has 1 one-bit (already computed). The last bit is 0. So `bits_count[2]` = 1 + 0 = **1**.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0010","v":"2"},{"label":"i // 2","bits":"0001","v":"1","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"1","tone":"alt"},{"v":"1","tone":"good"},{"v":"0"},{"v":"0"},{"v":"0"}],"ptrs":[{"name":"i","at":2}]}]},
-  {"line":6,"text":"3 is `0011`. Without its last bit it is `0001` = 1, which has 1 one-bit (already computed). The last bit is 1. So `bits_count[3]` = 1 + 1 = **2**.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0011","v":"3"},{"label":"i // 2","bits":"0001","v":"1","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"1","tone":"alt"},{"v":"1"},{"v":"2","tone":"good"},{"v":"0"},{"v":"0"}],"ptrs":[{"name":"i","at":3}]}]},
-  {"line":6,"text":"4 is `0100`. Without its last bit it is `0010` = 2, which has 1 one-bit (already computed). The last bit is 0. So `bits_count[4]` = 1 + 0 = **1**.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0100","v":"4"},{"label":"i // 2","bits":"0010","v":"2","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"1"},{"v":"1","tone":"alt"},{"v":"2"},{"v":"1","tone":"good"},{"v":"0"}],"ptrs":[{"name":"i","at":4}]}]},
-  {"line":6,"text":"5 is `0101`. Without its last bit it is `0010` = 2, which has 1 one-bit (already computed). The last bit is 1. So `bits_count[5]` = 1 + 1 = **2**.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0101","v":"5"},{"label":"i // 2","bits":"0010","v":"2","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"1"},{"v":"1","tone":"alt"},{"v":"2"},{"v":"1"},{"v":"2","tone":"good"}],"ptrs":[{"name":"i","at":5}]}]},
-  {"line":8,"text":"Every number from 0 to 5 is done: **[0, 1, 1, 2, 1, 2]**.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0101","v":"5"},{"label":"i // 2","bits":"0010","v":"2","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"1"},{"v":"1"},{"v":"2"},{"v":"1"},{"v":"2"}],"ptrs":[{"name":"i","at":5}]}]},
-  {"line":8,"text":"Done — the answer is **`[0,1,1,2,1,2]`**. 0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101 in binary.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0101","v":"5"},{"label":"i // 2","bits":"0010","v":"2","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"1"},{"v":"1"},{"v":"2"},{"v":"1"},{"v":"2"}],"ptrs":[{"name":"i","at":5}]}],"final":true}
+  {"line":2,"text":"Our example: **`num = 6`**. Each step runs one highlighted line of the code.","views":[]},
+  {"line":3,"text":"`bits_count[i]` will be the number of 1 bits in i. The number 0 has none, so `bits_count[0]` = 0 is already right.","views":[{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"0"},{"v":"0"},{"v":"0"},{"v":"0"},{"v":"0"},{"v":"0"}]}]},
+  {"line":6,"text":"1 is `0001`. Without its last bit it is `0000` = 0, which has 0 one-bits (already computed). The last bit is 1. So `bits_count[1]` = 0 + 1 = **1**.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0001","v":"1"},{"label":"i // 2","bits":"0000","v":"0","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0","tone":"alt"},{"v":"1","tone":"good"},{"v":"0"},{"v":"0"},{"v":"0"},{"v":"0"},{"v":"0"}],"ptrs":[{"name":"i","at":1}]}]},
+  {"line":6,"text":"2 is `0010`. Without its last bit it is `0001` = 1, which has 1 one-bit (already computed). The last bit is 0. So `bits_count[2]` = 1 + 0 = **1**.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0010","v":"2"},{"label":"i // 2","bits":"0001","v":"1","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"1","tone":"alt"},{"v":"1","tone":"good"},{"v":"0"},{"v":"0"},{"v":"0"},{"v":"0"}],"ptrs":[{"name":"i","at":2}]}]},
+  {"line":6,"text":"3 is `0011`. Without its last bit it is `0001` = 1, which has 1 one-bit (already computed). The last bit is 1. So `bits_count[3]` = 1 + 1 = **2**.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0011","v":"3"},{"label":"i // 2","bits":"0001","v":"1","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"1","tone":"alt"},{"v":"1"},{"v":"2","tone":"good"},{"v":"0"},{"v":"0"},{"v":"0"}],"ptrs":[{"name":"i","at":3}]}]},
+  {"line":6,"text":"4 is `0100`. Without its last bit it is `0010` = 2, which has 1 one-bit (already computed). The last bit is 0. So `bits_count[4]` = 1 + 0 = **1**.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0100","v":"4"},{"label":"i // 2","bits":"0010","v":"2","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"1"},{"v":"1","tone":"alt"},{"v":"2"},{"v":"1","tone":"good"},{"v":"0"},{"v":"0"}],"ptrs":[{"name":"i","at":4}]}]},
+  {"line":6,"text":"5 is `0101`. Without its last bit it is `0010` = 2, which has 1 one-bit (already computed). The last bit is 1. So `bits_count[5]` = 1 + 1 = **2**.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0101","v":"5"},{"label":"i // 2","bits":"0010","v":"2","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"1"},{"v":"1","tone":"alt"},{"v":"2"},{"v":"1"},{"v":"2","tone":"good"},{"v":"0"}],"ptrs":[{"name":"i","at":5}]}]},
+  {"line":6,"text":"6 is `0110`. Without its last bit it is `0011` = 3, which has 2 one-bits (already computed). The last bit is 0. So `bits_count[6]` = 2 + 0 = **2**.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0110","v":"6"},{"label":"i // 2","bits":"0011","v":"3","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"1"},{"v":"1"},{"v":"2","tone":"alt"},{"v":"1"},{"v":"2"},{"v":"2","tone":"good"}],"ptrs":[{"name":"i","at":6}]}]},
+  {"line":8,"text":"Every number from 0 to 6 is done: **[0, 1, 1, 2, 1, 2, 2]**.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0110","v":"6"},{"label":"i // 2","bits":"0011","v":"3","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"1"},{"v":"1"},{"v":"2"},{"v":"1"},{"v":"2"},{"v":"2"}],"ptrs":[{"name":"i","at":6}]}]},
+  {"line":8,"text":"Done — the answer is **`[0,1,1,2,1,2,2]`**. 0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101, 6 = 110 in binary.","views":[{"t":"bits","id":"bits","title":"i and i // 2  (i without its last bit)","rows":[{"label":"i","bits":"0110","v":"6"},{"label":"i // 2","bits":"0011","v":"3","tone":"alt"}],"hi":[3]},{"t":"array","id":"bits_count","title":"bits_count[i] = number of 1 bits in i","cells":[{"v":"0"},{"v":"1"},{"v":"1"},{"v":"2"},{"v":"1"},{"v":"2"},{"v":"2"}],"ptrs":[{"name":"i","at":6}]}],"final":true}
  ]
 }
