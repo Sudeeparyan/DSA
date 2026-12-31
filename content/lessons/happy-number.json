@@ -7,32 +7,32 @@
  "difficulty": "Easy",
  "url": "https://leetcode.com/problems/happy-number/",
  "pattern": "Cycle detection with slow and fast pointers",
- "statement": "Replace a number by the **sum of the squares of its digits**, and repeat. A number is *happy* if this process reaches `1`. Otherwise it loops forever without ever reaching 1. Return `True` if `n` is happy.",
+ "statement": "Repeatedly sum the squares of each decimal digit of `n`: return `True` if this chain eventually hits `1`, or `False` if it cycles endlessly.",
  "example": {
-  "input": "n = 19",
+  "input": "n = 49",
   "output": "True",
-  "why": "19 → 82 → 68 → 100 → 1."
+  "why": "49 → 97 → 130 → 10 → 1."
  },
  "more": [
   {
-   "input": "n = 2",
+   "input": "n = 3",
    "output": "False"
   },
   {
-   "input": "n = 1",
+   "input": "n = 10",
    "output": "True"
   },
   {
-   "input": "n = 7",
+   "input": "n = 13",
    "output": "True"
   },
   {
-   "input": "n = 4",
+   "input": "n = 16",
    "output": "False"
   },
   {
-   "input": "n = 100",
-   "output": "True"
+   "input": "n = 200",
+   "output": "False"
   }
  ],
  "picture": "Picture a chain where every number points to exactly one next number: the sum of its digits squared. Following it, you either reach 1 (and stay there) or go round in a circle forever. To tell which without writing every number down, send two walkers along the chain: one takes one step at a time, the other two. If there is a circle, the fast walker catches up with the slow one, the way a fast runner laps a slow one on a track.",
@@ -64,14 +64,14 @@
   "spaceWhy": "Two numbers — no set of seen values."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`n = 19`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"19"},{"v":"82"},{"v":"68"},{"v":"100"},{"v":"1"}],"idx":false}]},
-  {"line":10,"text":"`slow` starts on 19. `fast` starts one step ahead: 1² + 9² = **82**.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"19"},{"v":"82"},{"v":"68"},{"v":"100"},{"v":"1"}],"ptrs":[{"name":"slow","at":0},{"name":"fast","at":1}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"19"},{"k":"fast","v":"82"}]}]},
-  {"line":13,"text":"`slow` moves **one** step: 1² + 9² = **82**.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"19"},{"v":"82"},{"v":"68"},{"v":"100"},{"v":"1"}],"ptrs":[{"name":"slow","at":1},{"name":"fast","at":1}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"82","changed":true},{"k":"fast","v":"82"}]}]},
-  {"line":14,"text":"`fast` moves **two** steps: 82 → 68 → **100**.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"19"},{"v":"82"},{"v":"68"},{"v":"100"},{"v":"1"}],"ptrs":[{"name":"slow","at":1},{"name":"fast","at":3}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"82"},{"k":"fast","v":"100","changed":true}]}]},
-  {"line":13,"text":"`slow` moves **one** step: 8² + 2² = **68**.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"19"},{"v":"82"},{"v":"68"},{"v":"100"},{"v":"1"}],"ptrs":[{"name":"slow","at":2},{"name":"fast","at":3}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"68","changed":true},{"k":"fast","v":"100"}]}]},
-  {"line":14,"text":"`fast` moves **two** steps: 100 → 1 → **1**.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"19"},{"v":"82"},{"v":"68"},{"v":"100"},{"v":"1"}],"ptrs":[{"name":"slow","at":2},{"name":"fast","at":4}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"68"},{"k":"fast","v":"1","changed":true}]}]},
-  {"line":12,"text":"`fast` has reached **1**. The chain ends there, so the number is happy.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"19"},{"v":"82"},{"v":"68"},{"v":"100"},{"v":"1"}],"ptrs":[{"name":"slow","at":2},{"name":"fast","at":4}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"68"},{"k":"fast","v":"1"}]}]},
-  {"line":16,"text":"The chain reached 1, so the number is happy → **True**.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"19"},{"v":"82"},{"v":"68"},{"v":"100"},{"v":"1"}],"ptrs":[{"name":"slow","at":2},{"name":"fast","at":4}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"68"},{"k":"fast","v":"1"}]}]},
-  {"line":16,"text":"Done — the answer is **`True`**. 19 → 82 → 68 → 100 → 1.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"19"},{"v":"82"},{"v":"68"},{"v":"100"},{"v":"1"}],"ptrs":[{"name":"slow","at":2},{"name":"fast","at":4}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"68"},{"k":"fast","v":"1"}]}],"final":true}
+  {"line":2,"text":"Our example: **`n = 49`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"49"},{"v":"97"},{"v":"130"},{"v":"10"},{"v":"1"}],"idx":false}]},
+  {"line":10,"text":"`slow` starts on 49. `fast` starts one step ahead: 4² + 9² = **97**.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"49"},{"v":"97"},{"v":"130"},{"v":"10"},{"v":"1"}],"ptrs":[{"name":"slow","at":0},{"name":"fast","at":1}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"49"},{"k":"fast","v":"97"}]}]},
+  {"line":13,"text":"`slow` moves **one** step: 4² + 9² = **97**.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"49"},{"v":"97"},{"v":"130"},{"v":"10"},{"v":"1"}],"ptrs":[{"name":"slow","at":1},{"name":"fast","at":1}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"97","changed":true},{"k":"fast","v":"97"}]}]},
+  {"line":14,"text":"`fast` moves **two** steps: 97 → 130 → **10**.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"49"},{"v":"97"},{"v":"130"},{"v":"10"},{"v":"1"}],"ptrs":[{"name":"slow","at":1},{"name":"fast","at":3}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"97"},{"k":"fast","v":"10","changed":true}]}]},
+  {"line":13,"text":"`slow` moves **one** step: 9² + 7² = **130**.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"49"},{"v":"97"},{"v":"130"},{"v":"10"},{"v":"1"}],"ptrs":[{"name":"slow","at":2},{"name":"fast","at":3}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"130","changed":true},{"k":"fast","v":"10"}]}]},
+  {"line":14,"text":"`fast` moves **two** steps: 10 → 1 → **1**.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"49"},{"v":"97"},{"v":"130"},{"v":"10"},{"v":"1"}],"ptrs":[{"name":"slow","at":2},{"name":"fast","at":4}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"130"},{"k":"fast","v":"1","changed":true}]}]},
+  {"line":12,"text":"`fast` has reached **1**. The chain ends there, so the number is happy.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"49"},{"v":"97"},{"v":"130"},{"v":"10"},{"v":"1"}],"ptrs":[{"name":"slow","at":2},{"name":"fast","at":4}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"130"},{"k":"fast","v":"1"}]}]},
+  {"line":16,"text":"The chain reached 1, so the number is happy → **True**.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"49"},{"v":"97"},{"v":"130"},{"v":"10"},{"v":"1"}],"ptrs":[{"name":"slow","at":2},{"name":"fast","at":4}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"130"},{"k":"fast","v":"1"}]}]},
+  {"line":16,"text":"Done — the answer is **`True`**. 49 → 97 → 130 → 10 → 1.","views":[{"t":"array","id":"chain","title":"the chain: each number → sum of its squared digits","cells":[{"v":"49"},{"v":"97"},{"v":"130"},{"v":"10"},{"v":"1"}],"ptrs":[{"name":"slow","at":2},{"name":"fast","at":4}],"idx":false},{"t":"vars","id":"vars","items":[{"k":"slow","v":"130"},{"k":"fast","v":"1"}]}],"final":true}
  ]
 }
