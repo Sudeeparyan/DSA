@@ -7,27 +7,27 @@
  "difficulty": "Medium",
  "url": "https://leetcode.com/problems/jump-game/",
  "pattern": "Greedy: farthest reachable index",
- "statement": "You start at index 0 of `nums`. The value `nums[i]` is the **maximum** jump length from index `i`. Return `True` if the last index can be reached.",
+ "statement": "Starting from position 0 of `nums`, where each value gives your farthest single hop forward from that slot, decide whether index `len(nums) - 1` is reachable.",
  "example": {
-  "input": "nums = [3,2,1,0,4]",
+  "input": "nums = [2,2,1,0,3]",
   "output": "False",
-  "why": "Every route ends up on index 3, whose jump length is 0. Index 4 can never be reached."
+  "why": "Every path traps you by index 3, whose jump size is 0, so index 4 cannot be reached."
  },
  "more": [
   {
-   "input": "nums = [2,3,1,1,4]",
+   "input": "nums = [3,1,2,0,2]",
    "output": "True"
   },
   {
-   "input": "nums = [0]",
+   "input": "nums = [5]",
    "output": "True"
   },
   {
-   "input": "nums = [1,0,1]",
+   "input": "nums = [2,0,0,1]",
    "output": "False"
   },
   {
-   "input": "nums = [2,0,0]",
+   "input": "nums = [3,0,0,0]",
    "output": "True"
   }
  ],
@@ -55,14 +55,14 @@
   "spaceWhy": "A single number."
  },
  "steps": [
-  {"line":2,"text":"Our example: **`nums = [3,2,1,0,4]`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"2"},{"v":"1"},{"v":"0"},{"v":"4"}]}]},
-  {"line":3,"text":"`max_reachable` is the farthest index we know how to reach. At the start that is index 0, where we stand.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"2"},{"v":"1"},{"v":"0"},{"v":"4"}],"ranges":[{"from":0,"to":0,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"0"}]}]},
-  {"line":8,"text":"Index 0 is reachable, and from it we can jump up to 3 → as far as index 3. That is farther than before: `max_reachable` = **3**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3","tone":"cur"},{"v":"2"},{"v":"1"},{"v":"0"},{"v":"4"}],"ptrs":[{"name":"i","at":0}],"ranges":[{"from":0,"to":3,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"3","changed":true}]}]},
-  {"line":8,"text":"Index 1 is reachable, but from it we get at most to index 1 + 2 = 3 — no farther than the 3 we already have.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"2","tone":"cur"},{"v":"1"},{"v":"0"},{"v":"4"}],"ptrs":[{"name":"i","at":1}],"ranges":[{"from":0,"to":3,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"3"}]}]},
-  {"line":8,"text":"Index 2 is reachable, but from it we get at most to index 2 + 1 = 3 — no farther than the 3 we already have.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"2"},{"v":"1","tone":"cur"},{"v":"0"},{"v":"4"}],"ptrs":[{"name":"i","at":2}],"ranges":[{"from":0,"to":3,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"3"}]}]},
-  {"line":8,"text":"Index 3 is reachable, but from it we get at most to index 3 + 0 = 3 — no farther than the 3 we already have.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"2"},{"v":"1"},{"v":"0","tone":"cur"},{"v":"4"}],"ptrs":[{"name":"i","at":3}],"ranges":[{"from":0,"to":3,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"3"}]}]},
-  {"line":6,"text":"Index 4 lies **beyond** the farthest reachable index (3). Nothing can get us here — or past it.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"2"},{"v":"1"},{"v":"0"},{"v":"4","tone":"bad"}],"ptrs":[{"name":"i","at":4}],"ranges":[{"from":0,"to":3,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"3"}]}]},
-  {"line":7,"text":"The last index cannot be reached → **False**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"2"},{"v":"1"},{"v":"0"},{"v":"4"}],"ptrs":[{"name":"i","at":4}],"ranges":[{"from":0,"to":3,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"3"}]}]},
-  {"line":7,"text":"Done — the answer is **`False`**. Every route ends up on index 3, whose jump length is 0. Index 4 can never be reached.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"3"},{"v":"2"},{"v":"1"},{"v":"0"},{"v":"4"}],"ptrs":[{"name":"i","at":4}],"ranges":[{"from":0,"to":3,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"3"}]}],"final":true}
+  {"line":2,"text":"Our example: **`nums = [2,2,1,0,3]`**. Each step runs one highlighted line of the code.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"2"},{"v":"1"},{"v":"0"},{"v":"3"}]}]},
+  {"line":3,"text":"`max_reachable` is the farthest index we know how to reach. At the start that is index 0, where we stand.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"2"},{"v":"1"},{"v":"0"},{"v":"3"}],"ranges":[{"from":0,"to":0,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"0"}]}]},
+  {"line":8,"text":"Index 0 is reachable, and from it we can jump up to 2 → as far as index 2. That is farther than before: `max_reachable` = **2**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2","tone":"cur"},{"v":"2"},{"v":"1"},{"v":"0"},{"v":"3"}],"ptrs":[{"name":"i","at":0}],"ranges":[{"from":0,"to":2,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"2","changed":true}]}]},
+  {"line":8,"text":"Index 1 is reachable, and from it we can jump up to 2 → as far as index 3. That is farther than before: `max_reachable` = **3**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"2","tone":"cur"},{"v":"1"},{"v":"0"},{"v":"3"}],"ptrs":[{"name":"i","at":1}],"ranges":[{"from":0,"to":3,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"3","changed":true}]}]},
+  {"line":8,"text":"Index 2 is reachable, but from it we get at most to index 2 + 1 = 3 — no farther than the 3 we already have.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"2"},{"v":"1","tone":"cur"},{"v":"0"},{"v":"3"}],"ptrs":[{"name":"i","at":2}],"ranges":[{"from":0,"to":3,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"3"}]}]},
+  {"line":8,"text":"Index 3 is reachable, but from it we get at most to index 3 + 0 = 3 — no farther than the 3 we already have.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"2"},{"v":"1"},{"v":"0","tone":"cur"},{"v":"3"}],"ptrs":[{"name":"i","at":3}],"ranges":[{"from":0,"to":3,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"3"}]}]},
+  {"line":6,"text":"Index 4 lies **beyond** the farthest reachable index (3). Nothing can get us here — or past it.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"2"},{"v":"1"},{"v":"0"},{"v":"3","tone":"bad"}],"ptrs":[{"name":"i","at":4}],"ranges":[{"from":0,"to":3,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"3"}]}]},
+  {"line":7,"text":"The last index cannot be reached → **False**.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"2"},{"v":"1"},{"v":"0"},{"v":"3"}],"ptrs":[{"name":"i","at":4}],"ranges":[{"from":0,"to":3,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"3"}]}]},
+  {"line":7,"text":"Done — the answer is **`False`**. Every path traps you by index 3, whose jump size is 0, so index 4 cannot be reached.","views":[{"t":"array","id":"nums","title":"nums","cells":[{"v":"2"},{"v":"2"},{"v":"1"},{"v":"0"},{"v":"3"}],"ptrs":[{"name":"i","at":4}],"ranges":[{"from":0,"to":3,"label":"reachable","tone":"win"}]},{"t":"vars","id":"vars","items":[{"k":"max_reachable","v":"3"}]}],"final":true}
  ]
 }

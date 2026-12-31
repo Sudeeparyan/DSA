@@ -5,11 +5,11 @@ from lessons.engine.api import *  # noqa: F401,F403
 lesson(
     "maximum-subarray",
     pattern="Kadane's algorithm: extend or restart",
-    statement="""Given an integer array `nums`, find the contiguous subarray (at least one number)
-    with the **largest sum** and return that sum.""",
-    args="nums=[-2, 1, -3, 4, -1, 2, 1, -5, 4]",
-    expected=6,
-    why="The subarray [4, -1, 2, 1] sums to 6.",
+    statement="""Return the maximum sum obtainable from any non-empty contiguous slice of the integer list
+    `nums`.""",
+    args="nums=[-3, 2, -5, 6, -2, 3, -1, 2]",
+    expected=8,
+    why="The slice [6, -2, 3, -1, 2] adds up to 8.",
     picture="""Picture walking along the numbers with a running total of the stretch you are in. If that total
     has become negative, it can only drag the next numbers down, so drop it and start a fresh
     stretch at the current number. Keep note of the best total you ever see. (This is known as
@@ -65,17 +65,17 @@ lesson(
     },
     time=("O(n)", "One pass with O(1) work per number."),
     space=("O(1)", "Two running values."),
-    tests=[("nums=[1]", 1), ("nums=[5, 4, -1, 7, 8]", 23), ("nums=[-3, -1, -2]", -1), ("nums=[0, -1, 0]", 0)],
+    tests=[("nums=[7]", 7), ("nums=[3, 5, -2, 6, 4]", 16), ("nums=[-8, -4, -9]", -4), ("nums=[0, -2, 0]", 0)],
 )
 
 lesson(
     "jump-game",
     pattern="Greedy: farthest reachable index",
-    statement="""You start at index 0 of `nums`. The value `nums[i]` is the **maximum** jump length
-    from index `i`. Return `True` if the last index can be reached.""",
-    args="nums=[3, 2, 1, 0, 4]",
+    statement="""Starting from position 0 of `nums`, where each value gives your farthest single hop
+    forward from that slot, decide whether index `len(nums) - 1` is reachable.""",
+    args="nums=[2, 2, 1, 0, 3]",
     expected=False,
-    why="Every route ends up on index 3, whose jump length is 0. Index 4 can never be reached.",
+    why="Every path traps you by index 3, whose jump size is 0, so index 4 cannot be reached.",
     picture="""Picture walking along a row of stepping stones while tracking the farthest stone you could
     possibly reach so far. Every stone you stand on may push that limit further. If you ever arrive
     at a stone beyond the limit, there is a gap you cannot cross. If you never do, the last stone is
@@ -127,17 +127,18 @@ lesson(
     },
     time=("O(n)", "One pass over the array; each index is looked at once."),
     space=("O(1)", "A single number."),
-    tests=[("nums=[2, 3, 1, 1, 4]", True), ("nums=[0]", True), ("nums=[1, 0, 1]", False), ("nums=[2, 0, 0]", True)],
+    tests=[("nums=[3, 1, 2, 0, 2]", True), ("nums=[5]", True), ("nums=[2, 0, 0, 1]", False), ("nums=[3, 0, 0, 0]", True)],
 )
 
 lesson(
     "jump-game-ii",
     pattern="Greedy BFS over index ranges",
-    statement="""You start at index 0 of `nums`, and `nums[i]` is the maximum jump length from index
-    `i`. The last index is always reachable. Return the **minimum number of jumps** to reach it.""",
-    args="nums=[2, 3, 1, 1, 4]",
+    statement="""Standing at position 0 of `nums`, with `nums[i]` giving the longest jump forward from
+    `i` and the final position guaranteed reachable, compute the **fewest jumps** required to
+    land on the end.""",
+    args="nums=[2, 4, 1, 2, 3, 1]",
     expected=2,
-    why="Jump 1 step to index 1, then 3 steps to the last index.",
+    why="Hop 1 index to index 1, then 4 indices to the final index 5.",
     picture="""Picture the jumps as rounds. With no jumps you can stand only on the first stone; with one jump,
     on any stone the first can reach; with two, on any stone those can reach; and so on. Walk along
     the stones, noting the farthest point the next jump could reach. When you come to the end of the
@@ -197,19 +198,18 @@ lesson(
     },
     time=("O(n)", "One pass over the array; no index is ever revisited."),
     space=("O(1)", "Three numbers."),
-    tests=[("nums=[2, 3, 0, 1, 4]", 2), ("nums=[0]", 0), ("nums=[1, 1, 1, 1]", 3), ("nums=[5, 1, 1, 1, 1]", 1), ("nums=[1, 2]", 1)],
+    tests=[("nums=[3, 2, 1, 1, 4]", 2), ("nums=[9]", 0), ("nums=[1, 1, 1, 1, 1]", 4), ("nums=[4, 1, 1, 1]", 1), ("nums=[2, 1]", 1)],
 )
 
 lesson(
     "gas-station",
     pattern="Greedy: restart after the tank runs dry",
-    statement="""Gas stations stand on a circular route. Station `i` gives you `gas[i]`, and driving
-    from station `i` to the next one costs `cost[i]`. Starting with an empty tank, return the index
-    of the station from which you can drive once around the circle, or `-1` if that is impossible.
-    (If an answer exists it is unique.)""",
-    args="gas=[5, 1, 2, 3, 4], cost=[4, 4, 1, 5, 1]",
-    expected=4,
-    why="From station 4 the tank goes 3, 4, 1, 2, 0 — it never drops below zero.",
+    statement="""Along a loop of fuel stops, stop `i` provides `gas[i]` fuel and driving onward to
+    `i + 1` burns `cost[i]`. Beginning with an empty tank, find the unique starting stop that
+    lets you finish one full lap, or return `-1` when none does.""",
+    args="gas=[4, 2, 1, 3, 5], cost=[3, 4, 2, 2, 2]",
+    expected=3,
+    why="Beginning at stop 3 yields tank levels +1, +4, +5, +3, +0 around the loop without dipping negative.",
     picture="""Picture driving round the circuit with a fuel gauge that starts at empty. At each station you
     gain its gas and spend what the next stretch costs. If the gauge would drop below empty, no
     station from your start up to here can be the start, since each of them would arrive here with
@@ -279,18 +279,18 @@ lesson(
     },
     time=("O(n)", "One pass over the stations."),
     space=("O(1)", "Three numbers."),
-    tests=[("gas=[1, 2, 3, 4, 5], cost=[3, 4, 5, 1, 2]", 3), ("gas=[2, 3, 4], cost=[3, 4, 3]", -1), ("gas=[5], cost=[4]", 0), ("gas=[3, 1, 1], cost=[1, 2, 2]", 0),
-           ("gas=[1, 2], cost=[2, 1]", 1)],
+    tests=[("gas=[2, 3, 4, 5, 1], cost=[3, 4, 1, 2, 5]", 2), ("gas=[1, 4, 2], cost=[2, 5, 1]", -1), ("gas=[7], cost=[3]", 0),
+           ("gas=[4, 1, 2], cost=[2, 2, 3]", 0), ("gas=[2, 5], cost=[4, 3]", 1)],
 )
 
 lesson(
     "hand-of-straights",
     pattern="Greedy: the smallest card must start a group",
-    statement="""Given a hand of cards (integers) and a group size `W`, return `True` if the cards
-    can be rearranged into groups of exactly `W` **consecutive** values.""",
-    args="hand=[1, 2, 3, 6, 2, 3, 4, 7, 8], W=3",
+    statement="""Determine whether the integer cards in `hand` can all be partitioned into sets of `W`
+    consecutive numbers each, returning `True` when such a split exists.""",
+    args="hand=[4, 5, 6, 8, 5, 6, 7, 9, 10], W=3",
     expected=True,
-    why="[1, 2, 3], [2, 3, 4] and [6, 7, 8].",
+    why="[4, 5, 6], [5, 6, 7] and [8, 9, 10].",
     picture="""Picture sorting your cards and always dealing with the smallest card still in your hand. No
     smaller card is left, so it cannot sit in the middle or at the end of a run; it must *start*
     one. Take it and the next `W − 1` values up. If any of them is missing, the hand cannot be
@@ -347,19 +347,18 @@ lesson(
     },
     time=("O(n log n)", "Sorting dominates; afterwards every card is taken from the counter exactly once."),
     space=("O(n)", "The counter holds one entry per distinct card value."),
-    tests=[("hand=[1, 2, 3, 4, 5], W=4", False), ("hand=[1, 2, 3, 4, 5, 6], W=2", True), ("hand=[1, 1, 2, 2, 3, 3], W=3", True),
-           ("hand=[1, 2, 4], W=3", False), ("hand=[8, 10, 12], W=3", False), ("hand=[5], W=1", True)],
+    tests=[("hand=[2, 3, 4, 5, 6], W=4", False), ("hand=[10, 11, 12, 13], W=2", True), ("hand=[3, 3, 4, 4, 5, 5], W=3", True),
+           ("hand=[2, 3, 6], W=3", False), ("hand=[9, 12, 15], W=3", False), ("hand=[8], W=1", True)],
 )
 
 lesson(
     "merge-triplets-to-form-target-triplet",
     pattern="Greedy: use every triplet that cannot overshoot",
-    statement="""Merging two triplets takes the **maximum** in each of the three positions. Given
-    `triplets` and a `target` triplet, return `True` if `target` can be obtained by merging some of
-    the triplets (any number of them, in any order).""",
-    args="triplets=[[2, 5, 3], [1, 8, 4], [1, 7, 5]], target=[2, 7, 5]",
+    statement="""Combine triples by picking the coordinate-wise largest entry at each slot; check if
+    some subset of `triplets` combines into `target`.""",
+    args="triplets=[[4, 1, 6], [2, 9, 3], [4, 5, 2], [1, 5, 6]], target=[4, 5, 6]",
     expected=True,
-    why="Merging [2, 5, 3] and [1, 7, 5] gives [2, 7, 5]. The triplet [1, 8, 4] must be avoided because of its 8.",
+    why="Combining [4, 1, 6] and [4, 5, 2] produces [4, 5, 6]; [2, 9, 3] is skipped because 9 exceeds 5.",
     picture="""Picture building the target by merging triplets, where a merge keeps the larger value in each
     position. A triplet with any value *above* the target's can never be used: once merged in, that
     too-big value could never come down again. Merge all the other triplets together, since that can
@@ -416,21 +415,21 @@ lesson(
     time=("O(n)", "One pass over the triplets."),
     space=("O(1)", "Three numbers."),
     tests=[
-        ("triplets=[[3, 4, 5], [4, 5, 6]], target=[3, 2, 5]", False),
-        ("triplets=[[2, 5, 3], [2, 3, 4], [1, 2, 5], [5, 2, 3]], target=[5, 5, 5]", True),
-        ("triplets=[[1, 1, 1]], target=[1, 1, 1]", True),
-        ("triplets=[[1, 1, 1]], target=[1, 1, 2]", False),
+        ("triplets=[[5, 6, 7], [6, 7, 8]], target=[5, 4, 7]", False),
+        ("triplets=[[3, 6, 2], [1, 3, 6], [6, 2, 4]], target=[6, 6, 6]", True),
+        ("triplets=[[2, 2, 2]], target=[2, 2, 2]", True),
+        ("triplets=[[2, 2, 2]], target=[2, 2, 3]", False),
     ],
 )
 
 lesson(
     "partition-labels",
     pattern="Greedy: stretch the part to each letter's last occurrence",
-    statement="""Cut the string `s` into as **many parts as possible** so that each letter appears
-    in at most one part. Return the sizes of the parts, in order.""",
-    args='s="abacdcee"',
+    statement="""Split text `s` into the largest possible number of contiguous chunks so no character
+    appears in multiple chunks, returning each chunk's length.""",
+    args='s="xyxzwzkk"',
     expected=[3, 3, 2],
-    why='"aba" | "cdc" | "ee" — no letter occurs in two different parts.',
+    why='"xyx" | "zwz" | "kk" — every letter stays confined to one chunk.',
     picture="""Picture cutting the text into as many pieces as possible, so that no letter shows up in two
     pieces. First note where each letter appears for the last time. Then walk along the text,
     stretching the current piece to cover the last appearance of every letter it contains. When you
@@ -496,21 +495,21 @@ lesson(
     time=("O(n)", "Two passes over the string."),
     space=("O(1)", "At most 26 entries in the last-index map (not counting the output)."),
     tests=[
-        ('s="ababcbacadefegdehijhklij"', [9, 7, 8]),
-        ('s="eccbbbbdec"', [10]),
-        ('s="abc"', [1, 1, 1]),
-        ('s="a"', [1]),
+        ('s="mnopmnqrsqrtqvwxvw"', [6, 7, 5]),
+        ('s="abccccba"', [8]),
+        ('s="xyz"', [1, 1, 1]),
+        ('s="k"', [1]),
     ],
 )
 
 lesson(
     "valid-parenthesis-string",
     pattern="Greedy: track the range of possible open brackets",
-    statement="""A string contains `(`, `)` and `*`. Each `*` may be treated as `(`, as `)` or as an
-    empty string. Return `True` if the string can be made into a valid parenthesis string.""",
-    args='s="(*))"',
+    statement="""Given text `s` of `(`, `)`, and wildcard `*` symbols (each `*` acting as `(`, `)`,
+    or empty), check whether `s` can represent balanced parentheses.""",
+    args='s="((*)())"',
     expected=True,
-    why="Treat the * as an opening bracket: (()) is valid.",
+    why="Read * as a closing bracket: (()()) is balanced.",
     picture="""Picture not yet knowing what each `*` will turn into, so you keep a *range* for the number of
     unclosed `(`: the fewest possible and the most possible. A `(` raises both, a `)` lowers both,
     and a `*` could go either way, so it lowers the fewest and raises the most. If even the most
@@ -579,8 +578,8 @@ lesson(
     },
     time=("O(n)", "One pass over the string, with O(1) work per character."),
     space=("O(1)", "Two counters."),
-    tests=[('s="()"', True), ('s="(*)"', True), ('s=")("', False), ('s="(("', False), ('s="**("', False),
-           ('s="(((((*)))**"', True), ('s=""', True)],
+    tests=[('s="(())"', True), ('s="((*("', False), ('s=")(("', False), ('s="((("', False), ('s="***("', False),
+           ('s="((*))*"', True), ('s="*()"', True)],
 )
 
 # end of c15_greedy
